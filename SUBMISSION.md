@@ -30,6 +30,15 @@ That question has a checkable answer. The product returns a per-atom finding, th
 - The model is allowed to lose. The visible product moment is a plausible AI argument being struck because the source does not contain it.
 - The same quotation, the same judge, only the bridge changes: the 8-case uplift baseline is a controlled test of whether AI contributed anything, not a demo of a confident answer.
 
+| Question | Generic chatbot / label checker | Claim Autopsy |
+|---|---|---|
+| Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
+| What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |
+| A bad argument | Hidden or smoothed over | Kept in the struck ledger with a reason code |
+| The AI's job | Generate the answer | Propose prosecution / defence arguments under a strict schema, one call per side |
+| Proof the AI contributed | "The model said so" | Controlled uplift baseline: rules lose, grounded bridge wins, without the bridge it loses again |
+| Reproducibility | A conversation | A content-addressed receipt: same input, same `run_id`, source hash, argument ledger |
+
 ## 4. What it does
 
 1. You paste a claim and the source you think supports it — or load a `.txt`/`.md` source, with a character count and a pre-run limit check.
@@ -104,7 +113,7 @@ A second real case: `The Eiffel Tower is located in Paris.` against `The Eiffel 
 - **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 2.0 GB, CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
 - **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page calls the hosted Qwen2.5-3B endpoint; on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
 - **Data:** 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
-- **Testing:** 48 acceptance gates (not 48 unit tests), 10 pytest unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch court modes, 33/33 court fixtures and 6/6 batch fixtures, and an 8-case rules-lose / live-3B / anchor-causal baseline.
+- **Testing:** 48 acceptance gates (not 48 unit tests), 10 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch court modes, 33/33 court fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. These are fixed-set results, not open-domain accuracy claims.
 
 ## 8. Testing, failure cases and limits
 
@@ -114,6 +123,7 @@ A second real case: `The Eiffel Tower is located in Paris.` against `The Eiffel 
 4. **No key and no model means rules-only.** The page says `RULES-ONLY DOCKET`; it does not fake AI. The public GitHub Pages page calls the hosted 3B endpoint; a `file://` copy has no API and shows `RECORDED LIVE AI RUN`, never `LIVE`.
 5. **One source, English-first.** Heavy paraphrase or a source in another language can return `not_in_source`. This is a finding about the supplied source, not a claim that the statement is false.
 6. **Not an authoritative fact-check.** The judge checks whether the source states the claim, not whether the source is correct.
+7. **Throughput and concurrency.** This build serves one docket at a time over a standard-library HTTP server; there is no request queue, response cache or concurrency pool. Measured local CPU 3B latency is 20–35s per docket (1.5B profile 8–12s); the hosted black-box run recorded 18.9s. It is a demo/research build, not a rated production service.
 
 Testing commands:
 
@@ -204,13 +214,14 @@ Numbers used in the Devpost form:
 |---|---:|
 | Evidence cards | 112 |
 | Authoritative sources | 41 |
-| Held-out claims | 93/93 |
-| AI recall gain | +0.9286 |
+| Corpus audit | 93/93 (41 refuted · 37 supported · 15 undetermined; 0 false refusals, 0 illegal citations) |
+| Held-out probes | 39 |
+| Deep-recall lift | +0.9286 (single-run snapshot, not an average) |
 | Acceptance gates | 48/48 |
 | Court fixtures | 33/33 |
 | Batch fixtures | 6/6 |
 | Run receipt | 66 artefacts |
-| Final manifest | 0 problems; 194 files |
+| Final manifest | 0 problems; 198 files |
 
 The public GitHub Pages page calls the hosted 3B endpoint for any pasted citation; the five-step
 rail is a labelled recording. Do not describe the five-step rail as a live model call.

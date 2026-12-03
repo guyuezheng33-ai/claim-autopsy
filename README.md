@@ -1,5 +1,7 @@
 # Claim Autopsy
 
+[![tests](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml/badge.svg)](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml)
+
 **AI argues. Evidence decides.**
 
 Claim Autopsy is a citation court. You paste a claim and the source you think supports it. An AI prosecutor and an AI defence each propose arguments with exact quotations. A deterministic judge then checks every quotation character by character, along with relation, subject, population, object, endpoint, quantity, strength and polarity. Any argument that cannot be quoted from the source is struck on the spot. The verdict belongs to the judge, never to the model.
@@ -19,6 +21,17 @@ The product answers one narrow question: **does this source actually state this 
 - **An auditable semantic bridge.** When the source uses a synonym (aspirin / acetylsalicylic acid), the model may propose anchor pairs. The judge rewrites the claim with those pairs and reruns every structural check. Anchors cannot touch negation, relation verbs or numbers; ungrounded anchors are struck.
 
 Who it is for: students and researchers checking a citation before submitting, editors checking an AI-assisted draft, and anyone who has been handed a confident sentence with a vague source.
+
+## Why this is not another fact-checker
+
+| Question | Generic chatbot / label checker | Claim Autopsy |
+|---|---|---|
+| Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
+| What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |
+| A bad argument | Hidden or smoothed over | Kept in the struck ledger with a reason code (`quote_not_found`, `side_mismatch`, `unknown_evidence`, `anchor_not_grounded`, …) |
+| The AI's job | Generate the answer | Propose prosecution / defence arguments under a strict schema; one call per side |
+| Proof the AI contributed | "The model said so" | Controlled 8-case uplift baseline: rules lose → grounded bridge wins → without the bridge it loses again |
+| Reproducibility | A conversation | A content-addressed receipt: same input, same `run_id`, source hash, argument ledger |
 
 ## Quick start
 
@@ -176,6 +189,21 @@ python -m core.court --fixtures
 
 ## What is tested
 
+Receipt-backed numbers (fixed evaluation sets, not open-domain accuracy):
+
+| Evidence | Count | What it proves |
+|---|---:|---|
+| Corpus audit accuracy | 93/93 | `refuted` 41 · `supported` 37 · `undetermined` 15; 0 false refusals, 0 illegal citations |
+| Held-out probes | 39 | Disjoint from the golden set, with 7 controls that still decide; verdict, atoms, cited cards and near-miss reasons match kernel and page |
+| Court fixtures | 33/33 | 12 verdicts, 13 arguments, 5 anchor bridges, 3 inputs |
+| Batch fixtures | 6/6 | Dedup, cross-source conflict, 8-source cap, ninth refused, all-not-in-source, empty claim |
+| Anchor uplift baseline | 8/8 | Rules lose; fixed reference anchors win; live 3B proposes the same bridge; removing anchors returns to `not_in_source` |
+| Acceptance gates | 48 | Fixtures, AI firewall, batch, API contract, citation audit, browser smoke, receipts |
+| Unit tests | 10 | Core invariant tests under `tests/` |
+| Evidence cards / sources | 112 / 41 | Legacy corpus audit, bound by SHA-256 in the run receipt |
+
+Measured latency: hosted 3B run recorded at 18.9s; local CPU 3B docket 20–35s; 1.5B fast profile 8–12s. These numbers describe the fixed sets and measured hardware, not open-domain recall.
+
 ```bash
 python -m core.court --fixtures      # 33/33 court fixtures
 python -m core.court --live          # real local model, writes evidence/court_live.json
@@ -202,6 +230,7 @@ These are real, not decorative.
 4. **No key and no model means a rules-only docket.** The page says `RULES-ONLY DOCKET`; it does not fake AI. Static `file://` always says `RECORDED LIVE AI RUN`, never `LIVE`.
 5. **One claim at a time; batch is one claim × up to 8 sources; English-first.** Heavy paraphrase or a source in another language can return `not_in_source`. This is a finding about the supplied source, not a claim that the statement is false.
 6. **Not an authoritative fact-check.** The judge checks whether the source states the claim, not whether the source itself is correct.
+7. **Throughput.** One docket at a time over a standard-library HTTP server; no queue, cache or concurrency pool. Local CPU 3B runs 20–35s per docket, 1.5B 8–12s; the hosted black-box run recorded 18.9s. This is a demo/research build, not a rated production service.
 
 ## Stack, data and provenance
 

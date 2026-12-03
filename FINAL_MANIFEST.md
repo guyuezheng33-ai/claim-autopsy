@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (37308f4add2a09709a2e5fef8aa12e04) that binds 66 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (7b8739b126d174f81667106c0a058c6b) that binds 66 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -78,6 +78,7 @@ project file not listed in its own table — it cannot hash itself.
 | File | Bytes | SHA256 (first 16) |
 | .dockerignore | 463 | 82c87b1792faebf9 |
 | .gitattributes | 246 | d786b12647e3d229 |
+| .github/workflows/tests.yml | 702 | ec59da049ce57037 |
 | .gitignore | 127 | 63be6eda6b057a24 |
 | ARCHITECTURE.md | 103494 | 58c799af1bb644ec |
 | COMPETITION_SCORECARD_CN.md | 13341 | 5d53e9bac74c4cd9 |
@@ -86,11 +87,11 @@ project file not listed in its own table — it cannot hash itself.
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
 | JUDGE_PATH.md | 4535 | 9ebd52fb825e7c9f |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
-| PRODUCT.md | 11213 | 97df89ab4a6a17d3 |
-| README.md | 18409 | 11d523c4f539ff57 |
+| PRODUCT.md | 10964 | 35980fae39cd2e1c |
+| README.md | 21075 | 2aad892f1422d05e |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 19559 | 845bc2da171d2a21 |
-| USER_TODO.md | 12967 | 4cfe4739060d8241 |
+| SUBMISSION.md | 21101 | 6957629057b7c2e9 |
+| USER_TODO.md | 13062 | 5996bb55d6eb911a |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 134593 | 815bcec5e5fd2998 |
@@ -155,7 +156,7 @@ project file not listed in its own table — it cannot hash itself.
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
 | evidence/_cards_evidence_backup.jsonl | 98892 | e19d83bf947e708a |
-| evidence/acceptance_final.json | 15509 | bee5510a50264b9d |
+| evidence/acceptance_final.json | 15509 | 4b438353e8e1a9cf |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -176,7 +177,7 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7702 | 29f425846cf21ec3 |
+| evidence/run_receipt.json | 7702 | b44241fce707f811 |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
 | evidence/screenshots/02-real-model-mistake.png | 89405 | f91cd662172b45f6 |
@@ -218,10 +219,10 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/sessions/2026-11-22T03-45-59Z_self.json | 2211 | 9cb7d0d22de59917 |
 | evidence/video_script.md | 3919 | 3f2f73342a3b71a5 |
 | evidence/withdrawn_demo.json | 869 | 3e14d67df6fc654d |
-| pyproject.toml | 642 | 639be2c3a33078b4 |
+| pyproject.toml | 690 | 106d2e021ada8355 |
 | requirements.txt | 170 | 350463f5f1361c2c |
 | scope.json | 834 | adf9f87b21d6cd92 |
-| serve.py | 20380 | c80e9675af3820ef |
+| serve.py | 20409 | f7bc9597ac9f25f0 |
 | soldieros/scope.json | 1619 | 730d6d60928880ee |
 | tests/__init__.py | 0 | e3b0c44298fc1c14 |
 | tests/test_core_invariants.py | 3816 | 5e00d6cc5053656d |

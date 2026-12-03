@@ -5,6 +5,9 @@ description = "Citation court: AI prosecution and defence raise parameters; a de
 requires-python = ">=3.11"
 dependencies = []
 
+[project.scripts]
+claim-autopsy = "serve:main"
+
 [tool.ruff]
 line-length = 110
 extend-exclude = [

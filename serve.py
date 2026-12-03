@@ -411,7 +411,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, json.dumps({"error": "analyze_failed", "kind": type(exc).__name__}))
 
 
-if __name__ == "__main__":
+def main():
     ready = llm.ensure_local_server()
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
     srv.daemon_threads = True
@@ -422,3 +422,7 @@ if __name__ == "__main__":
     else:
         print("Tip: run `python tools/get_model.py` for local AI, or set LLM_API_KEY.")
     srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

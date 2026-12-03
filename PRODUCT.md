@@ -69,12 +69,7 @@ volume these teams actually face.
   support, refutation or `not_in_source` with the exact quoted span. Coverage is 100% by
   construction, and the measured question becomes precision on near-verbatim citations, not
   whether an unbounded proposition happens to be in a 112-card corpus.
-- **Verification is part of the product, not of the pitch.** 44 acceptance gates, a run
-  receipt binding the green run to 17 files by SHA-256, a second receipt binding the external
-  evaluation to the sample files and the run that scored them, the shipped page clicked in a
-  real browser on every run (including all three citation findings), an error review that must
-  account for every wrong external decision, and an external benchmark that is a gate rather
-  than a slide.
+- **Verification is part of the product, not of the pitch.** 48 acceptance gates, a run receipt binding the green run to 66 artefacts by SHA-256, a second receipt binding the external evaluation to the sample files and the run that scored them, the shipped page clicked in a real browser on every run (including all three citation findings), an error review that must account for every wrong external decision, and an external benchmark that is a gate rather than a slide.
 
 ## 4. What evidence exists today, and what is still missing
 
@@ -91,12 +86,10 @@ checkable.
   `used`, `discarded`, `re_prompted` or `no_opinion`, one sentence of why, and whether they
   would pay — and the recorder refuses to write one without it, so the first outside opinion
   cannot arrive as a compliment with no outcome attached.
-- **Four sessions exist, all the builder's own.** The three earlier ones (the first with 6 inputs,
-  5 atoms, 2 answered, 3 refused and 1 input that produced no checkable claim) belong to previous
-  kernels and are labelled `historical:kernel_changed`; the newest was recorded after the
-  outcome-class fix and replays on the current kernel, documenting the one refusal and the two
-  refutations that change had to preserve. None is a customer session, and A40 prints the
-  external-operator count as 0 rather than letting the sentence blur. `tools/run_external_session.py`
+- **Six recorded sessions, all the builder's own.** Only one replays on the current kernel
+  and corpus; the rest belong to previous kernels and are labelled `historical:kernel_changed`.
+  None is a customer session, and A40 prints the external-operator count as 0 rather than letting
+  the sentence blur. `tools/run_external_session.py`
   turns the next one into a guided ten-minute conversation: three fixed claims in a named scenario
   (paper abstract, news brief or customer-service reply), the real verdict
   printed first, then the reviewer block.
