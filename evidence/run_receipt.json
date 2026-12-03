@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-03T18:44:44Z",
+  "generated_at": "2026-12-03T18:55:51Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "e979c1dfb773d1a9284c3e7987f121a615a758059d94d08760e0a47309a91271",
+  "stdout_sha256": "4fc0b204e696b270ab9fc0223d5f71de2a8e570de8e5772103d3985aabfcb42e",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -73,8 +73,8 @@
     "deploy/cloudrun/Dockerfile": "b1cb5b6bae48b39e06103bd9a1dc706972aed2c346a29253fbd8b0f4bb215921",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
     "README.md": "2aad892f1422d05e7cc7c93435c33ed32c00f15a88c498a3fffb4d24db55ae3b",
-    "SUBMISSION.md": "6957629057b7c2e986a036568ae453e28133516624ecafd3c5ce6d14de8dd8ba",
-    "COMPETITION_SCORECARD_CN.md": "5d53e9bac74c4cd91b873daeba984f69930c2dbb092fed74f1c2ba99dc465726",
+    "SUBMISSION.md": "ecc67a08dd79064f6f143cd648d047c1dfec65b05f3c9f454f6f2d0b8e14a19c",
+    "COMPETITION_SCORECARD_CN.md": "0a2f462fbd02f7d576afdb42a8b3e5d5acedbb5c99c238a5f8f85a4595b18241",
     "JUDGE_PATH.md": "9ebd52fb825e7c9fa7c728d02814dc19aa2ab51110dfc5ceaf37a20a82d393d1",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
     "evidence/screenshots/02-real-model-mistake.png": "f91cd662172b45f67137b2286b32a3a7f5710e01d24bed5ad6f169929456b9a3",
@@ -89,5 +89,5 @@
     "evidence/screenshots/25-court-live.png": "9bfc4ca4c6080b19f3f2ebbd9e790fa4c883f416178106f27673d73fa1c30441",
     "evidence/screenshots/26-court-batch.png": "42ba50428bc3f490dbf619a2cd1fb5e321cf62bed371698943cd6f4382fa02da"
   },
-  "receipt_id": "7b8739b126d174f81667106c0a058c6b"
+  "receipt_id": "ef6a8c80ba138863b90d88f6c70ec355"
 }

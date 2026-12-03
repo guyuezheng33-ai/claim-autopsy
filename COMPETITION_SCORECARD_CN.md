@@ -47,11 +47,11 @@
 
 **证据**
 
-- `python -m core.audit final` → **48/48 all_pass=True**（48 个验收 gate，不是 48 条单元测试；`tests/` 下另有 10 个 pytest，10 passed）。
+- `python -m core.audit final` → **48/48 all_pass=True**（48 个验收 gate，不是 48 条单元测试；`tests/` 下另有 10 个单元测试，10 passed）。
 - `python -m core.court --fixtures` → **33/33**：12 个判决、13 个论据、5 个锚点、3 个输入。
 - `python -c "from core.court_batch import run_fixtures; ..."` → **6/6** 批量夹具：去重、跨源冲突、8 源上限、第 9 源拒绝、全未述、空 claim。
 - `python tools/run_ai_uplift.py` → 参考锚点 **8/8**；`--live` 3B **8/8**，去除锚点控制 **8/8** 回到 `not_in_source`。`evidence/ai_uplift.json` 的 summary 与逐案例字段一致，`model_live=true`。
-- `evidence/run_receipt.json`：正式收据，`exit=0`，56 个 artefact（代码、数据、页面、文档、7 张截图、57.4 秒视频、公开 walkthrough）逐一绑定 SHA-256。
+- `evidence/run_receipt.json`：正式收据，`exit=0`，66 个 artefact（代码、数据、页面、文档、7 张截图、57.4 秒视频、公开 walkthrough）逐一绑定 SHA-256。
 - `evidence/ai_uplift.json`：3B live 8 案例基准 **8/8**，含 8/8 去锚控制；`evidence/court_live.json` 的 `runs` 同时保留 1.5B 与 3B 各 6 案例，根 `cases` 仍是 1.5B 静态回放。
 - `python tools/browser_check.py`：Edge 实测 10 个 corpus demo + 3 个 citation demo + court 静态 recorded + 4 源批量 + **`?judge=1` 五步路径**；**0 JS 异常、0 外网请求、112 卡**，`judge_path_ok=true`。
 - 公开仓库 `https://github.com/guyuezheng33-ai/claim-autopsy` 与 Pages 已上线；Pages 返回 200，页面资源无 `/api/status` 404。
