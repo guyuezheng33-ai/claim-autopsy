@@ -86,7 +86,7 @@ form. Do not call the rail a live model call.
 ## Step 2.5. Deploy a permanent hosted endpoint (owner: you, ~30 min)
 
 Why this is parked here: the HF free tier cannot create a Docker Space (402, PRO $9/mo);
-Render/Koyeb/Railway free RAM is 512 MB–1 GB and cannot hold the 2.1 GB 3B weight. Chosen route is
+Render/Koyeb/Railway free RAM is 512 MB–1 GB and cannot hold the 2.10 GB 3B weight. Chosen route is
 **Google Cloud Run Always Free**: scale-to-zero, up to 32 GiB memory allowance, no charge inside
 free quota; a billing card is required but quota usage does not bill.
 

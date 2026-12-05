@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (1627bb9043320c2c4932bf0a8ef791aa) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (cafb181aa7e74c37ebfc0ff942abd476) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -88,15 +88,15 @@ manifest is the only project file not listed in its own table — it cannot hash
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
 | EXTERNAL_REVIEW.md | 3504 | 4d55c4253abfd4bf |
-| FIX-PLAN.md | 9606 | 8d62bfe319cd1de3 |
-| JUDGE_PATH.md | 5502 | 10dd6473cf458836 |
+| FIX-PLAN.md | 9710 | efa8a89d234e308b |
+| JUDGE_PATH.md | 5514 | b181877a22d33503 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | OWNER-TODO.md | 5126 | 793a9f5acf511923 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 32101 | bc2cda901ca6f8d3 |
+| README.md | 32149 | d23056eb844b6a82 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 41603 | 2fbb7fe75931301a |
-| USER_TODO.md | 13000 | 21b014e9874bd2ea |
+| SUBMISSION.md | 41639 | be69dc845bbde939 |
+| USER_TODO.md | 13001 | 3c6d887570dc7cd9 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 136787 | eff79f26e330ae66 |
@@ -127,7 +127,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | data/court_replay.json | 31216 | 49032301a7352641 |
 | data/dossier_cases.json | 2267 | c5da39316274e995 |
 | data/error_review.json | 4065 | c8911f33b4db1202 |
-| data/external/README.md | 1409 | da74d3616e714f5c |
+| data/external/README.md | 1450 | 47b7c0a3f0748ba9 |
 | data/external/SOURCES.md | 7683 | cf4385dea1fd5e62 |
 | data/external/cards_evidence_review.json | 4504 | 0edf5ad950d0d3ba |
 | data/external/pages/.gitignore | 78 | 780664a5ab2d78cd |
@@ -161,7 +161,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
-| evidence/acceptance_final.json | 15662 | 2ec158d7600d3fb3 |
+| evidence/acceptance_final.json | 15662 | cf6df34384c57139 |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -181,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | fd984787ced0c406 |
+| evidence/run_receipt.json | 7992 | fcfb5816d97235ba |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -258,7 +258,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/js_ui_verify.js | 12327 | 6b75ab192f279c82 |
 | tools/js_verify.js | 746 | 00299515b9b52d2e |
 | tools/make_court_screenshots.py | 4680 | 75d1b44b3bea874a |
-| tools/make_eval_receipt.py | 7318 | c5018f2abc7fb775 |
+| tools/make_eval_receipt.py | 7541 | 71e226c019bc93dc |
 | tools/make_guard_set.py | 10580 | 2829844a43877aa0 |
 | tools/make_holdout2.py | 9517 | b2af8a7f53438e93 |
 | tools/make_receipt.py | 8780 | 17a1628f5033c7a3 |
@@ -278,4 +278,4 @@ manifest is the only project file not listed in its own table — it cannot hash
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
 | web/demo.html | 4790 | 896b348f5b4392cd |
 | web/dossier_replay.js | 4137 | 530c83067fe529d5 |
-| web/index.html | 248695 | 28932fd5ad40cf84 |
+| web/index.html | 248707 | 9282bc631ab595c7 |

@@ -4,7 +4,7 @@ Paste-ready English copy for the Devpost fields. Numbers match the current repos
 
 > **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` and click **Next →** five times: a fabricated quotation is struck, a real recorded model mistake is struck, an exact quote is accepted, four sources disagree without a winner, and the receipt closes the loop. A 57.4 s captioned screen recording is at `evidence/demo_60s.mp4`.
 >
-> **Status, stated first:** the hosted Qwen2.5-3B endpoint is **not deployed**, so the public page is an offline replay. It says so in a note at the top, labels every AI result as a recording, and never shows `LIVE`. Live AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 2.0 GB model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
+> **Status, stated first:** the hosted Qwen2.5-3B endpoint is **not deployed**, so the public page is an offline replay. It says so in a note at the top, labels every AI result as a recording, and never shows `LIVE`. Live AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 1.96 GiB (2.10 GB) model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
 >
 > **Re-run it yourself (no model, no key):** `python -m unittest discover -s tests -t .` (17 tests) · `python -m core.court --fixtures` (33/33) · `python -m core.audit final` (48/48).
 >
@@ -157,7 +157,7 @@ This build has not run a third-party user study. The usefulness evidence here is
 ## 7. How it was built
 
 - **Backend:** Python 3.13 standard library. `core/dossier.py` assembles the handoff pack (source shortlist, per-conclusion mappings, unsupported and disagreement pages, Markdown export). `core/court.py` is the background matcher and dossier builder for one-claim trials. `core/llm.py` owns the model provider, local server lifecycle and strict advocate protocol. `serve.py` is a stdlib HTTP server with ten endpoints; `/api/dossier` builds the pack, and `/api/trial_stream` returns ordered NDJSON phase events (rules → evidence → AI advocates, with heartbeats → matcher) so a slow CPU run is observable rather than a blank wait.
-- **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 2.0 GB, CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
+- **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 1.96 GiB (2.10 GB), CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
 - **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page is wired to the hosted Qwen2.5-3B endpoint (recorded/offline until it is deployed); on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
 - **Data:** 4 dossier fixtures, 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
 - **Testing:** 48 acceptance gates (not 48 unit tests), 17 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch matcher modes, 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
@@ -313,7 +313,7 @@ python serve.py
 # http://127.0.0.1:8765
 ```
 
-No API key is required for the local path. `python tools/get_model.py` downloads the 2.0 GB
+No API key is required for the local path. `python tools/get_model.py` downloads the 1.96 GiB (2.10 GB)
 model once; without it `python serve.py` runs rules-only and the page says so. If the judge
 prefers not to run Python, the public page shows the labelled rail and recorded fixtures; the
 hosted 3B endpoint is wired but not yet deployed, and the note at the top of the page says so.

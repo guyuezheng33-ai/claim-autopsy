@@ -22,7 +22,7 @@ Paragraph text, offsets and per-card resolution live in `../evidence/`:
 paragraphs.jsonl        1,812 paragraphs with page/paragraph hashes
 cards_evidence.jsonl    100 cards: matched | reason | score | offsets | hashes
 retractions.jsonl       41 sources: retraction_status + checked_at
-external_eval.json      dev-slice metrics for the offline kernel
+external_eval_v4.json    dev-slice metrics for the offline kernel (v1 not retained; v2/v3 kept for audit)
 withdrawn_demo.json     synthetic retraction, before/after verdict
 DATA_STATUS.md          collection status + acceptance checklist
 ```

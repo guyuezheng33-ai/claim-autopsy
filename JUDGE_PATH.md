@@ -82,7 +82,7 @@ Run the same page locally with the 3B model:
 
 ```text
 git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy
-python tools/get_model.py --size 3b   # one-time, 2.0 GB; skip it for a rules-only run
+python tools/get_model.py --size 3b   # one-time, 1.96 GiB / 2.10 GB; skip it for a rules-only run
 python serve.py                       # starts llama.cpp (if installed) + the HTTP server
 # open http://127.0.0.1:8765/
 ```
