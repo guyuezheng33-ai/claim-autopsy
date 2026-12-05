@@ -1,4 +1,4 @@
-# Claim Lineage — Devpost submission copy
+# Claim Autopsy — Devpost submission copy
 
 Paste-ready English copy for the Devpost fields. Numbers match the current repository; do not replace them with rounder numbers.
 
@@ -14,7 +14,7 @@ Paste-ready English copy for the Devpost fields. Numbers match the current repos
 
 ## 1. Project title
 
-**Claim Lineage — conclusions mapped to the material behind them.**
+**Claim Autopsy — conclusions mapped to the material behind them.**
 
 ## 2. Elevator pitch
 
@@ -24,7 +24,7 @@ Took over an inherited report? Open it with the candidate sources. A local model
 
 For researchers and analysts who inherit reports they did not write: the first job is finding out what each conclusion actually rests on, without hand-checking every quotation alone. AI writing tools make this worse: a model can produce a confident sentence with a plausible but nonexistent citation. Existing chatbot answers give a label and a paragraph of explanation; they rarely show which supplied source actually contains the quoted proposition.
 
-Claim Lineage narrows the handoff to one definite question on the supplied text:
+Claim Autopsy narrows the handoff to one definite question on the supplied text:
 
 > Does the material back this conclusion — back it, pull against it, or never say it?
 
@@ -36,7 +36,7 @@ That question has a definite answer on the supplied text. The dossier returns a 
 - The model is allowed to lose. The visible product moment is a plausible AI argument being set aside because the source does not contain it.
 - The same quotation, the same matching layer, only the bridge changes: the 8-case uplift baseline is a controlled test of whether AI contributed anything, not a demo of a confident answer.
 
-| Question | Generic chatbot / label checker | Claim Lineage |
+| Question | Generic chatbot / label checker | Claim Autopsy |
 |---|---|---|
 | Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
 | What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |
@@ -49,7 +49,7 @@ That question has a definite answer on the supplied text. The dossier returns a 
 
 This build does not claim a new natural-language-inference model or an open-domain fact-checker. Its position relative to adjacent approaches:
 
-| Existing approach | What it typically does | Where Claim Lineage differs |
+| Existing approach | What it typically does | Where Claim Autopsy differs |
 |---|---|---|
 | Open-domain claim verification (e.g. FEVER-style systems) | Retrieves from a broad knowledge base, then labels the claim `supported` / `refuted` and cites an evidence sentence | No open-web or corpus retrieval here. The kernel judges only the material the user supplies, and reports when that material is silent; it does not browse outside it. |
 | Citation / provenance checking (e.g. scholarly manuscript review) | Checks whether an existing quotation actually supports the claim it is attached to, usually one citation at a time | The shipped product is a handoff pack: conclusions mapped to passages, an unsupported page and a disagreement page, each with character offsets, a quote hash and a struck-argument ledger — built for inheriting a report someone else wrote. |

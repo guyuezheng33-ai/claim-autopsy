@@ -39,11 +39,11 @@ Problem Framing (25%), **UX** = Usefulness & UX (25%), **TEST** = Testing & Comm
 
 | # | Problem | Fix | File | Dim |
 |---|---|---|---|---|
-| P2-1 | Two product names (Claim Lineage on the page and README, Claim Autopsy in the video, repo and court header) | Pick one for Devpost; keep the other as "formerly" | `SUBMISSION.md` §1, video title | ORIG |
+| P2-1 | Two product names (Claim Lineage on the page and README, Claim Autopsy in the video, repo and court header) | Unified to **Claim Autopsy** across README, SUBMISSION, JUDGE_PATH, USER_TODO, pyproject and the page; Lineage retired | `SUBMISSION.md` §1, page title | ORIG | Done |
 | P2-2 | "2.0 GB" model vs the 2.1 GB decimal file size (1.96 GiB) | Unified to the measured 2,104,932,768 B = 1.96 GiB / 2.10 GB | README, SUBMISSION, JUDGE_PATH, page note | TEST | Done |
-| P2-3 | `FINAL_MANIFEST.md` header still says "Freeze point: 2026-11-22" | Generate the date from the run | `tools/check_manifest.py` `HEAD` | TEST |
+| P2-3 | `FINAL_MANIFEST.md` header still says "Freeze point: 2026-11-22" | Date read from the run receipt `generated_at`, UTC fallback to today; no hard-coded date | `tools/check_manifest.py` `HEAD` | TEST | Done |
 | P2-4 | `evidence/DATA_STATUS.md` cites `evidence/external_eval.json` (v1), which is not in the repository (already absent before this pass) | Mark v1 as not retained; `data/external/README.md` lists the retained v4 file | `evidence/DATA_STATUS.md` §5, `data/external/README.md` | TEST | Done |
-| P2-5 | `tools/run_ai_uplift.py` defaults `--out` to the recorded evidence file, so a casual re-run overwrites live evidence | Default to a temp path; require `--out evidence/ai_uplift.json` explicitly | `tools/run_ai_uplift.py` | TEST |
+| P2-5 | `tools/run_ai_uplift.py` defaults `--out` to the recorded evidence file, so a casual re-run overwrites live evidence | Default to a temp dir file; `--out evidence/ai_uplift.json` required explicitly to update the recorded result | `tools/run_ai_uplift.py` | TEST | Done |
 | P2-6 | `tools/make_eval_receipt.py` still decodes child output with the console code page | Same UTF-8 decode as `make_receipt.py`: `encoding="utf-8", errors="replace"`, `PYTHONIOENCODING=utf-8` | that file | TEST | Done |
 | P2-7 | `USER_TODO.md` Step 1 (create repo, first push) is already done and reads as pending | Collapse into "done" | `USER_TODO.md` | TEST |
 | P2-8 | README is 285 lines and ARCHITECTURE about 100 KB; the reviewer path is buried | Keep "Read this first" as the only thing above the fold; link the rest | `README.md` | TEST |

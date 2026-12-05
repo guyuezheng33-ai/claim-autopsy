@@ -1,6 +1,6 @@
 # Final manifest — what "final" means, and how to prove it later
 
-Freeze point: **2026-11-22** (project root `claim-autopsy/`). This file records the exact byte state
+Freeze point: **2026-12-05** (project root `claim-autopsy/`). This file records the exact byte state
 that passed the acceptance suite, so a later change is detectable instead of being a matter of memory.
 
 **Gate result at this freeze point** (generated from `evidence/acceptance_final.json`, never typed by
@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (cafb181aa7e74c37ebfc0ff942abd476) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (a8a12c0d79fa1911303bb7e90be4766f) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -79,24 +79,24 @@ manifest is the only project file not listed in its own table — it cannot hash
 | .dockerignore | 463 | 82c87b1792faebf9 |
 | .gitattributes | 422 | da1bb58ff79db46d |
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
-| .gitignore | 127 | 63be6eda6b057a24 |
+| .gitignore | 160 | d6eb52a7b9d1ebc6 |
 | ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
-| AUDIT.md | 21556 | cf969983b8cc0917 |
+| AUDIT.md | 21574 | ecbd25080194ef18 |
 | COMPETITION_SCORECARD_CN.md | 13783 | 897b26e67231dad5 |
 | CONTRACT.md | 959 | f9fbf9e9114524e9 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
 | EXTERNAL_REVIEW.md | 3504 | 4d55c4253abfd4bf |
-| FIX-PLAN.md | 9710 | efa8a89d234e308b |
-| JUDGE_PATH.md | 5514 | b181877a22d33503 |
+| FIX-PLAN.md | 9891 | baa97a5c9d522aef |
+| JUDGE_PATH.md | 5514 | cd345d587a73cf5d |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | OWNER-TODO.md | 5126 | 793a9f5acf511923 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 32149 | d23056eb844b6a82 |
+| README.md | 32196 | b4015edf687b40bb |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 41639 | be69dc845bbde939 |
-| USER_TODO.md | 13001 | 3c6d887570dc7cd9 |
+| SUBMISSION.md | 41639 | 403c2dff94560552 |
+| USER_TODO.md | 13001 | 23592f7c15af4ddf |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 136787 | eff79f26e330ae66 |
@@ -161,7 +161,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
-| evidence/acceptance_final.json | 15662 | cf6df34384c57139 |
+| evidence/acceptance_final.json | 15662 | c88cf13c2d7414d3 |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -181,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | fcfb5816d97235ba |
+| evidence/run_receipt.json | 7992 | a215f1641a095ce0 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -224,7 +224,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/sessions/2026-11-22T03-45-59Z_self.json | 2211 | 9cb7d0d22de59917 |
 | evidence/video_script.md | 3919 | 3f2f73342a3b71a5 |
 | evidence/withdrawn_demo.json | 869 | 3e14d67df6fc654d |
-| pyproject.toml | 779 | 12b3ed71006b1f86 |
+| pyproject.toml | 779 | d896237d0482aa23 |
 | requirements.txt | 170 | 350463f5f1361c2c |
 | scope.json | 1112 | 4f1d23508d1a9c95 |
 | serve.py | 23309 | 74558a0d0312d363 |
@@ -244,7 +244,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/check_hosted_live.py | 6710 | f4868e1c10eeec37 |
 | tools/check_label_noise.py | 5069 | a28b138b2a2c381f |
 | tools/check_links.py | 6084 | 66019380e615d19c |
-| tools/check_manifest.py | 6042 | f5e7654cb3939e99 |
+| tools/check_manifest.py | 6384 | 015a36fb04c3df5b |
 | tools/check_offline_page.py | 6920 | 0b03990f65b5a2da |
 | tools/check_retractions.py | 978 | 2e9a406f94a491ca |
 | tools/coverage_headroom.py | 5772 | 254fb5f874dc02fa |
@@ -266,7 +266,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/measure_ai_lift.py | 4687 | 8eb35b0c73e7741b |
 | tools/normalize_eol.py | 2242 | 9d262f067385d638 |
 | tools/restate_vitd_card.py | 1465 | d76288481191203a |
-| tools/run_ai_uplift.py | 5901 | 9ca2057d0bf8c3fb |
+| tools/run_ai_uplift.py | 6088 | d180a4c2f56d6042 |
 | tools/run_external_session.py | 8164 | b6e31ec2a6b4ed7d |
 | tools/session_log.py | 7287 | 740af53575e8c6c0 |
 | tools/stage_hf_space.py | 2874 | bb9c963d5ca314fd |
@@ -276,6 +276,6 @@ manifest is the only project file not listed in its own table — it cannot hash
 | web/court.js | 53606 | 53d42007129d2a56 |
 | web/court_batch_replay.js | 12351 | 7518b86559b14af3 |
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
-| web/demo.html | 4790 | 896b348f5b4392cd |
+| web/demo.html | 4790 | 5c442b79bdf23a88 |
 | web/dossier_replay.js | 4137 | 530c83067fe529d5 |
-| web/index.html | 248707 | 9282bc631ab595c7 |
+| web/index.html | 248707 | be668f6d3db6e00e |

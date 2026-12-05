@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-05T10:59:22Z",
+  "generated_at": "2026-12-05T11:18:58Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "3381d8d841722dd6e5b782e258e66b3fe25897e33110bc7c6b23696086b61074",
+  "stdout_sha256": "58d7d1649fb50e5bee338085ccccc25327bf5a9bcde2ee8b039d6350e846d743",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -49,8 +49,8 @@
     "evidence/paragraphs.jsonl": "084ada8b292013747f433b4003ff88d6154749bdd68decc1e288931fc74b4881",
     "evidence/court_live.json": "2c0e6d63c2920e618f5e0035359865225edf2d5f03f558e47beec69fb197aaf1",
     "evidence/ai_uplift.json": "b153e186bf35424989c886286534e71bd8a03882fda2ae2cc4b268a721515d18",
-    "web/index.html": "9282bc631ab595c776744713f0cce3be986f0b73aaed501df5a3291de62abe62",
-    "web/demo.html": "896b348f5b4392cd0f2925612945c6b693503ab9ca7e098a2544f51174937ff6",
+    "web/index.html": "be668f6d3db6e00e3ca70a6c3b9b0af2857320b96eaba7cf139177bdac955115",
+    "web/demo.html": "5c442b79bdf23a88f38a91438214dce20fbe91b357696a2af653f1bae014b4a7",
     "web/app.js": "6f1f3f1a4faddc3d45f945a6e34c7e06fbebe97a72539c4776e5f5608cc2a8a5",
     "web/court.js": "53d42007129d2a56ea7ee477badc88e0ba5a467f7ea0ef58469e1d76f53e8030",
     "web/court_replay.js": "989e2c890efc8ea8ae312dd8c3b7b1c5b956c32210a099098d04dbe85db8bdf6",
@@ -62,7 +62,7 @@
     "tools/get_model.py": "3df1df2db93967c23b3ec5121cde59ada83a6fb38a9e27b3164645ab98c1c454",
     "tools/build_court_replay.py": "95415271c6c51eb399d48f42b771c5a57298d1c6ac11dee5f681b2228a88f6e9",
     "tools/build_court_batch_replay.py": "7ba3a9f760ea0a2832b9c75368acefd7e09dc5b38af3b60abec599790678962a",
-    "tools/run_ai_uplift.py": "9ca2057d0bf8c3fb298c5729f4ccff5498121d206a2680b630e196c93e5d8ca9",
+    "tools/run_ai_uplift.py": "d180a4c2f56d60426f74e07655def736c212e5184546437f8ba395b2cc3bac6e",
     "tools/check_hosted_live.py": "f4868e1c10eeec3765854692483e1e0153b1b3b499d5e76b46d01433760dd2e1",
     "tools/stage_hf_space.py": "bb9c963d5ca314fd3132e14a9a64b801800942b63b2836a13fccc630e9e4ec90",
     "evidence/hosted_live.json": "37dee0cdfdb286223ffd6b15c5e177d7e0bd479d539a4ff27cec0ebba4df163e",
@@ -72,10 +72,10 @@
     "deploy/hf-space/.gitattributes": "4dd72a420a9bff0e239a097040f54d6f26513968aa2db823cfda0fc21880156d",
     "deploy/cloudrun/Dockerfile": "9761a9f9353b70b216391828cc0dc58d6cfd620cf4e49f2e7217f7ca63a1b699",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
-    "README.md": "d23056eb844b6a824eb4a638a4c09b362d5f48ab58aad3bc48838e1d555dda66",
-    "SUBMISSION.md": "be69dc845bbde939c659341c7065d7f7a2ec7ba73f3141674b2526dc8e2c9be8",
+    "README.md": "b4015edf687b40bb9129dbdd969a5032238206cba816a0b09c2bade1d62fc0ce",
+    "SUBMISSION.md": "403c2dff9456055240e1b3daf8ea31b61238cf4c4429c86c4f1ab03168b20b0a",
     "COMPETITION_SCORECARD_CN.md": "897b26e67231dad5f31407815867ec3f39794b94a7f42ab4fb9181eb116daa05",
-    "JUDGE_PATH.md": "b181877a22d335031eda08c4b12765a8715a961ac7768a5eb4f97948ffdd6c3c",
+    "JUDGE_PATH.md": "cd345d587a73cf5dd6676acfd81895198f949b8730ea8d0fb805be0aff587cea",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
     "evidence/screenshots/02-real-model-mistake.png": "f91cd662172b45f67137b2286b32a3a7f5710e01d24bed5ad6f169929456b9a3",
     "evidence/screenshots/03-accepted-quote.png": "4712e17859c0dcb2444d541266ef5c462012fb3684910473937266f631a0c279",
@@ -92,5 +92,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "cafb181aa7e74c37ebfc0ff942abd476"
+  "receipt_id": "a8a12c0d79fa1911303bb7e90be4766f"
 }

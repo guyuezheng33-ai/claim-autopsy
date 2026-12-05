@@ -200,7 +200,7 @@ prediction of the judges' scores.
   uncommon framing; refusals and cross-source disagreements are first-class outputs, not errors.
 - **The judge's question:** "Is this a report-handoff tool or a citation court, and who is the
   one user?"
-- **Not answerable yet:** two product names (Claim Lineage / Claim Autopsy); the page leads with
+- **Resolved:** product name unified to **Claim Autopsy** (Claim Lineage retired). Still open: the page leads with
   the rules-only handoff pack while the original idea lives behind a "legacy" toggle; the
   inherited-report user is asserted, not observed.
 

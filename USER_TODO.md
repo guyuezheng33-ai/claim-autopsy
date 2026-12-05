@@ -1,4 +1,4 @@
-# Claim Lineage — user handoff checklist
+# Claim Autopsy — user handoff checklist
 
 The dated owner checklist is `OWNER-TODO.md`; this file is the detailed how-to behind it.
 

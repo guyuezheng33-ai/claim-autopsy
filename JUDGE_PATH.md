@@ -1,4 +1,4 @@
-# Claim Lineage — three-minute judge path and live test
+# Claim Autopsy — three-minute judge path and live test
 
 ## Primary: recorded rail, no install (hosted endpoint pending deploy)
 

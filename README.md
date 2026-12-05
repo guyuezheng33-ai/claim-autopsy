@@ -1,10 +1,10 @@
-# Claim Lineage
+# Claim Autopsy
 
 [![tests](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml/badge.svg)](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml)
 
 **Every conclusion in an inherited report, mapped to the material behind it — exported as a Markdown dossier.**
 
-You took over a report nobody walked you through. Open it alongside the candidate sources; Claim Lineage lines each conclusion up with the passage that backs it, sets aside the lines that stand on nothing here, and flags where the sources disagree. What you leave with is a dossier: a line-by-line handoff pack you can read through and pass on.
+You took over a report nobody walked you through. Open it alongside the candidate sources; Claim Autopsy lines each conclusion up with the passage that backs it, sets aside the lines that stand on nothing here, and flags where the sources disagree. What you leave with is a dossier: a line-by-line handoff pack you can read through and pass on.
 
 It works only on the text in front of you. It does not browse the open web, and it does not say whether the material itself is true. Its job is the handoff map: which passage rests on which source, and where the map has gaps.
 
@@ -17,7 +17,7 @@ It works only on the text in front of you. It does not browse the open web, and 
   1. `python -m unittest discover -s tests -t .` → 17 tests pass.
   2. `python -m core.court --fixtures` → `"passed": 33, "total": 33`, including a fabricated quotation struck as `quote_not_found`.
   3. `python -m core.audit final` → `Result 48/48  all_pass=True`. Node.js is needed for the page-parity gates. Gate A38 clicks the built page only when Playwright and Edge/Chromium are installed; without them it passes with the text "no browser available", so read its detail line. For the final submission run `python -m core.audit final --strict`: then a missing browser makes A38 fail instead of skipping.
-- **One failure case you can reproduce:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source does back the claim in other words (for example aspirin / acetylsalicylic acid), the rules-only matcher answers `not_in_source` 8 times out of 8: `python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8` (pass any `--out` path; the default overwrites the recorded live result in `evidence/ai_uplift.json`). The recorded live 3B run fixed all 8 only through grounded anchor bridges, and removing the anchors returns all 8 to `not_in_source`. Out of sample, the legacy corpus kernel did no better than chance: on the one-time 360-claim hold-back slice (2026-11-20 kernel) it decided 10 claims and got 5 wrong (`evidence/external_eval_holdback.json`).
+- **One failure case you can reproduce:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source does back the claim in other words (for example aspirin / acetylsalicylic acid), the rules-only matcher answers `not_in_source` 8 times out of 8: `python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8` (the default writes a gitignored scratch file under evidence/; pass `--out evidence/ai_uplift.json` deliberately to update the recorded live result). The recorded live 3B run fixed all 8 only through grounded anchor bridges, and removing the anchors returns all 8 to `not_in_source`. Out of sample, the legacy corpus kernel did no better than chance: on the one-time 360-claim hold-back slice (2026-11-20 kernel) it decided 10 claims and got 5 wrong (`evidence/external_eval_holdback.json`).
 - **Not yet tested by outsiders:** all 6 recorded usage sessions are by the builder (gate A40 prints `0 by an external operator`). [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md) is the protocol for the first outside sessions.
 
 ![Handoff dossier: report conclusions on the left, each lined up with its source passage; unsupported lines and source disagreements listed below](evidence/screenshots/20-court-landing.png)
@@ -38,7 +38,7 @@ Who it is for: researchers and analysts who inherit reports they did not write, 
 
 ## Why this is not another chatbot answer
 
-| Question | Generic chatbot / label checker | Claim Lineage |
+| Question | Generic chatbot / label checker | Claim Autopsy |
 |---|---|---|
 | Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
 | What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |

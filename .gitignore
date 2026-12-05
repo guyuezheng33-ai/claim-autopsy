@@ -6,6 +6,7 @@ __pycache__/
 Thumbs.db
 *.log
 serve.pid
+evidence/ai_uplift.scratch.json
 .pytest_cache/
 .forge_lock.json
 .forge_lock/

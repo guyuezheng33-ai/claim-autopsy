@@ -5,6 +5,7 @@ deliverable file. `python tools/check_manifest.py --write` regenerates it after 
 intentional change; without --write it only verifies the current table and exits non-zero
 on drift, so "has this been edited since the freeze?" is a command, not a memory.
 """
+import datetime
 import hashlib
 import json
 import pathlib
@@ -13,6 +14,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "FINAL_MANIFEST.md"
+_RECEIPT = ROOT / "evidence" / "run_receipt.json"
+FREEZE_DATE = (json.loads(_RECEIPT.read_text(encoding="utf-8")).get("generated_at", "")[:10]
+               if _RECEIPT.exists() else "") or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 SKIP_DIRS = {"evidence/history"}
 # Runtime logs change whenever the demo starts or stops; they are not deliverables
 # and must not make the frozen manifest drift after a successful run.
@@ -23,6 +27,7 @@ SKIP_FILES = {
     "evidence/llama_stderr.log",
     "evidence/local_llm.log",
     "serve.pid",
+    "evidence/ai_uplift.scratch.json",
 }
 
 
@@ -56,7 +61,7 @@ def digest(rel):
 
 HEAD = """# Final manifest — what "final" means, and how to prove it later
 
-Freeze point: **2026-11-22** (project root `claim-autopsy/`). This file records the exact byte state
+Freeze point: **{date}** (project root `claim-autopsy/`). This file records the exact byte state
 that passed the acceptance suite, so a later change is detectable instead of being a matter of memory.
 
 **Gate result at this freeze point** (generated from `evidence/acceptance_final.json`, never typed by
@@ -108,7 +113,7 @@ def build():
     for rel in tracked():
         size, h = digest(rel)
         rows.append(f"| {rel} | {size} | {h} |")
-    return HEAD.replace("{gate}", gate_block()) + "\n".join(rows) + "\n", len(rows) - 1
+    return HEAD.replace("{gate}", gate_block()).replace("{date}", FREEZE_DATE) + "\n".join(rows) + "\n", len(rows) - 1
 
 
 def verify():

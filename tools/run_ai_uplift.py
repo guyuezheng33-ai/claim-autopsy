@@ -18,7 +18,7 @@ sys.path.insert(0, ROOT)
 from core import court, llm
 
 CASES = os.path.join(ROOT, "data", "ai_uplift_cases.json")
-OUT = os.path.join(ROOT, "evidence", "ai_uplift.json")
+OUT = os.path.join(ROOT, "evidence", "ai_uplift.scratch.json")
 
 
 def load_cases():
@@ -104,7 +104,9 @@ def run_case(case, live):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="also run the local model")
-    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--out", default=OUT,
+                    help="output path; defaults to the scratch file. Pass "
+                         "evidence/ai_uplift.json deliberately to update the recorded live result.")
     args = ap.parse_args()
     live = args.live and llm.available()
     cases = [run_case(c, live) for c in load_cases()]
