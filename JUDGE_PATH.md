@@ -6,7 +6,7 @@ Open the public page:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
-The free-form form is wired to a hosted **Qwen2.5-3B-Instruct Q4_K_M** CPU endpoint; that permanent endpoint is not deployed yet, so the public page currently shows `HOSTED API OFFLINE`. The badge reads `HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`; the checker never trusts the badge on its own.
+The free-form form is wired to a hosted **Qwen2.5-3B-Instruct Q4_K_M** CPU endpoint; that permanent endpoint is not deployed yet. The page therefore opens with a note at the top, "Offline replay, not a fault", that gives the local command, and the court badge goes from `RECORDED · CHECKING HOSTED 3B` to `HOSTED API OFFLINE` within a few seconds. The badge reads `HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`; the checker never trusts the badge on its own. `python tools/check_offline_page.py` verifies the offline behaviour in a real browser.
 
 A recorded temporary-tunnel snapshot (not a live permanent URL) is in `evidence/hosted_live.json`:
 
@@ -81,8 +81,9 @@ quote and character offsets, the struck quote with `quote_not_found`, and the mo
 Run the same page locally with the 3B model:
 
 ```text
-python tools/get_model.py --size 3b   # one-time, 2.0 GB
-python serve.py                       # starts llama.cpp + the HTTP server
+git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy
+python tools/get_model.py --size 3b   # one-time, 2.0 GB; skip it for a rules-only run
+python serve.py                       # starts llama.cpp (if installed) + the HTTP server
 # open http://127.0.0.1:8765/
 ```
 
@@ -97,7 +98,9 @@ model is available, the page says `RULES-ONLY DOCKET`; it never fakes AI.
 | `LIVE AI · JUDGE VERIFIED` | This trial called the live model; the receipt names the 3B model |
 | `RECORDED LIVE AI RUN` | A frozen dossier from a real earlier run; no model called now |
 | `ADVERSARIAL FIXTURE` | Hand-written trap; no model called |
-| `HOSTED API OFFLINE` | The page could not reach the endpoint; it does not fall back silently |
+| `RECORDED · CHECKING HOSTED 3B` / `HOSTED · WAKING 3B` | An endpoint is configured and has not confirmed a model yet; the page stays in recorded mode |
+| `HOSTED API OFFLINE` | Offline replay, not a fault: nothing answered at the endpoint (today: not deployed). New text is not run and no recording is shown as its result |
+| `HOSTED · RULES ONLY` / `LOCAL · RULES ONLY` | A server answered but no model became ready; dockets are rules-only |
 
 The recorded rail and the hosted trial are separate. The rail is stable for a three-minute read;
 the free-form form is the part that goes live once the permanent endpoint is deployed.

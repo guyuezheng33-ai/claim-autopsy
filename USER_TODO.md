@@ -1,5 +1,7 @@
 # Claim Lineage — user handoff checklist
 
+The dated owner checklist is `OWNER-TODO.md`; this file is the detailed how-to behind it.
+
 Freeze point: **2026-12-05**. This file lists only the steps that need your GitHub / hosting /
 screen / reviewer access. The local product and the 57.4-second captioned video are built and
 verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
@@ -8,14 +10,14 @@ verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 
 - `python -m core.audit final` → **48/48, all_pass=True**
 - run receipt → `evidence/run_receipt.json`, **69 artefacts**, exit 0 (id is inside the file)
-- `FINAL_MANIFEST.md` → **0 problems**, **197 files**
+- `FINAL_MANIFEST.md` → **0 problems**, **200 files**
 - court fixtures → **33/33**; dossier fixtures → **4/4**; batch fixtures → **6/6**; browser checks → static **ok**, live **ok**
 - judge path → `?judge=1`, five steps, 390px mobile assertion, **Test your own claim** exit
 - hosted live → **not deployed yet**. The public page degrades to `HOSTED API OFFLINE`;
   `evidence/hosted_live.json` records the earlier temporary tunnel run (do not present it as a
   permanent URL). Step 2.5 turns this into a permanent endpoint.
 - video → `evidence/demo_60s.mp4`, 57.4 s, 1280×720, captioned; public URL still needs your upload
-- live 3B → **20–35 s** per docket; the page shows four real stages instead of a blank spinner
+- live 3B → recorded **15.8–25.4 s** per case on the 8 uplift cases (`evidence/ai_uplift.json`); the page shows four real stages instead of a blank spinner
 - 7B → **explicitly out of scope for this build**
 
 Red lines:
@@ -94,7 +96,7 @@ Keep the `/web/` segment. Do not move or delete `web/index.html`.
 - `A common cold can resolve on its own.` still shows the archived paragraph and its hash;
 - a 4-source batch shows one cross-source conflict without picking a winner.
 
-The public page calls the hosted 3B endpoint for the free-form trial. The `?judge=1` five-step rail
+Once the endpoint answers, the public page calls the hosted 3B endpoint for the free-form trial. The `?judge=1` five-step rail
 is the labelled recording; its top-right link says **Test your own claim** and returns to the live
 form. Do not call the rail a live model call.
 
@@ -141,7 +143,7 @@ Then backfill the permanent URL, in this order:
    It must print `"pass": true`, `failures: []`, and model `qwen2.5-3b-instruct-q4_k_m.gguf`.
 2. Replace the old tunnel in `web/app.js` (`HOSTED_API_BASE`, ~line 11) and in
    `tools/check_hosted_live.py` (`DEFAULT_BASE`) with the new URL.
-3. Rebuild the page: `python tools/build_frontend.py`.
+3. Rebuild the page: `python tools/build_frontend.py`. Since 2026-12-05 `web/app.js` holds every inline function, so a rebuild changes only what you edited; check with `git diff --stat web/index.html`.
 4. Re-mint receipt and manifest:
    ```powershell
    python tools/make_receipt.py final --bootstrap
@@ -178,7 +180,7 @@ Start the live court:
 python serve.py
 ```
 
-Open `http://127.0.0.1:8765`. Wait 20–35 seconds. You should see, in order:
+Open `http://127.0.0.1:8765`. Wait about 15–25 seconds (recorded range on the uplift cases). You should see, in order:
 
 1. `Rules triage`
 2. `Evidence packet`
@@ -230,7 +232,7 @@ python tools/run_external_session.py --rehearse
 ```
 
 Then run 2–3 sessions with people who are not you. Each person gets the same three claims
-(refuted, supported, refused) and four questions; no training and no scripts:
+(refuted, supported, refused) and then three recorded answers: an outcome (one of four: used / discarded / re_prompted / no_opinion), one sentence why, and whether they would pay. No training and no scripts. Full protocol: `EXTERNAL_REVIEW.md`.
 
 ```powershell
 python tools/run_external_session.py --operator external-reviewer --channel screen-share
@@ -286,9 +288,9 @@ Numbers to paste, exactly:
 | Court fixtures | 33/33 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 197 files |
+| Final manifest | 200 files |
 
-Do not round these into larger claims. Do not describe the five-step rail as live; the free-form hosted trial is the live part.
+Do not round these into larger claims. Do not describe the five-step rail as live; the free-form hosted trial is the live part only after the endpoint is deployed and answers.
 
 ---
 

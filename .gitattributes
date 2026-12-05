@@ -2,3 +2,6 @@
 # Force CRLF checkout so a fresh clone on Windows, macOS or Linux reproduces
 # the same SHA-256 hashes that FINAL_MANIFEST.md and the receipts record.
 * text=auto eol=crlf
+# Shell entrypoints run inside Linux containers (Cloud Run, HF Space); a CRLF
+# checkout makes /bin/sh fail on the trailing \r, so they stay LF everywhere.
+*.sh text eol=lf

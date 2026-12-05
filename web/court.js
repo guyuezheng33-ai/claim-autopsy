@@ -21,6 +21,30 @@
     (location.hostname === "127.0.0.1" || location.hostname === "localhost" ||
      location.hostname === "[::1]" || location.port === "8765" ||
      location.hostname.endsWith(".hf.space")));
+  // Endpoint state. Nothing on the page is called live until /api/status answers
+  // with ai_available=true; until then the court is in labelled recorded mode.
+  //   static   file:// or a host with no API configured
+  //   checking an endpoint is configured and has not answered yet
+  //   live     /api/status confirmed ai_available
+  //   rules    the server answered but no model is ready (rules-only docket)
+  //   offline  the configured endpoint could not be reached
+  var hostedState = isLocalServer ? "checking" : "static";
+  var OFFLINE_STATUS = "Offline replay, not a fault: no AI endpoint answered (the hosted 3B endpoint " +
+    "is not deployed yet). What you see is a labelled recording. For your own text, run " +
+    "python serve.py locally (command in the note at the top of the page).";
+  function idleStatus() {
+    if (hostedState === "static") return "Static demo · recorded dossiers, no model called";
+    if (hostedState === "live") {
+      return API_BASE ? "Hosted 3B ready · click Open the trial" : "Live judge · local AI advocates";
+    }
+    if (hostedState === "rules") return "Server reachable, no model ready · rules-only docket";
+    if (hostedState === "offline") return OFFLINE_STATUS;
+    return API_BASE ? "Recorded mode · checking whether the hosted 3B endpoint answers…"
+      : "Recorded mode · checking the local server…";
+  }
+  function noteState(state) {
+    if (typeof window.setOfflineNote === "function") window.setOfflineNote(state);
+  }
   var liveProgress = null;
   var liveTimer = null;
   var liveToken = 0;
@@ -432,9 +456,7 @@
     if (run) run.textContent = batchMode ? "Audit all sources →" : "Open the trial →";
     if (st) st.textContent = batchMode
       ? "One claim against up to 8 sources · rules triage first, AI only on unsettled sources"
-      : (isLocalServer
-        ? (API_BASE ? "Hosted 3B ready · click Open the trial" : "Live judge · local AI advocates")
-        : "Static demo · recorded rules-only dossier");
+      : idleStatus();
     if (batchMode && document.getElementById("courtSourceRows") &&
         !document.getElementById("courtSourceRows").children.length) {
       sourceRow("Source 1", "");
@@ -813,13 +835,16 @@
       err2.textContent = "Source is " + source.length.toLocaleString() + " characters; the court accepts up to 20,000. Trim to the passage the claim cites.";
       return;
     }
-    if (!isLocalServer) {
+    if (!isLocalServer || hostedState === "offline") {
       var d = localExample(claim, source);
       if (d) { d.demo_label = "RECORDED DOSSIER · no model called"; render(d, activeKey); }
       else {
         var e = document.getElementById("courtError");
         e.style.display = "block";
-        e.textContent = "This static page replays recorded dossiers. Run `python serve.py` for any claim and for live AI.";
+        e.textContent = (hostedState === "offline"
+          ? "Your text was not run: no AI endpoint is reachable from this page (the hosted 3B endpoint is not deployed yet). "
+          : "This static page replays recorded dossiers only. ") +
+          "Run `python serve.py` locally for any claim; the example chips above replay recorded runs.";
       }
       return;
     }
@@ -839,9 +864,7 @@
           if (d && !d.error) d.__source = source;
           render(d, activeKey);
         }).catch(function () {
-          if (st) st.textContent = "Server unreachable · showing a recorded dossier";
-          var replay = localExample(claim, source);
-          if (replay) render(replay, activeKey);
+          unreachable(claim, source, st);
         });
       });
       return;
@@ -851,10 +874,28 @@
       if (d && !d.error) d.__source = source;
       render(d, activeKey);
     }).catch(function () {
-      if (st) st.textContent = "Server unreachable · showing a recorded dossier";
-      var replay = localExample(claim, source);
-      if (replay) render(replay, activeKey);
+      unreachable(claim, source, st);
     });
+  }
+
+  // The endpoint did not answer this run. Show the recording only when it is the
+  // recording of this exact claim and source; never present another case's dossier
+  // as the result of the user's text.
+  function unreachable(claim, source, st) {
+    var replay = localExample(claim, source);
+    if (replay) {
+      if (st) st.textContent = "Server unreachable · showing the recorded dossier for this example (no model called now)";
+      replay.demo_label = "RECORDED DOSSIER · no model called";
+      render(replay, activeKey);
+      return;
+    }
+    if (st) st.textContent = "Server unreachable · your text was not run";
+    var e = document.getElementById("courtError");
+    if (e) {
+      e.style.display = "block";
+      e.textContent = "Your text was not run: the AI endpoint did not answer. Run `python serve.py` locally " +
+        "for any claim; the example chips above replay recorded runs.";
+    }
   }
 
   function showProof(kind) {
@@ -927,12 +968,28 @@
     if (el) el.textContent = text;
   }
 
+  var networkFails = 0;
+
+  function goOffline() {
+    hostedState = "offline";
+    setHostedBadge("HOSTED API OFFLINE", "replay");
+    setHostedStatus(OFFLINE_STATUS);
+    noteState("offline");
+    var retry = document.getElementById("courtLive");
+    if (retry) retry.textContent = API_BASE ? "Retry hosted AI" : "Retry local server";
+  }
+
   function checkHostedStatus() {
     if (!isLocalServer) return;
     if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
     statusAttempt += 1;
-    if (statusAttempt <= 2) setHostedBadge("HOSTED · CONNECTING", "live");
-    else setHostedBadge("HOSTED · WAKING 3B", "live");
+    if (hostedState !== "live") hostedState = "checking";
+    // Not green until /api/status confirms a model: a pending check is recorded mode.
+    if (statusAttempt <= 2) {
+      setHostedBadge(API_BASE ? "RECORDED · CHECKING HOSTED 3B" : "RECORDED · CHECKING LOCAL SERVER", "recorded");
+    } else {
+      setHostedBadge(API_BASE ? "HOSTED · WAKING 3B" : "LOCAL · WAITING FOR MODEL", "recorded");
+    }
     var ctrl = null;
     var timer = null;
     try {
@@ -943,15 +1000,24 @@
     } catch (e) { ctrl = null; }
     fetch(apiUrl("/api/status"), { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) {
-        if (!r.ok) throw new Error("status_" + r.status);
+        if (!r.ok) {
+          // An HTTP error means something answered (for example a 503 during a
+          // cold start); it is not evidence that nothing is deployed.
+          var httpErr = new Error("status_" + r.status);
+          httpErr.httpStatus = r.status;
+          throw httpErr;
+        }
         return r.json();
       })
       .then(function (s) {
         if (timer) clearTimeout(timer);
+        networkFails = 0;
         if (s && s.ai_available) {
           statusAttempt = 0;
+          hostedState = "live";
+          noteState("live");
           var liveBtn = document.getElementById("courtLive");
-          if (liveBtn) liveBtn.style.display = "inline-block";
+          if (liveBtn) { liveBtn.style.display = "inline-block"; liveBtn.textContent = "Run live AI"; }
           setHostedBadge(API_BASE ? "HOSTED LIVE · 3B" : "LIVE AI · LOCAL 3B", "live");
           if (queryDemo) {
             setHostedStatus("Recorded proof loaded · click Open the trial for live AI");
@@ -964,24 +1030,29 @@
           return;
         }
         if (statusAttempt < 12) {
-          setHostedBadge("HOSTED · MODEL LOADING", "live");
-          setHostedStatus("Hosted Qwen2.5-3B is starting; CPU cold start can take up to a minute. Retrying…");
+          setHostedBadge("HOSTED · MODEL LOADING", "recorded");
+          setHostedStatus("Server answered; the Qwen2.5-3B model is still loading (CPU cold start can take up to a minute). Recorded mode until it is ready…");
           statusTimer = setTimeout(checkHostedStatus, 5000);
         } else {
-          setHostedBadge("HOSTED · RULES ONLY", "replay");
-          setHostedStatus("Hosted server is up, but the 3B model did not become ready. Click Run live AI to retry.");
+          hostedState = "rules";
+          noteState("rules");
+          setHostedBadge(API_BASE ? "HOSTED · RULES ONLY" : "LOCAL · RULES ONLY", "replay");
+          setHostedStatus("Server is up, but the 3B model did not become ready: dockets run rules-only. Click Run live AI to retry.");
         }
       })
-      .catch(function () {
+      .catch(function (err) {
         if (timer) clearTimeout(timer);
-        if (statusAttempt < 12) {
-          setHostedBadge("HOSTED · CONNECTING", "live");
-          setHostedStatus("Contacting the hosted 3B service (cold start can take up to a minute)…");
-          statusTimer = setTimeout(checkHostedStatus, 5000);
-        } else {
-          setHostedBadge("HOSTED API OFFLINE", "replay");
-          setHostedStatus("Could not reach the hosted 3B service. Check the network, then click Run live AI to retry.");
+        // A timeout (AbortError) can be a cold start that is still holding the
+        // request; a refused or unresolvable endpoint fails immediately, and two
+        // of those in a row mean nothing is deployed there.
+        if (!err || (err.name !== "AbortError" && !err.httpStatus)) networkFails += 1;
+        if (networkFails >= 2 || statusAttempt >= 12) {
+          goOffline();
+          return;
         }
+        setHostedStatus("Recorded mode · contacting the hosted 3B endpoint (attempt " + statusAttempt +
+          " of 12; a cold start can take up to a minute)…");
+        statusTimer = setTimeout(checkHostedStatus, networkFails ? 1500 : 5000);
       });
   }
 
@@ -1066,10 +1137,18 @@
       if (hostedRunBtn) hostedRunBtn.style.display = "inline-block";
       checkHostedStatus();
       document.getElementById("courtLive").addEventListener("click", function () {
+        if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
+        if (hostedState === "offline") {
+          // Retry the endpoint check instead of sending the user's text into a dead URL.
+          statusAttempt = 0;
+          networkFails = 0;
+          checkHostedStatus();
+          return;
+        }
         if (batchMode) runBatch();
         else {
-          if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
-          setHostedStatus("Contacting the hosted 3B service and starting your trial…");
+          setHostedStatus(API_BASE ? "Contacting the hosted 3B service and starting your trial…"
+            : "Starting your trial on the local server…");
           runLive(true);
         }
       });

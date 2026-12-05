@@ -2,7 +2,13 @@
 
 Paste-ready English copy for the Devpost fields. Numbers match the current repository; do not replace them with rounder numbers.
 
-> **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, paste any conclusion and source, then open the dossier. When the hosted endpoint is online the page calls a Qwen2.5-3B; the permanent endpoint is still pending deploy, so the public page currently degrades to labelled recorded/offline mode. `evidence/hosted_live.json` holds an earlier temporary-tunnel snapshot (18.9s), not a permanent URL. For a stable five-step read, open `.../index.html?judge=1` and click **Next →** five times. A 57.4s captioned screen recording is at `evidence/demo_60s.mp4`.
+> **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` and click **Next →** five times: a fabricated quotation is struck, a real recorded model mistake is struck, an exact quote is accepted, four sources disagree without a winner, and the receipt closes the loop. A 57.4 s captioned screen recording is at `evidence/demo_60s.mp4`.
+>
+> **Status, stated first:** the hosted Qwen2.5-3B endpoint is **not deployed**, so the public page is an offline replay. It says so in a note at the top, labels every AI result as a recording, and never shows `LIVE`. Live AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 2.0 GB model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
+>
+> **Re-run it yourself (no model, no key):** `python -m unittest discover -s tests -t .` (17 tests) · `python -m core.court --fixtures` (33/33) · `python -m core.audit final` (48/48).
+>
+> **One failure case:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source backs the claim in other words, the rules-only matcher answers `not_in_source` 8 of 8 times (`python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8`); the recorded live 3B run fixed them only through grounded anchors. Out of sample the legacy corpus kernel decided 10 of 360 hold-back claims and got 5 wrong. No outside user has tested the build yet: all 6 recorded sessions are by the builder. More in section 8.
 
 ---
 
@@ -56,7 +62,7 @@ The concrete increment in this build is the traceability artefact (the dossier p
 1. You paste the inherited report as one conclusion per line, and the candidate sources as `Name :: text` lines — or load a `.txt`/`.md` source, with a character count and a pre-run limit check.
 2. Each conclusion is split into independently checkable atoms.
 3. Each source is split into sentences with character offsets and hashes.
-4. The background matcher pairs conclusions with source passages: a local AI prosecutor and defence each propose arguments. Every argument must name an atom, an evidence id, a verbatim quotation and a relation.
+4. The background matcher pairs conclusions with source passages. In the citation court (`/api/trial`, `/api/trial_stream`, `/api/trial_multi`) a local AI prosecutor and defence each propose arguments; every argument must name an atom, an evidence id, a verbatim quotation and a relation. The handoff pack endpoint (`/api/dossier`) currently runs this matcher rules-only (`live=False`) and does not call the model.
 5. A deterministic matcher checks the quotation exists, then checks relation, subject, population, object, endpoint, quantity, strength and polarity. Any doubt means `struck`.
 6. Each atom gets one of `supported`, `refuted` or `not_in_source`; the dossier turns those into `supported`, `refuted`, `unsupported` or `disagreement` per conclusion. `not_in_source` is a finding, not a refusal: the nearest sentence and its coverage are shown.
 7. You get the handoff dossier: a source shortlist, per-conclusion mappings with offsets, an unsupported page and a disagreement page, with a content-addressed run id. The pack can be copied as JSON or downloaded as Markdown.
@@ -117,7 +123,7 @@ Output from a recorded local run (`evidence/court_live.json`, model `qwen2.5-1.5
 
 The defence used the same sentence on the wrong side. The judge struck it; the verdict stayed the judge's. `evidence/court_live.json` now stores both local models under `runs` (1.5B and 3B); this example is the 1.5B recording used by the static page, not a claim that 1.5B and 3B behave identically.
 
-A second real case: `The Eiffel Tower is located in Paris.` against `The Eiffel Tower is located in Paris, France.` produces `supported`, with one accepted defence quotation and one struck prosecution argument. Six recorded live cases are in `evidence/court_live.json`: 2 accepted and 2 struck arguments; the deterministic verdict matched the expected fixture in 6/6 cases.
+A second real case: `The Eiffel Tower is located in Paris.` against `The Eiffel Tower is located in Paris, France.` produces `supported`, with one accepted defence quotation and one struck prosecution argument. Six recorded live cases are in `evidence/court_live.json`: the 1.5B run has 2 accepted and 3 struck arguments, the 3B run 2 accepted and 7 struck; in both runs the deterministic verdict matched the expected fixture in 6/6 cases.
 
 ### A handoff dossier in practice
 
@@ -137,7 +143,7 @@ The pack returns one alignment row per conclusion: the vaccine conclusion is `re
 1. **Paste the report and its sources.** One conclusion per line; sources as `Name :: text` lines, or a `.txt`/`.md` file with a pre-run character count. The 20,000-character source cap and the 8-source cap are checked before any call.
 2. **Atoms and passages.** Each conclusion is split into independently checkable atoms; each source is split into sentences with character offsets and hashes.
 3. **Rules triage first.** The deterministic matcher tries every source; AI advocate calls are spent only where the rules cannot settle.
-4. **Adversarial pass.** A local 3B prosecutor and defence each propose arguments under the strict schema; unknown ids, bad JSON and invented quotes are discarded before the judge sees them.
+4. **Adversarial pass (citation court).** A local 3B prosecutor and defence each propose arguments under the strict schema; unknown ids, bad JSON and invented quotes are discarded before the judge sees them. The handoff pack endpoint skips this step today and runs rules-only.
 5. **Deterministic verdict.** The matcher verifies quotation existence and relation, subject, population, object, endpoint, quantity, strength and polarity; any doubt means `struck`. Each atom lands `supported`, `refuted` or `not_in_source`.
 6. **Dossier pack.** Source shortlist, per-conclusion mappings with offsets, an unsupported page, a disagreement page, the struck-argument ledger, and a content-addressed receipt (`run_id`, source SHA-256, model, engine). Copy the pack as JSON or download it as Markdown.
 
@@ -165,7 +171,8 @@ This build has not run a third-party user study. The usefulness evidence here is
 | A forged quotation cannot enter the verdict | Gate A46, `core/audit.py`, adversarial fixture | `python -m core.audit final` |
 | Each struck reason code is pinned to a fixed argument fixture | `data/court_cases.json` `argument_cases` (`expected_code`: `quote_not_found`, `unknown_evidence`, `side_mismatch`, `population_mismatch`, `number_missing`, `relation_mismatch`, `quote_too_short`, `anchor_not_grounded`, `anchor_no_effect`); gate A46 re-checks the forged-quote and unknown-evidence paths | `python -m core.court --fixtures`; `python -m core.audit final` |
 | Multi-source dedup, conflict and the 8-source cap hold | `data/court_batch_cases.json`, gate A47 | `python -m core.court --fixtures` |
-| AI contributed only through the grounded bridge | `evidence/ai_uplift.json`, gate A48 | `python tools/run_ai_uplift.py --live` |
+| AI contributed only through the grounded bridge | `evidence/ai_uplift.json`, gate A48 | `python tools/run_ai_uplift.py --out uplift_check.json` (add `--live` with the local model; the default `--out` overwrites the recorded file) |
+| The public page explains itself when no AI endpoint answers | `tools/check_offline_page.py`, Edge | `python tools/check_offline_page.py` |
 | External slice coverage and on-decision precision | `evidence/external_eval_v4.json`, gates A24/A25 | `python tools/eval_external.py --split dev` |
 | The shipped page works in single and batch modes | `tools/browser_check.py`, Edge click-through | `python tools/browser_check.py` |
 | A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | `evidence/hosted_live.json` | `python tools/check_hosted_live.py` against the deployed endpoint |
@@ -205,8 +212,12 @@ Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.
    - **One docket at a time.** The HTTP server is Python standard library; there is no request queue, response cache or concurrency pool. The reason is that every receipt must stay content-addressed and replayable under a single recorded run; shared concurrent state would make receipts non-deterministic.
    - **Up to 8 candidate sources per conclusion.** Rules triage every source first and AI spend is reserved for sources the rules cannot settle; the 8-source cap keeps one docket's advocate calls bounded and reviewable. Duplicate sources collapse by SHA-256.
    - **20,000-character source cap.** Enforced with a pre-run character count and a plain rejection; it keeps the packet readable and the per-source quotation offsets auditable.
-   - **Measured latency.** Local CPU 3B is 20–35s per docket (1.5B profile 8–12s); an earlier temporary-tunnel snapshot recorded 18.9s. The four-phase stream makes the wait observable rather than a blank spinner.
+   - **Recorded latency.** Local CPU 3B took 15.8–25.4 s per case on the 8 live uplift cases (`evidence/ai_uplift.json`); on the 6 recorded court cases the slower advocate call took 1.2–16.7 s with 3B and 0.6–6.3 s with 1.5B (`evidence/court_live.json`); an earlier temporary-tunnel snapshot recorded 18.9 s. The four-phase stream makes the wait observable rather than a blank spinner.
    These are demo/research-build limits, not a claimed production SLA. The path to scale — N claims × N sources, a concurrency pool, and a larger model — is listed under What's next; none is implied to be shipped.
+8. **Rules alone lose on synonyms.** On the 8 fixed uplift cases the source does back the claim in other words, and the rules-only matcher answers `not_in_source` in 8 of 8 (`"rule_loss": 8`). Only grounded anchor bridges fix them; removing the anchors from the live 3B arguments returns all 8 to `not_in_source`.
+9. **Out-of-sample decisions are weak.** The legacy corpus kernel was scored once on a 360-claim hold-back slice (2026-11-20 kernel, `evidence/external_eval_holdback.json`): it decided 10 and got 5 wrong. On the 840-claim dev slice it decides 11 and gets 1 wrong.
+10. **The handoff pack does not use the model yet.** `/api/dossier` builds the pack with `live=False`; the AI advocates run in the citation court only.
+11. **No outside user yet.** All 6 recorded sessions in `evidence/sessions/` are `operator=self`; gate A40 prints `0 by an external operator`. The protocol for the first outside sessions is `EXTERNAL_REVIEW.md`.
 
 ### Reproducibility baseline (offline kernel; fixed-set, not open-domain)
 
@@ -218,8 +229,7 @@ Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.
 | Behavioural fixtures | 33 court · 4 dossier · 6 batch · 12 citation | `data/court_cases.json`, `data/dossier_cases.json`, `data/court_batch_cases.json`, `data/citation_cases.json` | `python -m core.court --fixtures` |
 | Held-out probes | 39, disjoint from the golden set | `data/guard_set.json` (`probes`) | gate A32 |
 | External dev slice | 840 claims; 11 decided, 10 correct, 1 wrong; precision-on-decided 0.909 | `evidence/external_eval_v4.json` | `python tools/eval_external.py --split dev` |
-| Offline rules-only docket | median 17.5 ms/docket (cold start 53.5 ms) on a 164-char, 2-atom sample | `core/pipeline.py` (`analyze(use_llm=False)`) | offline core, no model required |
-| Live local 3B CPU | 20–35 s/docket; 1.5B profile 8–12 s | `evidence/court_live.json` | `python serve.py` with the local model |
+| Live local 3B CPU | 15.8–25.4 s per case on the 8 uplift cases; slower advocate call 1.2–16.7 s (3B) and 0.6–6.3 s (1.5B) on the 6 court cases | `evidence/ai_uplift.json` (`latency_ms`), `evidence/court_live.json` (`model_meta`) | `python tools/run_ai_uplift.py --live --out <file>` with the local model |
 
 The 18.9s hosted black-box trial in `evidence/hosted_live.json` is a recorded snapshot only; the permanent hosted endpoint is still pending owner deploy, and that snapshot must not be quoted as a live current endpoint.
 
@@ -246,7 +256,7 @@ python tools/make_receipt.py final
 
 - The judge is genuinely independent: a model that says `supported` cannot make the verdict `supported` unless the quotation passes every check.
 - The product has a zero-model fallback that is still useful and still honest.
-- A real local model runs the main path on CPU, with no key and no network.
+- A real local model runs the citation court on CPU, with no key and no network.
 - The page is wired to call a hosted 3B on arbitrary text once the endpoint is deployed; until then it degrades to recorded mode. The five-step rail stays a labelled recording. A `file://` copy is recorded and says so.
 - 33/33 court fixtures, 4/4 dossier fixtures, 6/6 batch fixtures, 8/8 fixed-anchor uplift cases, 8/8 live 3B uplift cases, 8/8 anchor-causal control, 48 gates, full-artefact SHA-256 receipt.
 
@@ -268,20 +278,18 @@ Python, `llama.cpp`, Qwen2.5-3B-Instruct-GGUF, HTML, CSS, JavaScript, SHA-256 co
 ## 14. Try it
 
 - Repository: `https://github.com/guyuezheng33-ai/claim-autopsy`
-- Public page: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html` — recorded/offline until the hosted endpoint is deployed.
+- Public page: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html` — offline replay until the hosted endpoint is deployed; the note at the top of the page says so and gives the local command.
 - Five-step judge mode: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1`
 - Shorter proof-only link: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?demo=struck`
 - Public visual walkthrough: `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` — embeds the 57.4s captioned MP4 and the five steps.
 - Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 57.4s, 1280×720, captioned, silent; five steps end on the struck-quote receipt.
-- Devpost video field: use the public visual-walkthrough URL above. For a native YouTube/Vimeo embed, upload `evidence/demo_60s.mp4` and paste the platform URL.
+- **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (57 s)`, description and tags from `OWNER-TODO.md`, then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
 - Recorded temporary-tunnel receipt (snapshot, not a live permanent URL): [`evidence/hosted_live.json`](evidence/hosted_live.json) — 204 CORS preflight, 18.9s trial, run `8b65d66160855ed5`, model `qwen2.5-3b-instruct-q4_k_m.gguf`.
 - Re-run the hosted check: `python tools/check_hosted_live.py`
 
 The hosted page does not hide the free-form form. The judge-mode link hides it for a stable five-step rail: trap, real model mistake, accepted quote, four-source conflict, receipt. In judge mode the top-right link becomes **Test your own claim** and returns to the free-form form. The page labels the fixture, the recorded 1.5B run and the recorded 3B snapshot separately.
 
-These are the only fields that require the author's accounts. No URL is fabricated.
-Devpost normally embeds video only from YouTube or Vimeo; a stable video URL is still required
-before the final submission.
+The video URL and a deployed endpoint URL are the only fields that require the author's accounts. No URL is fabricated.
 
 ### Screenshots
 
@@ -305,10 +313,11 @@ python serve.py
 # http://127.0.0.1:8765
 ```
 
-No API key is required for the local path. The first run downloads a 2.0 GB model once. If the
-judge prefers not to run Python, the public page shows the labelled rail and recorded fixtures;
-the hosted 3B endpoint is wired but not yet deployed. A `file://` copy stays in labelled recorded
-mode. `?judge=1` is the five-step rail.
+No API key is required for the local path. `python tools/get_model.py` downloads the 2.0 GB
+model once; without it `python serve.py` runs rules-only and the page says so. If the judge
+prefers not to run Python, the public page shows the labelled rail and recorded fixtures; the
+hosted 3B endpoint is wired but not yet deployed, and the note at the top of the page says so.
+A `file://` copy stays in labelled recorded mode. `?judge=1` is the five-step rail.
 
 Numbers used in the Devpost form:
 
@@ -324,7 +333,7 @@ Numbers used in the Devpost form:
 | Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 0 problems; 197 files |
+| Final manifest | 0 problems; 200 files |
 
 The free-form page is wired to the hosted 3B endpoint once it is deployed; until then it is
 recorded/offline. The five-step rail is a labelled recording. Do not describe the five-step rail
@@ -332,23 +341,42 @@ as a live model call.
 
 ## 15. Team
 
-One person: product and architecture, court kernel and judge, local model integration, frontend, fixtures and acceptance tests. External reviewer sessions and the video are submission materials, not product claims.
+One person: **HUCHAOZHENG** (GitHub `guyuezheng33-ai`) — product and architecture, court kernel and judge, local model integration, frontend, fixtures and acceptance tests. External reviewer sessions and the video are submission materials, not product claims.
 
 ## 16. Pre-existing vs work done during the event
 
-No other team's project or code was copied. The corpus/citation audit was written earlier in this same build and is kept as a legacy mode. The dossier pack builder, deterministic matcher, AI firewall, local Qwen 3B integration, semantic bridge, multi-source batch, recorded live dossiers and the 48-gate acceptance were added during this refactor. The repository is the honest record of both layers.
+Event window: 2026-11-05 to 2026-12-10 (Eastern Time). No other team's project or code was copied.
+
+| Layer | Pre-existing (not ours, used under its licence) | Built during the event |
+|---|---|---|
+| Model and inference | Qwen2.5-3B/1.5B-Instruct GGUF weights (Apache-2.0), `llama.cpp` `llama-server` (MIT) | The advocate protocol in `core/llm.py` (strict JSON, one call per side, forced anchor completion, orientation repair), the local server lifecycle, the `-ngl 0` CPU pinning |
+| Judgment | — | The deterministic judge and strike codes (`core/court.py`), the anchor bridge and its grounding checks, multi-source triage (`core/court_batch.py`), the handoff pack (`core/dossier.py`) |
+| Data | Five public benchmark datasets (FEVER, HealthVer, AVeriTeC, PUBHEALTH, VitaminC); the public pages of the 41 cited sources; a MiniLM sentence-embedding model used once in the offline card-to-paragraph resolution | The 112 evidence cards, all fixtures (33 court, 6 batch, 4 dossier, 12 citation, 93 golden, 39 held-out probes, 8 uplift cases), the frozen samples, the label-conflict review |
+| Verification | Python standard library, Node.js, Playwright with Edge | The 48 acceptance gates, the SHA-256 run receipt and manifest, the browser checks, the session recorder |
+| Interface | — | `web/` (dossier view, citation court, judge path, offline note), `serve.py` |
+
+The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the git history starts 2026-11-21. Versions v1–v3 of the legacy corpus checker (gates A1–A15, the first 54–66 cards) come before that log and are undated in the repository.
 
 ## 17. AI assistance disclosure
 
-LLM coding assistance was used for refactoring and test scaffolding. The Devpost cover image (`evidence/screenshots/00-devpost-cover.jpg`) is an AI-generated design asset and is labelled as such; it is not a product screenshot. Every behavioural claim in this submission is backed by a local command, a fixture, a browser run or a SHA-256 receipt. No evidence number, quotation or benchmark result was generated by a model.
+- **AI inside the product:** Qwen2.5-3B-Instruct (local GGUF via `llama.cpp`) proposes prosecution and defence arguments in the citation court; it never writes a verdict. The handoff pack endpoint does not call it.
+- **AI used to build the product:** AI coding assistants were used for code, refactoring, test scaffolding and documentation drafts. The 2026-12-05 consistency audit (`AUDIT.md`, `FIX-PLAN.md`) was carried out with the Kiro IDE agent.
+- **AI-generated assets:** the Devpost cover image (`evidence/screenshots/00-devpost-cover.jpg`) is an AI-generated design asset and is labelled as such; it is not a product screenshot.
+- **Not generated by a model:** no evidence number, quotation, benchmark label or fixture expectation. Every behavioural claim in this submission is backed by a local command, a fixture, a browser run or a SHA-256 receipt.
 
 ## 18. Submission checklist
 
-- [x] Public repository URL and license visible
-- [x] Hosted demo URL, or explicit “run locally” instruction
-- [x] 60-second captioned screen recording: `evidence/demo_60s.mp4` (57.4s)
-- [x] Public visual walkthrough: `web/demo.html` embeds the MP4 with no external player
-- [ ] Optional native YouTube unlisted / Vimeo embed URL pasted into the Devpost video field
+- [x] Idea, users, problem and main features (sections 2–4)
+- [x] The AI shown: model, role, representative input and output (sections 5–6)
+- [x] Public repository and license visible; public page opens without permission (offline replay, stated on the page)
+- [x] Explicit "run locally" instruction (top of this file, README, and the note on the page)
+- [ ] Hosted demo URL: endpoint not deployed (owner step, `OWNER-TODO.md`)
+- [x] Captioned screen recording: `evidence/demo_60s.mp4` (57.4 s), embedded in `web/demo.html`
+- [ ] Video on YouTube (unlisted) and URL pasted into section 14 and the Devpost video field (owner step)
 - [x] Screenshots: judge path, struck, real model mistake, supported, not-in-source, conflict, receipt
-- [ ] Devpost team fields and eligibility
+- [x] Stack, models, datasets, open-source components and AI assistance; pre-existing vs event work (sections 13, 16, 17)
+- [x] At least one failure case and how the main feature was tested (top of this file, section 8)
+- [x] Team and roles (section 15)
+- [ ] External reviewer sessions: 0 recorded so far (owner step, `EXTERNAL_REVIEW.md`)
+- [ ] Devpost team fields and eligibility (owner step)
 - [x] No API keys, private data or reviewer-only links

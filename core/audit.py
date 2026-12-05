@@ -338,8 +338,11 @@ def run(run_tag="default"):
     verify_js = os.path.join(ROOT, "tools", "js_verify.js")
     detail_js, js_data = "node unavailable or produced no output", None
     try:
+        # Node writes UTF-8; decode it as UTF-8 so a non-UTF-8 console code page
+        # (for example GBK/cp936 on a Chinese-locale Windows) cannot break parity.
         proc = subprocess.run(["node", verify_js, html_path, gold_path],
-                              capture_output=True, text=True, timeout=90)
+                              capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=90)
         if proc.returncode == 0 and proc.stdout.strip():
             js_data = json.loads(proc.stdout.strip())
     except Exception as exc:
@@ -515,7 +518,7 @@ def run(run_tag="default"):
     try:
         proc = subprocess.run(
             ["node", os.path.join(ROOT, "tools", "js_ui_verify.js"), html_path],
-            capture_output=True, text=True, timeout=90)
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
         if proc.returncode == 0 and proc.stdout.strip():
             ui = json.loads(proc.stdout.strip())
     except Exception as exc:
@@ -698,8 +701,10 @@ def run(run_tag="default"):
     try:
         env = {k: v for k, v in os.environ.items() if k != "LLM_API_KEY"}
         env["PYTHONPATH"] = ROOT
+        env["PYTHONIOENCODING"] = "utf-8"
         proc = subprocess.run([sys.executable, "-c", child], capture_output=True,
-                              text=True, timeout=120, cwd=ROOT, env=env)
+                              text=True, encoding="utf-8", errors="replace",
+                              timeout=120, cwd=ROOT, env=env)
         data23 = json.loads(proc.stdout.strip()) if proc.returncode == 0 and proc.stdout.strip() else None
         if not data23:
             a23_bad.append("child_failed:" + proc.stderr.strip().splitlines()[-1][:60] if proc.stderr.strip() else "child_failed")
@@ -1567,13 +1572,16 @@ def run(run_tag="default"):
     results["A37_run_receipt"] = {
         "pass": not a37_bad,
         "detail": "the acceptance run carries a receipt (%s) that binds %d artefacts by SHA-256, "
-                  "records the command, exit code %s, interpreter and output hash, and is green at "
-                  "%s/%s; every hash recomputed; %d violations%s"
+                  "records the command, exit code %s, interpreter and output hash, and is green on "
+                  "%s/%s attested gates (A37 checks the receipt, so it is not counted in it; "
+                  "the receipted run was %s/%s); every hash recomputed; %d violations%s"
                   % ((receipt or {}).get("receipt_id", "missing"),
                      len((receipt or {}).get("artefacts") or {}),
                      (receipt or {}).get("exit_code", "?"),
                      (receipt or {}).get("gates", {}).get("passed", "?"),
                      (receipt or {}).get("gates", {}).get("total", "?"),
+                     (receipt or {}).get("gates", {}).get("run_passed", "?"),
+                     (receipt or {}).get("gates", {}).get("run_total", "?"),
                      len(a37_bad),
                      ("; note " + ", ".join(a37_notes)) if a37_notes else ""),
         "bad": a37_bad[:4] + (["..."] if len(a37_bad) > 4 else []),
@@ -1589,7 +1597,9 @@ def run(run_tag="default"):
     a38_note = ""
     try:
         proc38 = subprocess.run([sys.executable, os.path.join("tools", "browser_check.py")],
-                                cwd=ROOT, capture_output=True, text=True, timeout=300)
+                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                                errors="replace", timeout=300,
+                                env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         lines = [ln for ln in (proc38.stdout or "").strip().splitlines() if ln.strip()]
         a38_payload = json.loads(lines[-1]) if lines else {}
     except Exception as exc:  # a crashed runner is a failure, not a skip
@@ -2546,7 +2556,8 @@ def run(run_tag="default"):
         os.close(fd)
         proc48 = subprocess.run([sys.executable, os.path.join("tools", "run_ai_uplift.py"),
                                  "--out", temp_ref], cwd=ROOT, capture_output=True,
-                                text=True, timeout=120)
+                                text=True, encoding="utf-8", errors="replace", timeout=120,
+                                env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         with open(temp_ref, "r", encoding="utf-8") as f:
             a48_ref = json.load(f)
         try:

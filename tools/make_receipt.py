@@ -132,7 +132,10 @@ def main():
     tag = rest[0] if rest else "final"
 
     command = [sys.executable, "-m", "core.audit", tag]
-    proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    # Decode the audit output as UTF-8 on every console code page (GBK/cp936 included).
+    proc = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace",
+                          env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     stdout = proc.stdout or ""
     tail = [line for line in stdout.strip().splitlines() if line.strip()][-3:]
 
@@ -152,6 +155,12 @@ def main():
         print("refusing to write a receipt: %d of %d attested gates failed (%s)"
               % (len(others_red), len(checked), ", ".join(sorted(others_red))))
         return 3
+    if bootstrap and proc.returncode == 0:
+        # The existing receipt still matched every artefact, so the run was fully
+        # green and no bootstrap is needed. A bootstrap receipt that claims exit 0
+        # is rejected by A37, so write the ordinary receipt for this green run.
+        print("the run is already green (exit 0); writing an ordinary receipt, not a bootstrap one")
+        bootstrap = False
     if proc.returncode != 0 and not bootstrap:
         failed = [k for k, v in gates.items() if not v.get("pass")]
         if failed != ["A37_run_receipt"]:

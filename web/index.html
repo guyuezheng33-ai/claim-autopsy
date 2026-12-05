@@ -464,9 +464,27 @@
     .court-col{border-right:0;border-bottom:1px solid var(--line)}
     .court-col:last-child{border-bottom:0}
   }
+  .offline-note{max-width:1080px;margin:12px auto 0;padding:11px 14px;border:1px solid #e7d6c4;
+    border-left:4px solid #b7791f;border-radius:8px;background:#fdf9f4;color:#4a3b2a;
+    font-size:13px;line-height:1.55;box-sizing:border-box}
+  .offline-note .on-head{display:block;font-size:14px;color:#3b2f22}
+  .offline-note code{display:block;margin:6px 0 4px;padding:6px 8px;background:#fff;border:1px solid #eadfcf;
+    border-radius:6px;font-size:12px;color:#222;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+  .offline-note .on-sub{display:block;font-size:11.5px;color:#6b5540}
+  .dossier-origin{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:7px 10px;border-radius:6px;margin:0 0 10px}
+  .dossier-origin.rec{background:#f2f5fd;border:1px solid #c9d3ec;color:#354476}
+  .dossier-origin.warn{background:#fdf3ec;border:1px solid #e9c3a6;color:#7a3b12}
+  .dossier-origin.live{background:#f0faf5;border:1px solid #bfe0d1;color:#215c42}
+  .tagline a{color:var(--brand);font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
+<div class="offline-note" id="offlineNote" role="status">
+  <b class="on-head" id="offlineHead">Offline replay, not a fault. No AI endpoint is reachable from this page.</b>
+  <span id="offlineBody">The hosted Qwen2.5-3B endpoint is not deployed yet, so no model is called here. Every AI result on this page is a labelled recording of a real earlier run, and <i>Build dossier</i> shows the recorded example pack. To run your own text, on your machine:</span>
+  <code>git clone https://github.com/guyuezheng33-ai/claim-autopsy &amp;&amp; cd claim-autopsy &amp;&amp; python serve.py</code>
+  <span class="on-sub">Then open http://127.0.0.1:8765. Python 3.11+ standard library, no key. Out of the box that is rules-only; live 3B AI also needs <code style="display:inline;padding:0 4px;margin:0">python tools/get_model.py</code> (2.0 GB) and llama.cpp's llama-server (see the README). No install at all: <i>Check against a source I paste</i> below runs the in-page rules-only kernel on your own text.</span>
+</div>
 <section id="courtShell" style="display:none">
   <div class="court-wrap">
     <div class="court-top">
@@ -478,7 +496,7 @@
         </div>
       </div>
       <div class="court-top-right">
-        <span class="court-badge live" id="courtModeBadge">LIVE · CONNECTING</span>
+        <span class="court-badge recorded" id="courtModeBadge">RECORDED</span>
         <a class="court-ghost" id="courtJudgeEnter" href="?judge=1">3-minute judge path</a>
         <button class="court-ghost" id="courtLive" style="display:none">Run live AI</button>
         <button class="court-ghost" id="showLegacy">Citation audit (legacy)</button>
@@ -506,7 +524,7 @@
         <button class="primary" type="button" id="courtProofRun">Show the fabricated quote →</button>
         <button type="button" id="courtProofReal">Show a real model mistake</button>
       </div>
-      <p class="court-proof-note">First case is an adversarial fixture, not a model run. Second case is an actual recorded 1.5B run. For a fresh 3B run on your own citation, use the live panel below.</p>
+      <p class="court-proof-note">First case is an adversarial fixture, not a model run. Second case is an actual recorded 1.5B run. A fresh 3B run on your own citation needs a reachable AI endpoint: the hosted one (not deployed yet) or <code>python serve.py</code> on your machine.</p>
       <div class="court-judge-rail" id="courtJudgeRail" aria-label="Three-minute judge path">
         <span class="jr-label">3-minute judge path</span>
         <button type="button" class="jr-step" data-judge-step="0">1 · Trap</button>
@@ -522,7 +540,7 @@
     <div class="court-card">
       <div class="court-own-head">
         <strong>Your own citation</strong>
-        <span>Hosted Qwen2.5-3B · your text goes to the Space only for this run · no install</span>
+        <span>Live only when an AI endpoint answers (hosted 3B pending deploy, or <code>python serve.py</code> locally) · otherwise recorded</span>
       </div>
       <div class="court-mode" id="courtSwitch">
         <button type="button" class="active" id="courtModeSingle">One source</button>
@@ -551,7 +569,7 @@
       </div>
       <div class="court-row">
         <button class="primary" id="courtRun">Open the trial →</button>
-        <span class="court-status" id="courtStatus">Hosted live demo · click Open the trial</span>
+        <span class="court-status" id="courtStatus">Recorded mode until an AI endpoint answers</span>
       </div>
       <div class="court-progress" id="courtProgress" style="display:none" role="status" aria-live="polite">
         <div class="court-progress-head">
@@ -572,9 +590,9 @@
 
     <details class="court-setup" id="courtSetup">
       <summary>Want live AI on your own text?</summary>
-      <p>This page calls a hosted Qwen2.5-3B Space for any claim you paste. The model runs on the Space; no API key is stored in your browser. For a fully local run, start <code>python serve.py</code> and open the same page on localhost.</p>
-      <pre># hosted: open the public page and click Open the trial
-# local-only: python serve.py
+      <p>The public page is wired to a hosted Qwen2.5-3B endpoint that is not deployed yet; until it answers, this panel shows labelled recordings and never calls a model. For live AI on your own text, run it on your machine. No API key is needed or stored.</p>
+      <pre># live, on your machine (rules-only until the model is present):
+# git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py
 # then: http://127.0.0.1:8765</pre>
     </details>
 
@@ -595,7 +613,7 @@
     <div class="mode">Core: <b id="modeLabel">deterministic</b> · AI: <b id="aiLabel">recorded</b> · <button class="court-ghost" id="openCourt" style="font:inherit;border:none;background:none;color:var(--brand);cursor:pointer">Citation audit (legacy)</button></div>
   </header>
 
-  <p class="tagline"><b>Conclusion ↔ material.</b> Every mapping can be recomputed from the sources in this repository.</p>
+  <p class="tagline"><b>AI argues, evidence decides.</b> In the citation court a local Qwen model argues for and against a claim, and a deterministic judge strikes every quotation the source does not contain. The handoff pack below applies the same judge, rules-only. <a href="?judge=1">See it in 3 minutes →</a></p>
 
   <div class="steps">
     <div class="step"><b>STEP 1</b><span class="st">Report split</span><span class="sd">Each conclusion in the inherited report becomes its own line</span></div>
@@ -720,7 +738,7 @@ Vitamin D prevents COVID-19."></textarea>
   </div>
 
   <div class="foot" style="margin-top:16px">
-    <b style="color:var(--ink)">What this is:</b> a product demonstration of evidence consistency and refusal. A verdict means consistency <i>given this built-in corpus</i>, not truth, and it is not an authoritative fact-check. "Undetermined" does not mean the claim is false. Every snippet is a human-written paraphrase — open the source link to verify the original. The AI contrast above replays real recorded API calls; the citation court above can call the hosted 3B model live on your own text. Examples are public common claims plus labelled synthetic demos; no private data is used.
+    <b style="color:var(--ink)">What this is:</b> a product demonstration of evidence consistency and refusal. A verdict means consistency <i>given this built-in corpus</i>, not truth, and it is not an authoritative fact-check. "Undetermined" does not mean the claim is false. Every snippet is a human-written paraphrase — open the source link to verify the original. The AI contrast above replays real recorded API calls; the citation court calls a model only when an AI endpoint answers (hosted endpoint pending deploy, or <code>python serve.py</code> locally) and otherwise shows labelled recordings. Examples are public common claims plus labelled synthetic demos; no private data is used.
   </div>
 </div>
 
@@ -2055,6 +2073,25 @@ function jumpToCorpus(idx){
   const card = document.getElementById("corpusCard");
   if(card.scrollIntoView) card.scrollIntoView({behavior:"smooth",block:"start"});
 }
+// The offline note at the top of the page is visible in the static HTML, so a
+// copy with no reachable endpoint explains itself without any script. It is
+// hidden only after /api/status confirms a model, and reworded when a server
+// answers without one.
+function setOfflineNote(state){
+  const el = document.getElementById("offlineNote");
+  if(!el) return;
+  if(state === "live"){ el.style.display = "none"; return; }
+  el.style.display = "";
+  const head = document.getElementById("offlineHead");
+  const body = document.getElementById("offlineBody");
+  if(state === "rules" && head && body){
+    head.textContent = "Rules-only mode: the server answered, but no model is ready.";
+    body.textContent = API_BASE
+      ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
+      : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+  }
+}
+if (typeof window !== "undefined") window.setOfflineNote = setOfflineNote;
 async function probeMode(){
   if(!LOCAL_SERVER) return;
   try {
@@ -2064,8 +2101,9 @@ async function probeMode(){
       document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic (offline)";
       const al = document.getElementById("aiLabel");
       if(al) al.textContent = d.ai_available ? "live" : "not configured";
+      setOfflineNote(d.ai_available ? "live" : "rules");
     }
-  } catch(e){ /* static host: keep the default label */ }
+  } catch(e){ /* no endpoint answered: keep the offline note as rendered */ }
 }
 
 function render(r, mode){
@@ -2197,13 +2235,22 @@ function parseDossierSources(text){
     return {name: line.slice(0, i).trim() || "source", text: line.slice(i + 2).trim()};
   });
 }
-function renderDossier(pack){
+// Where a rendered pack came from. A recorded pack is never shown as the result
+// of text the user typed: when no endpoint answers, the page says so first.
+const DOSSIER_ORIGIN = {
+  recorded: ["rec", "RECORDED EXAMPLE PACK · generated earlier by core/dossier.py (rules-only); no server or model was called now"],
+  not_run: ["warn", "YOUR TEXT WAS NOT RUN · no dossier endpoint answered from this page, so this is the recorded example pack, not a mapping of what you pasted. To map your own report, run python serve.py locally (command in the note at the top)."],
+  live: ["live", "COMPUTED NOW · built by /api/dossier from the text above (rules-only matching; the pack does not call the model)"]
+};
+function renderDossier(pack, origin){
   DOSSIER_PACK = pack;
   const out = document.getElementById("dossierOut");
   const s = pack.summary || {};
   document.getElementById("dossierCount").textContent =
     s.conclusions + " conclusions · " + s.sources + " sources";
-  let html = '<div class="summary">' +
+  const o = DOSSIER_ORIGIN[origin || "recorded"] || DOSSIER_ORIGIN.recorded;
+  let html = '<div class="dossier-origin ' + o[0] + '">' + esc(o[1]) + '</div>';
+  html += '<div class="summary">' +
     '<span class="badge supported">' + s.supported + " resting</span> " +
     '<span class="badge refuted">' + s.refuted + " refuted</span> " +
     '<span class="badge unsupported">' + s.unsupported + " unsupported</span> " +
@@ -2254,28 +2301,44 @@ function initDossier(){
   document.getElementById("dossierReport").value = (pack.input && pack.input.conclusions || []).join("\n");
   document.getElementById("dossierSources").textContent = (pack.replay_sources || [])
     .map(s => s.name + " :: " + s.text).join("\n");
-  renderDossier(pack);
+  renderDossier(pack, "recorded");
+}
+function sameAsReplay(conclusions, sources){
+  if (typeof DOSSIER_REPLAY === "undefined") return false;
+  const rc = (DOSSIER_REPLAY.input && DOSSIER_REPLAY.input.conclusions) || [];
+  const rs = DOSSIER_REPLAY.replay_sources || [];
+  return rc.length === conclusions.length && rc.every((c, i) => c.trim() === conclusions[i]) &&
+    rs.length === sources.length && rs.every((s, i) => s.text.trim() === sources[i].text);
 }
 async function runDossier(){
   const conclusions = document.getElementById("dossierReport").value
     .split(/\n+/).map(x => x.trim()).filter(Boolean);
   const sources = parseDossierSources(document.getElementById("dossierSources").value);
-  let pack = null;
+  if (!conclusions.length || !sources.length) {
+    document.getElementById("dossierOut").innerHTML =
+      '<div class="notcheck"><div class="nc-t">Nothing to pack</div><div class="nc-b">Paste at least one conclusion and one source.</div></div>';
+    return;
+  }
+  let pack = null, answered = false;
   if (await apiReady()) {
     try {
       const r = await fetch(API("/api/dossier"), {method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({conclusions: conclusions, sources: sources})});
-      if (r.ok) pack = await r.json();
-    } catch (e) { /* fall back to the frozen replay pack */ }
+      answered = true;
+      pack = await r.json();
+      if (!r.ok && pack && !pack.error) pack.error = "HTTP " + r.status;
+    } catch (e) { answered = false; pack = null; }
   }
-  if (!pack && typeof DOSSIER_REPLAY !== "undefined") pack = DOSSIER_REPLAY;
-  if (!pack || pack.error) {
+  if (answered && pack && pack.error) {
     document.getElementById("dossierOut").innerHTML =
-      '<div class="notcheck"><div class="nc-t">Nothing to pack</div><div class="nc-b">Paste at least one conclusion and one source.</div></div>';
+      '<div class="notcheck"><div class="nc-t">The server refused this input</div><div class="nc-b">' +
+      esc(String(pack.error)) + '</div></div>';
     return;
   }
-  renderDossier(pack);
+  if (answered && pack) { renderDossier(pack, "live"); return; }
+  if (typeof DOSSIER_REPLAY === "undefined") return;
+  renderDossier(DOSSIER_REPLAY, sameAsReplay(conclusions, sources) ? "recorded" : "not_run");
 }
 window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("demoTags").innerHTML = DATA.demos.map(d => '<span class="tag" data-t="'+esc(d.text)+'">'+esc(d.label)+'</span>').join("");

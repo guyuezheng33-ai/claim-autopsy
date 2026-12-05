@@ -1207,6 +1207,25 @@ function jumpToCorpus(idx){
   const card = document.getElementById("corpusCard");
   if(card.scrollIntoView) card.scrollIntoView({behavior:"smooth",block:"start"});
 }
+// The offline note at the top of the page is visible in the static HTML, so a
+// copy with no reachable endpoint explains itself without any script. It is
+// hidden only after /api/status confirms a model, and reworded when a server
+// answers without one.
+function setOfflineNote(state){
+  const el = document.getElementById("offlineNote");
+  if(!el) return;
+  if(state === "live"){ el.style.display = "none"; return; }
+  el.style.display = "";
+  const head = document.getElementById("offlineHead");
+  const body = document.getElementById("offlineBody");
+  if(state === "rules" && head && body){
+    head.textContent = "Rules-only mode: the server answered, but no model is ready.";
+    body.textContent = API_BASE
+      ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
+      : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+  }
+}
+if (typeof window !== "undefined") window.setOfflineNote = setOfflineNote;
 async function probeMode(){
   if(!LOCAL_SERVER) return;
   try {
@@ -1216,8 +1235,9 @@ async function probeMode(){
       document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic (offline)";
       const al = document.getElementById("aiLabel");
       if(al) al.textContent = d.ai_available ? "live" : "not configured";
+      setOfflineNote(d.ai_available ? "live" : "rules");
     }
-  } catch(e){ /* static host: keep the default label */ }
+  } catch(e){ /* no endpoint answered: keep the offline note as rendered */ }
 }
 
 function render(r, mode){
@@ -1336,6 +1356,124 @@ async function run(text){
   render(result, mode);
   document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
 }
+const DOSSIER_LABEL = {
+  supported: "Resting on a source", refuted: "Refuted by a source",
+  unsupported: "No supplied source addresses it", disagreement: "Sources disagree",
+  not_in_source: "Not stated in this source"
+};
+let DOSSIER_PACK = null;
+function parseDossierSources(text){
+  return String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean).map(line => {
+    const i = line.indexOf("::");
+    if (i < 0) return {name: "source", text: line};
+    return {name: line.slice(0, i).trim() || "source", text: line.slice(i + 2).trim()};
+  });
+}
+// Where a rendered pack came from. A recorded pack is never shown as the result
+// of text the user typed: when no endpoint answers, the page says so first.
+const DOSSIER_ORIGIN = {
+  recorded: ["rec", "RECORDED EXAMPLE PACK · generated earlier by core/dossier.py (rules-only); no server or model was called now"],
+  not_run: ["warn", "YOUR TEXT WAS NOT RUN · no dossier endpoint answered from this page, so this is the recorded example pack, not a mapping of what you pasted. To map your own report, run python serve.py locally (command in the note at the top)."],
+  live: ["live", "COMPUTED NOW · built by /api/dossier from the text above (rules-only matching; the pack does not call the model)"]
+};
+function renderDossier(pack, origin){
+  DOSSIER_PACK = pack;
+  const out = document.getElementById("dossierOut");
+  const s = pack.summary || {};
+  document.getElementById("dossierCount").textContent =
+    s.conclusions + " conclusions · " + s.sources + " sources";
+  const o = DOSSIER_ORIGIN[origin || "recorded"] || DOSSIER_ORIGIN.recorded;
+  let html = '<div class="dossier-origin ' + o[0] + '">' + esc(o[1]) + '</div>';
+  html += '<div class="summary">' +
+    '<span class="badge supported">' + s.supported + " resting</span> " +
+    '<span class="badge refuted">' + s.refuted + " refuted</span> " +
+    '<span class="badge unsupported">' + s.unsupported + " unsupported</span> " +
+    '<span class="badge disagreement">' + s.disagreements + " disagreements</span></div>";
+  html += '<table class="batch"><thead><tr><th>Source</th><th>Name</th><th>Characters</th></tr></thead><tbody>';
+  (pack.sources || []).forEach(x => {
+    html += '<tr><td>' + esc(x.source_id) + '</td><td>' + esc(x.name) +
+      '</td><td class="num">' + x.chars + "</td></tr>";
+  });
+  html += "</tbody></table>";
+  html += '<h3 style="margin:14px 0 6px">Conclusions mapped to material</h3>';
+  (pack.conclusions || []).forEach(c => {
+    html += '<div class="dossier-conc"><b>' + esc(c.conclusion_id) + "</b> · " +
+      esc(DOSSIER_LABEL[c.alignment] || c.alignment) + "<blockquote>" + esc(c.text) + "</blockquote>";
+    c.mappings.forEach(m => {
+      const q = m.quote;
+      const qtxt = q ? "`" + esc(q.quote) + "` chars " + q.char_start + "–" + q.char_end
+        : "no accepted quotation";
+      html += '<div class="dossier-map">' + esc(m.name) + ' <span class="badge ' +
+        esc(m.alignment) + '">' + esc(DOSSIER_LABEL[m.alignment] || m.alignment) + "</span> " + qtxt + "</div>";
+    });
+    html += "</div>";
+  });
+  html += '<h3 style="margin:14px 0 6px">Unsupported conclusions</h3><ul>';
+  if ((pack.unsupported || []).length) {
+    pack.unsupported.forEach(u => { html += "<li>" + esc(u.conclusion_id) + ": " + esc(u.text) + "</li>"; });
+  } else { html += "<li>None.</li>"; }
+  html += "</ul>";
+  html += '<h3 style="margin:14px 0 6px">Source disagreement</h3><ul>';
+  if ((pack.disagreements || []).length) {
+    pack.disagreements.forEach(d => {
+      html += "<li><b>" + esc(d.conclusion_id) + "</b>: " + esc(d.text) + "</li>";
+    });
+  } else { html += "<li>None.</li>"; }
+  html += "</ul>";
+  html += '<p class="cov-note">' + esc(pack.disclaimer || "") + "</p>";
+  out.innerHTML = html;
+}
+function downloadFile(name, text, type){
+  const blob = new Blob([text], {type: type || "text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+function initDossier(){
+  if (typeof DOSSIER_REPLAY === "undefined") return;
+  const pack = DOSSIER_REPLAY;
+  document.getElementById("dossierReport").value = (pack.input && pack.input.conclusions || []).join("\n");
+  document.getElementById("dossierSources").textContent = (pack.replay_sources || [])
+    .map(s => s.name + " :: " + s.text).join("\n");
+  renderDossier(pack, "recorded");
+}
+function sameAsReplay(conclusions, sources){
+  if (typeof DOSSIER_REPLAY === "undefined") return false;
+  const rc = (DOSSIER_REPLAY.input && DOSSIER_REPLAY.input.conclusions) || [];
+  const rs = DOSSIER_REPLAY.replay_sources || [];
+  return rc.length === conclusions.length && rc.every((c, i) => c.trim() === conclusions[i]) &&
+    rs.length === sources.length && rs.every((s, i) => s.text.trim() === sources[i].text);
+}
+async function runDossier(){
+  const conclusions = document.getElementById("dossierReport").value
+    .split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const sources = parseDossierSources(document.getElementById("dossierSources").value);
+  if (!conclusions.length || !sources.length) {
+    document.getElementById("dossierOut").innerHTML =
+      '<div class="notcheck"><div class="nc-t">Nothing to pack</div><div class="nc-b">Paste at least one conclusion and one source.</div></div>';
+    return;
+  }
+  let pack = null, answered = false;
+  if (await apiReady()) {
+    try {
+      const r = await fetch(API("/api/dossier"), {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({conclusions: conclusions, sources: sources})});
+      answered = true;
+      pack = await r.json();
+      if (!r.ok && pack && !pack.error) pack.error = "HTTP " + r.status;
+    } catch (e) { answered = false; pack = null; }
+  }
+  if (answered && pack && pack.error) {
+    document.getElementById("dossierOut").innerHTML =
+      '<div class="notcheck"><div class="nc-t">The server refused this input</div><div class="nc-b">' +
+      esc(String(pack.error)) + '</div></div>';
+    return;
+  }
+  if (answered && pack) { renderDossier(pack, "live"); return; }
+  if (typeof DOSSIER_REPLAY === "undefined") return;
+  renderDossier(DOSSIER_REPLAY, sameAsReplay(conclusions, sources) ? "recorded" : "not_run");
+}
 window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("demoTags").innerHTML = DATA.demos.map(d => '<span class="tag" data-t="'+esc(d.text)+'">'+esc(d.label)+'</span>').join("");
   document.getElementById("citTags").innerHTML = CIT_DEMOS.map((d,i) => '<span class="tag" data-cit="'+i+'">'+esc(d.label)+'</span>').join("");
@@ -1361,6 +1499,15 @@ window.addEventListener("DOMContentLoaded", () => {
     renderBatch(analyzeBatch(lines));
     document.getElementById("batchCard").scrollIntoView({behavior:"smooth", block:"start"});
   });
+  document.getElementById("dossierBtn").addEventListener("click", () => runDossier());
+  document.getElementById("dossierMd").addEventListener("click", () => {
+    if (!DOSSIER_PACK) return;
+    downloadFile("handoff-dossier.md", DOSSIER_PACK.markdown || "", "text/markdown");
+  });
+  document.getElementById("dossierJson").addEventListener("click", () => {
+    if (!DOSSIER_PACK) return;
+    downloadFile("handoff-dossier.json", JSON.stringify(DOSSIER_PACK, null, 2), "application/json");
+  });
   document.getElementById("clearBtn").addEventListener("click", () => {
     document.getElementById("input").value = "";
     document.getElementById("sourceInput").value = "";
@@ -1372,5 +1519,6 @@ window.addEventListener("DOMContentLoaded", () => {
   initCoverage();
   initReplay();
   initCorpus();
+  initDossier();
   probeMode();
 });
