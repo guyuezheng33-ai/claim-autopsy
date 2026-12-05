@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claim Autopsy — Evidence, not answers</title>
-<meta name="description" content="Evidence-first claim checking: every verdict cites an authoritative source you can open, and every refusal explains its own coverage boundary.">
-<meta property="og:title" content="Claim Autopsy — Evidence, not answers">
-<meta property="og:description" content="Splits a claim into atomic parts, retrieves authoritative sources, and refuses when the evidence does not settle it.">
+<title>Claim Lineage — handoff dossier</title>
+<meta name="description" content="Take over an inherited report: each conclusion is lined up with the material behind it, unsupported lines and source disagreements land on their own pages, and the dossier exports as Markdown.">
+<meta property="og:title" content="Claim Lineage — handoff dossier">
+<meta property="og:description" content="Maps every conclusion of an inherited report to the supplied source material, with a source shortlist, unsupported page, disagreement page and downloadable pack.">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -59,6 +59,11 @@
   .badge{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0}
   .badge.supported{color:var(--ok);background:var(--ok-bg)}
   .badge.refuted{color:var(--no);background:var(--no-bg)}
+  .badge.unsupported,.badge.not_in_source{color:var(--warn);background:var(--warn-bg)}
+  .badge.disagreement{color:var(--warn);background:var(--warn-bg)}
+  .dossier-conc{border:1px solid var(--line,#e6e2d8);border-radius:8px;padding:10px 12px;margin:8px 0}
+  .dossier-conc blockquote{margin:6px 0;padding:0 0 0 10px;border-left:2px solid var(--ink3,#999)}
+  .dossier-map{font-size:12.5px;margin:4px 0;color:var(--ink2,#444)}
   .badge.undetermined{color:var(--warn);background:var(--warn-bg)}
   .claim-txt{font-size:14.5px;font-weight:500;line-height:1.5}
   .claim-body{padding:0 17px 15px}
@@ -462,29 +467,29 @@
 </style>
 </head>
 <body>
-<section id="courtShell">
+<section id="courtShell" style="display:none">
   <div class="court-wrap">
     <div class="court-top">
       <div class="court-brand">
         <div class="court-logo">CA</div>
         <div>
-          <h2>Claim Autopsy</h2>
-          <p>Citation court · AI argues, evidence decides</p>
+          <h2>Claim Lineage</h2>
+          <p>Handoff dossier · conclusion lined up with material</p>
         </div>
       </div>
       <div class="court-top-right">
         <span class="court-badge live" id="courtModeBadge">LIVE · CONNECTING</span>
         <a class="court-ghost" id="courtJudgeEnter" href="?judge=1">3-minute judge path</a>
         <button class="court-ghost" id="courtLive" style="display:none">Run live AI</button>
-        <button class="court-ghost" id="showLegacy">Legacy audit</button>
+        <button class="court-ghost" id="showLegacy">Citation audit (legacy)</button>
       </div>
     </div>
 
     <div class="court-hero">
-      <div class="court-eyebrow">The citation court</div>
-      <h1>Was this claim <em>ever</em> in the source?</h1>
-      <p>AI prosecution and defence argue both sides. A deterministic judge strikes every argument that cannot be quoted from the source. You get a citation receipt, not an opinion.</p>
-      <span class="court-pitch"><b>AI argues. Evidence decides.</b> The model never owns the verdict.</span>
+      <div class="court-eyebrow">The handoff dossier</div>
+      <h1>Which material backs each inherited conclusion?</h1>
+      <p>An inherited report is split into conclusions and matched against the supplied sources. Lines the material never states are set aside; sources that split are flagged. You take away a citation-ready pack, not an opinion.</p>
+      <span class="court-pitch"><b>Conclusion ↔ material.</b> The matcher keeps every quote and offset; the pack does not pick a winner between sources.</span>
     </div>
 
     <div class="court-proof" id="courtProofPanel">
@@ -493,9 +498,9 @@
         <span class="court-proof-free">No install · runs in this page</span>
       </div>
       <div class="court-proof-steps">
-        <div class="court-proof-step"><b>1</b><div><strong>AI proposes</strong><span>“The flu vaccine contains live virus and causes influenza.”</span></div></div>
-        <div class="court-proof-step"><b>2</b><div><strong>Judge checks</strong><span>Every character against the supplied source.</span></div></div>
-        <div class="court-proof-step"><b>3</b><div><strong>Evidence decides</strong><span>Quote not found → strike. The verdict stays with the source.</span></div></div>
+        <div class="court-proof-step"><b>1</b><div><strong>Report split</strong><span>Each conclusion from the inherited report becomes its own line.</span></div></div>
+        <div class="court-proof-step"><b>2</b><div><strong>Material mapped</strong><span>Every line is paired with the passage that backs it, with offsets.</span></div></div>
+        <div class="court-proof-step"><b>3</b><div><strong>Pack exported</strong><span>Unsupported lines and disagreements land on their own pages; the dossier exports as Markdown.</span></div></div>
       </div>
       <div class="court-proof-actions">
         <button class="primary" type="button" id="courtProofRun">Show the fabricated quote →</button>
@@ -578,24 +583,43 @@
   </div>
 </section>
 
-<div class="wrap" id="legacyAudit" style="display:none">
+<div class="wrap" id="legacyAudit" style="display:block">
   <header>
     <div class="brand">
-      <div class="logo">CA</div>
+      <div class="logo">CL</div>
       <div>
-        <h1>Claim Autopsy</h1>
-        <p class="sub">Split a claim into checkable parts, find evidence for each, and say plainly when it cannot be decided.</p>
+        <h1>Claim Lineage</h1>
+        <p class="sub">Take over an inherited report: line up each conclusion with the material behind it, set aside what nothing states, and export the dossier.</p>
       </div>
     </div>
-    <div class="mode">Core: <b id="modeLabel">deterministic</b> · AI: <b id="aiLabel">recorded</b></div>
+    <div class="mode">Core: <b id="modeLabel">deterministic</b> · AI: <b id="aiLabel">recorded</b> · <button class="court-ghost" id="openCourt" style="font:inherit;border:none;background:none;color:var(--brand);cursor:pointer">Citation audit (legacy)</button></div>
   </header>
 
-  <p class="tagline"><b>AI proposes candidates. Rules decide.</b> Every decision below can be recomputed from the files in this repository.</p>
+  <p class="tagline"><b>Conclusion ↔ material.</b> Every mapping can be recomputed from the sources in this repository.</p>
 
   <div class="steps">
-    <div class="step"><b>STEP 1</b><span class="st">AI proposes</span><span class="sd">Deep restatements that share no vocabulary with the corpus</span></div>
-    <div class="step"><b>STEP 2</b><span class="st">Rules decide</span><span class="sd">Supported, refuted, or cannot decide — never a guess</span></div>
-    <div class="step"><b>STEP 3</b><span class="st">Receipts survive edits</span><span class="sd">Matched words, archived paragraph, SHA-256</span></div>
+    <div class="step"><b>STEP 1</b><span class="st">Report split</span><span class="sd">Each conclusion in the inherited report becomes its own line</span></div>
+    <div class="step"><b>STEP 2</b><span class="st">Material mapped</span><span class="sd">Passages, offsets and hashes back every kept conclusion</span></div>
+    <div class="step"><b>STEP 3</b><span class="st">Pack exported</span><span class="sd">Unsupported lines and disagreements land on their own pages</span></div>
+  </div>
+
+  <div class="card" id="dossierCard">
+    <div class="panel-head">
+      <div>
+        <h2>Build a handoff dossier</h2>
+        <p class="hint">Paste the inherited report as one conclusion per line, and the candidate sources as "Name :: text" lines. Each conclusion is mapped to the material behind it; unsupported lines and source disagreements land on their own pages. The pack exports as Markdown.</p>
+      </div>
+      <span class="rec-badge">CONCLUSION ↔ MATERIAL</span>
+    </div>
+    <textarea id="dossierReport" placeholder="Getting a flu vaccine gives you the flu.&#10;Hand washing with soap reduces diarrhoeal disease in children."></textarea>
+    <textarea id="dossierSources" placeholder="CDC :: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.&#10;Hand hygiene :: Hand washing with soap reduces diarrhoeal disease in children."></textarea>
+    <div class="row">
+      <button class="primary" id="dossierBtn">Build dossier →</button>
+      <button id="dossierMd">Export Markdown</button>
+      <button id="dossierJson">Export JSON</button>
+      <span class="corpus-count" id="dossierCount"></span>
+    </div>
+    <div id="dossierOut"></div>
   </div>
 
   <div class="metrics" id="metrics"></div>
@@ -2160,6 +2184,99 @@ async function run(text){
   render(result, mode);
   document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
 }
+const DOSSIER_LABEL = {
+  supported: "Resting on a source", refuted: "Refuted by a source",
+  unsupported: "No supplied source addresses it", disagreement: "Sources disagree",
+  not_in_source: "Not stated in this source"
+};
+let DOSSIER_PACK = null;
+function parseDossierSources(text){
+  return String(text || "").split(/\n+/).map(s => s.trim()).filter(Boolean).map(line => {
+    const i = line.indexOf("::");
+    if (i < 0) return {name: "source", text: line};
+    return {name: line.slice(0, i).trim() || "source", text: line.slice(i + 2).trim()};
+  });
+}
+function renderDossier(pack){
+  DOSSIER_PACK = pack;
+  const out = document.getElementById("dossierOut");
+  const s = pack.summary || {};
+  document.getElementById("dossierCount").textContent =
+    s.conclusions + " conclusions · " + s.sources + " sources";
+  let html = '<div class="summary">' +
+    '<span class="badge supported">' + s.supported + " resting</span> " +
+    '<span class="badge refuted">' + s.refuted + " refuted</span> " +
+    '<span class="badge unsupported">' + s.unsupported + " unsupported</span> " +
+    '<span class="badge disagreement">' + s.disagreements + " disagreements</span></div>";
+  html += '<table class="batch"><thead><tr><th>Source</th><th>Name</th><th>Characters</th></tr></thead><tbody>';
+  (pack.sources || []).forEach(x => {
+    html += '<tr><td>' + esc(x.source_id) + '</td><td>' + esc(x.name) +
+      '</td><td class="num">' + x.chars + "</td></tr>";
+  });
+  html += "</tbody></table>";
+  html += '<h3 style="margin:14px 0 6px">Conclusions mapped to material</h3>';
+  (pack.conclusions || []).forEach(c => {
+    html += '<div class="dossier-conc"><b>' + esc(c.conclusion_id) + "</b> · " +
+      esc(DOSSIER_LABEL[c.alignment] || c.alignment) + "<blockquote>" + esc(c.text) + "</blockquote>";
+    c.mappings.forEach(m => {
+      const q = m.quote;
+      const qtxt = q ? "`" + esc(q.quote) + "` chars " + q.char_start + "–" + q.char_end
+        : "no accepted quotation";
+      html += '<div class="dossier-map">' + esc(m.name) + ' <span class="badge ' +
+        esc(m.alignment) + '">' + esc(DOSSIER_LABEL[m.alignment] || m.alignment) + "</span> " + qtxt + "</div>";
+    });
+    html += "</div>";
+  });
+  html += '<h3 style="margin:14px 0 6px">Unsupported conclusions</h3><ul>';
+  if ((pack.unsupported || []).length) {
+    pack.unsupported.forEach(u => { html += "<li>" + esc(u.conclusion_id) + ": " + esc(u.text) + "</li>"; });
+  } else { html += "<li>None.</li>"; }
+  html += "</ul>";
+  html += '<h3 style="margin:14px 0 6px">Source disagreement</h3><ul>';
+  if ((pack.disagreements || []).length) {
+    pack.disagreements.forEach(d => {
+      html += "<li><b>" + esc(d.conclusion_id) + "</b>: " + esc(d.text) + "</li>";
+    });
+  } else { html += "<li>None.</li>"; }
+  html += "</ul>";
+  html += '<p class="cov-note">' + esc(pack.disclaimer || "") + "</p>";
+  out.innerHTML = html;
+}
+function downloadFile(name, text, type){
+  const blob = new Blob([text], {type: type || "text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+function initDossier(){
+  if (typeof DOSSIER_REPLAY === "undefined") return;
+  const pack = DOSSIER_REPLAY;
+  document.getElementById("dossierReport").value = (pack.input && pack.input.conclusions || []).join("\n");
+  document.getElementById("dossierSources").textContent = (pack.replay_sources || [])
+    .map(s => s.name + " :: " + s.text).join("\n");
+  renderDossier(pack);
+}
+async function runDossier(){
+  const conclusions = document.getElementById("dossierReport").value
+    .split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const sources = parseDossierSources(document.getElementById("dossierSources").value);
+  let pack = null;
+  if (await apiReady()) {
+    try {
+      const r = await fetch(API("/api/dossier"), {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({conclusions: conclusions, sources: sources})});
+      if (r.ok) pack = await r.json();
+    } catch (e) { /* fall back to the frozen replay pack */ }
+  }
+  if (!pack && typeof DOSSIER_REPLAY !== "undefined") pack = DOSSIER_REPLAY;
+  if (!pack || pack.error) {
+    document.getElementById("dossierOut").innerHTML =
+      '<div class="notcheck"><div class="nc-t">Nothing to pack</div><div class="nc-b">Paste at least one conclusion and one source.</div></div>';
+    return;
+  }
+  renderDossier(pack);
+}
 window.addEventListener("DOMContentLoaded", () => {
   document.getElementById("demoTags").innerHTML = DATA.demos.map(d => '<span class="tag" data-t="'+esc(d.text)+'">'+esc(d.label)+'</span>').join("");
   document.getElementById("citTags").innerHTML = CIT_DEMOS.map((d,i) => '<span class="tag" data-cit="'+i+'">'+esc(d.label)+'</span>').join("");
@@ -2185,6 +2302,15 @@ window.addEventListener("DOMContentLoaded", () => {
     renderBatch(analyzeBatch(lines));
     document.getElementById("batchCard").scrollIntoView({behavior:"smooth", block:"start"});
   });
+  document.getElementById("dossierBtn").addEventListener("click", () => runDossier());
+  document.getElementById("dossierMd").addEventListener("click", () => {
+    if (!DOSSIER_PACK) return;
+    downloadFile("handoff-dossier.md", DOSSIER_PACK.markdown || "", "text/markdown");
+  });
+  document.getElementById("dossierJson").addEventListener("click", () => {
+    if (!DOSSIER_PACK) return;
+    downloadFile("handoff-dossier.json", JSON.stringify(DOSSIER_PACK, null, 2), "application/json");
+  });
   document.getElementById("clearBtn").addEventListener("click", () => {
     document.getElementById("input").value = "";
     document.getElementById("sourceInput").value = "";
@@ -2196,12 +2322,14 @@ window.addEventListener("DOMContentLoaded", () => {
   initCoverage();
   initReplay();
   initCorpus();
+  initDossier();
   probeMode();
 });
 
 </script>
 <script src="court_replay.js"></script>
 <script src="court_batch_replay.js"></script>
+<script src="dossier_replay.js"></script>
 <script src="court.js"></script>
 </body>
 </html>

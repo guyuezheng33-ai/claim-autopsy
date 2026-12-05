@@ -1,13 +1,13 @@
 {
  "schema": "soldieros/scope@1",
- "problem": "Audit a claim against its source in a citation court: AI prosecution and defence raise parameters from the source; a deterministic gateway verifies quotations word by word and returns a supported / refuted / unsupported verdict, evidence cards, and refusal records. No web retrieval, no general chat.",
+ "problem": "Take over an inherited report: split each claim into conclusions, map every conclusion to the supplied candidate source material, and produce a handoff dossier with a source shortlist, per-conclusion citation mappings, an unsupported page and a disagreement page. The background matching layer still issues a verdict per claim and records the evidence quotation, offsets and quote hash; it does not browse the open web and does not judge whether the material itself is true.",
  "sample": {
   "rule": ["data/*.json", "evidence/*.json"],
   "note": "Samples are fixed in-repo case sets and replay receipts; external data collection is out of scope."
  },
  "output": {
-  "fields": ["verdict", "evidence", "citation", "refusal", "stage"],
-  "format": "json"
+  "fields": ["conclusions", "sources", "citation", "evidence", "verdict", "mappings", "unsupported", "disagreement", "dossier_markdown", "receipt"],
+  "format": "json + markdown"
  },
  "note": "Scope contract added by forge GATE 3; problem, sample and output form follow PRODUCT.md / README.md. Problem is not narrowed, samples are not thinned, and the conclusion form is not loosened."
 }

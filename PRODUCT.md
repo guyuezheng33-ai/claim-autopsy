@@ -1,3 +1,16 @@
+# Theme freeze — 2026-12-05 (redefinition line, GATE 3)
+
+- **Theme:** handoff dossier — map every conclusion in an inherited report to the material behind it; unsupported lines and source disagreements are listed on separate pages.
+- **Protagonist:** a researcher / analyst taking over a report written by someone else.
+- **Value in one line:** no line-by-line manual rereading; in minutes, see which material each conclusion rests on.
+- **Artifact taken away:** a downloadable Markdown dossier (conclusion ↔ source passage and offsets; unsupported page; disagreement page; source shortlist).
+- **5-minute action:** open the preloaded handoff case → see each conclusion lined up with its source material → export the dossier pack.
+- **Audit layer position:** the matching layer, verbatim alignment and evidence chain stay as the background advantage, appearing only in the "why this dossier is traceable" section, appendix and downloadable pack; no audit vocabulary in the title, slogan, first screen or first 30 seconds of the demo.
+- **Denominator:** the only auditable denominator today is the 840-claim external slice (before guards: 89 answered, 58 wrong; after: 11 answered, 10 correct; benchmark slice, not a customer sample). Handoff-scene hours / rework counts are not measured yet; marked pending, no synth substitution.
+- **Rubric landing:** AI integration keeps the advocate/matching assembly and rules triage; originality frames the job as handoff mapping rather than a truth verdict; usefulness ends on a take-away dossier pack; testing/communication keeps receipt, replay and session log as background traceability evidence.
+
+> Below is the pre-change baseline brief; narrative rebuild continues in GATE 4. Numbers follow the evidence/ receipts.
+
 # Claim Autopsy — product brief
 
 Claim Autopsy is a CLI citation-audit tool: each atom gets supported/refuted/not_in_source with exact quote; accepted only at 100% of 48 gates, 840 claims, 11 answered, 10 correct.
@@ -69,7 +82,7 @@ volume these teams actually face.
   support, refutation or `not_in_source` with the exact quoted span. Coverage is 100% by
   construction, and the measured question becomes precision on near-verbatim citations, not
   whether an unbounded proposition happens to be in a 112-card corpus.
-- **Verification is part of the product, not of the pitch.** 48 acceptance gates, a run receipt binding the green run to 66 artefacts by SHA-256, a second receipt binding the external evaluation to the sample files and the run that scored them, the shipped page clicked in a real browser on every run (including all three citation findings), an error review that must account for every wrong external decision, and an external benchmark that is a gate rather than a slide.
+- **Verification is part of the product, not of the pitch.** 48 acceptance gates, a run receipt binding the green run to 69 artefacts by SHA-256, a second receipt binding the external evaluation to the sample files and the run that scored them, the shipped page clicked in a real browser on every run (including all three citation findings), an error review that must account for every wrong external decision, and an external benchmark that is a gate rather than a slide.
 
 ## 4. What evidence exists today, and what is still missing
 

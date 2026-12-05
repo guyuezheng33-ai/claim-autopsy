@@ -7,7 +7,7 @@ that passed the acceptance suite, so a later change is detectable instead of bei
 hand, so the summary below cannot drift from the run it describes):
 
 ```
-total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Local Qwen2.5-3B found, server not running"
+total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Local Qwen2.5-3B · llama.cpp CPU"
 A10  PASS 112 cards (>=40), 41 sources (>=8), 0 off-whitelist URLs, 0 without status
 A11  PASS accuracy 100.0% (93/93); distribution={'refuted': 41, 'supported': 37, 'undetermined': 15}; false refusals=...
 A12  PASS consistency 100.0% (12/12); verdicts dropped to refusal=0
@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (ef6a8c80ba138863b90d88f6c70ec355) that binds 66 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (de1097ac19d88b86d03c177b74abd437) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -81,26 +81,28 @@ project file not listed in its own table — it cannot hash itself.
 | .github/workflows/tests.yml | 702 | ec59da049ce57037 |
 | .gitignore | 127 | 63be6eda6b057a24 |
 | ARCHITECTURE.md | 103494 | 58c799af1bb644ec |
-| COMPETITION_SCORECARD_CN.md | 13346 | 0a2f462fbd02f7d5 |
+| COMPETITION_SCORECARD_CN.md | 13346 | 9a9f5ca881f47334 |
+| CONTRACT.md | 955 | 3782cf5a32e6e672 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
-| JUDGE_PATH.md | 4535 | 9ebd52fb825e7c9f |
+| JUDGE_PATH.md | 4613 | 0cc096765ec3f382 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
-| PRODUCT.md | 10964 | 35980fae39cd2e1c |
-| README.md | 21075 | 2aad892f1422d05e |
+| PRODUCT.md | 12749 | 6f0ef8c767774f20 |
+| README.md | 22994 | 19ff6d27fe636d21 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 21485 | ecc67a08dd79064f |
-| USER_TODO.md | 13062 | 5c9f9e75af31378d |
+| SUBMISSION.md | 25631 | 5bb2d1d3d4a4c4a2 |
+| USER_TODO.md | 13092 | 45afe2bfcdf69df3 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
-| core/audit.py | 134593 | 815bcec5e5fd2998 |
+| core/audit.py | 135512 | d81109ddc25b4931 |
 | core/citation.py | 11046 | ee5e5a3799a20ea4 |
 | core/consistency.py | 9906 | dbfaed8293f581ab |
 | core/court.py | 29458 | 05eb1ba08455e562 |
 | core/court_batch.py | 10541 | 9a5a8f6c725c8969 |
 | core/court_live.py | 6906 | d4f5647f3c9c93ec |
 | core/decompose.py | 10398 | 6888d52d70ebbc92 |
+| core/dossier.py | 9947 | 1ed3f87d852e3c3d |
 | core/evidence.py | 30129 | 8897247eb4dcb7db |
 | core/language.py | 3157 | 816391571b4824c3 |
 | core/llm.py | 29808 | 6400423009474b4b |
@@ -120,6 +122,7 @@ project file not listed in its own table — it cannot hash itself.
 | data/court_batch_replay.json | 19187 | cccd8429a1562466 |
 | data/court_cases.json | 14731 | 903fbf3a58565299 |
 | data/court_replay.json | 31216 | 49032301a7352641 |
+| data/dossier_cases.json | 2198 | 11dcd2b69094afe6 |
 | data/error_review.json | 4065 | c8911f33b4db1202 |
 | data/external/README.md | 1409 | da74d3616e714f5c |
 | data/external/SOURCES.md | 7683 | cf4385dea1fd5e62 |
@@ -156,7 +159,7 @@ project file not listed in its own table — it cannot hash itself.
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
 | evidence/_cards_evidence_backup.jsonl | 98892 | e19d83bf947e708a |
-| evidence/acceptance_final.json | 15509 | 3063a55a785cc2d5 |
+| evidence/acceptance_final.json | 15565 | f87c686fd0c5575a |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -177,7 +180,7 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7702 | fc0cac921400e152 |
+| evidence/run_receipt.json | 7992 | 630edc17f996042d |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -220,22 +223,19 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/sessions/2026-11-22T03-45-59Z_self.json | 2211 | 9cb7d0d22de59917 |
 | evidence/video_script.md | 3919 | 3f2f73342a3b71a5 |
 | evidence/withdrawn_demo.json | 869 | 3e14d67df6fc654d |
-| pyproject.toml | 690 | 106d2e021ada8355 |
+| pyproject.toml | 755 | af0f649ecf701565 |
 | requirements.txt | 170 | 350463f5f1361c2c |
-| scope.json | 834 | adf9f87b21d6cd92 |
-| serve.py | 20409 | f7bc9597ac9f25f0 |
+| scope.json | 1099 | 637f732cead8001a |
+| serve.py | 23309 | 74558a0d0312d363 |
 | soldieros/scope.json | 1619 | 730d6d60928880ee |
 | tests/__init__.py | 0 | e3b0c44298fc1c14 |
 | tests/test_core_invariants.py | 3816 | 5e00d6cc5053656d |
-| tools/add_cards_v10.py | 8774 | bb79546d968c0a02 |
+| tests/test_dossier.py | 3693 | 4a0ff219005f3d24 |
 | tools/add_cards_v8.py | 4247 | 30f4e0a327206fb7 |
-| tools/add_cards_v9.py | 11431 | b342d65377342ac1 |
 | tools/add_demo_v14.py | 781 | 6e5ce1b522a67996 |
 | tools/add_golden_v14.py | 2883 | 35ffdece910f3bc0 |
-| tools/add_golden_v9.py | 3680 | a58cce034f7a3d3d |
 | tools/add_guard_outcome.py | 2197 | d89169c299eb126c |
-| tools/bench_court.py | 1933 | e34ce818ee0b0fe7 |
-| tools/browser_check.py | 17046 | 74af46275051475c |
+| tools/browser_check.py | 17276 | f2994f11125a62e2 |
 | tools/browser_check_live.py | 4112 | d11efc2dbb7618b0 |
 | tools/build_court_batch_replay.py | 2154 | 7ba3a9f760ea0a28 |
 | tools/build_court_replay.py | 2622 | 95415271c6c51eb3 |
@@ -259,7 +259,7 @@ project file not listed in its own table — it cannot hash itself.
 | tools/make_eval_receipt.py | 7318 | c5018f2abc7fb775 |
 | tools/make_guard_set.py | 10580 | 2829844a43877aa0 |
 | tools/make_holdout2.py | 9517 | b2af8a7f53438e93 |
-| tools/make_receipt.py | 7891 | a48856617213373e |
+| tools/make_receipt.py | 8132 | 907e1d58ab7ca32d |
 | tools/make_screenshots.py | 6267 | d9e7f77ff26e33ab |
 | tools/measure_ai_lift.py | 4687 | 8eb35b0c73e7741b |
 | tools/restate_vitd_card.py | 1465 | d76288481191203a |
@@ -270,8 +270,8 @@ project file not listed in its own table — it cannot hash itself.
 | tools/sync_frontend.py | 1878 | d35474348af483d5 |
 | tools/verify_sessions.py | 7275 | f20043e5a0f456a7 |
 | web/app.js | 82235 | 01e2b434c1f9f9d3 |
-| web/court.js | 49006 | 7eb324c9add0ff62 |
+| web/court.js | 49612 | a78990130adc6178 |
 | web/court_batch_replay.js | 12351 | 7518b86559b14af3 |
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
-| web/demo.html | 4767 | 3485f76e00426da8 |
-| web/index.html | 235706 | e7df8c6cb9622bb7 |
+| web/demo.html | 4722 | 4c9a35dd1bfff58f |
+| web/index.html | 242982 | 9d615bcf5eefaa09 |

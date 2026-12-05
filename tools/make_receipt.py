@@ -101,6 +101,9 @@ ARTEFACTS = [
     "evidence/screenshots/25-court-live.png",
     "evidence/screenshots/26-court-batch.png",
 ]
+# GATE 5 dossier backend: the handoff pack builder and its fixtures bind here so
+# the receipt covers every module the new conclusions come out of.
+ARTEFACTS.extend(["core/dossier.py", "data/dossier_cases.json", "web/dossier_replay.js"])
 
 SELF = "A37"
 

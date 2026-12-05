@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "id": "dossier-01-two-conclusions-mapped",
+      "conclusions": [
+        "Getting a flu vaccine gives you the flu.",
+        "Hand washing with soap reduces diarrhoeal disease in children."
+      ],
+      "sources": [
+        {"name": "CDC", "text": "It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus."},
+        {"name": "Hand hygiene", "text": "Hand washing with soap reduces diarrhoeal disease in children."}
+      ],
+      "expected": {
+        "supported": 1,
+        "refuted": 1,
+        "unsupported": 0,
+        "disagreements": 0,
+        "sources": 2,
+        "unsupported_ids": [],
+        "disagreement_ids": []
+      }
+    },
+    {
+      "id": "dossier-02-source-disagreement",
+      "conclusions": [
+        "Getting a flu vaccine gives you the flu."
+      ],
+      "sources": [
+        {"name": "CDC", "text": "It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus."},
+        {"name": "Claim restated", "text": "Getting a flu vaccine gives you the flu."},
+        {"name": "Hand hygiene", "text": "Hand washing with soap reduces diarrhoeal disease in children."}
+      ],
+      "expected": {
+        "supported": 0,
+        "refuted": 0,
+        "unsupported": 0,
+        "disagreements": 1,
+        "sources": 3,
+        "unsupported_ids": [],
+        "disagreement_ids": ["C1"]
+      }
+    },
+    {
+      "id": "dossier-03-unsupported",
+      "conclusions": [
+        "Coffee stunts growth in children."
+      ],
+      "sources": [
+        {"name": "Vitamin D", "text": "Vitamin D is important for bone health in adults."},
+        {"name": "Fluoride", "text": "Drinking fluoridated water keeps teeth strong."}
+      ],
+      "expected": {
+        "supported": 0,
+        "refuted": 0,
+        "unsupported": 1,
+        "disagreements": 0,
+        "sources": 2,
+        "unsupported_ids": ["C1"],
+        "disagreement_ids": []
+      }
+    },
+    {
+      "id": "dossier-04-empty-conclusions",
+      "conclusions": [],
+      "sources": [{"name": "CDC", "text": "Some source text."}],
+      "expected_error": "empty_conclusions"
+    }
+  ]
+}

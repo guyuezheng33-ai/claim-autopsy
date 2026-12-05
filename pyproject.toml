@@ -1,7 +1,7 @@
 [project]
 name = "claim-autopsy"
 version = "1.0.0"
-description = "Citation court: AI prosecution and defence raise parameters; a deterministic gateway verifies quotations word by word and adjudicates"
+description = "Claim Lineage: map every conclusion in an inherited report to the supplied source material; a deterministic matcher verifies quotations, offsets and alignment, and exports a Markdown handoff dossier"
 requires-python = ">=3.11"
 dependencies = []
 

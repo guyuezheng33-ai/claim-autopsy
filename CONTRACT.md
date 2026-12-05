@@ -1,0 +1,4 @@
+# Contract
+
+- 2026-12-05 Theme change: from "citation audit / truth verdict label" to "inherited-report handoff dossier (conclusion ↔ material mapping pack)". Basis: redefinition line GATE 2 candidate B; GATE 3 three hard checks passed. Frozen rubric `state/AI OpenBuild/rubric.frozen.json` sha256 `b25f9b2a2a37298c5a21efe99a8607f17f5092b5ab21b5dde4df793fddcaf2ef`; four dimensions and weights unchanged. The matching / verbatim-alignment / evidence chain are retained as the background advantage layer, not removed.
+- 2026-12-05 Tool retirement (GATE 5, net replacement): four one-off seed / latency scripts removed after their frozen outputs were committed — `tools/add_cards_v9.py`, `tools/add_cards_v10.py`, `tools/add_golden_v9.py`, `tools/bench_court.py`. They are standalone CLI seeders, not imported by the runtime, the audit gates, or another tool; their frozen data (`data/`, `eval/bench_court.csv`) stays. No runtime interface was removed.

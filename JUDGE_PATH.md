@@ -1,4 +1,4 @@
-# Claim Autopsy — three-minute judge path and live test
+# Claim Lineage — three-minute judge path and live test
 
 ## Primary: hosted live, no install
 
@@ -6,16 +6,12 @@ Open the public page:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
-Paste any claim and the source you want to check, then click **Open the trial**. The page calls a
-hosted endpoint that runs **Qwen2.5-3B-Instruct Q4_K_M** on CPU. The badge reads
-`HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`. A cold model can take
-up to a minute to load; the page shows `HOSTED · WAKING 3B` and retries instead of pretending to
-be live.
+Paste any inherited report conclusion and the source you want to check, then build the dossier. The page calls a hosted endpoint that runs **Qwen2.5-3B-Instruct Q4_K_M** on CPU. The badge reads `HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`. A cold model can take up to a minute to load; the page shows `HOSTED · WAKING 3B` and retries instead of pretending to be live.
 
 A verified black-box run is in `evidence/hosted_live.json`:
 
 - public page: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
-- endpoint: `https://bali-drive-install-hiking.trycloudflare.com`
+- endpoint: recorded in the receipt's `status` block; the permanent hosted service replaces the earlier temporary tunnel address
 - CORS preflight: `204`, `Access-Control-Allow-Origin: *`
 - trial: `18.9s`, model `qwen2.5-3b-instruct-q4_k_m.gguf`, run `8b65d66160855ed5`, verdict `supported`
 - receipt: 1 atom, 1 accepted argument, 1 struck argument, 1 semantic bridge

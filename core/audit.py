@@ -2096,7 +2096,7 @@ def run(run_tag="default"):
             gates = health.get("gates") or {}
             if not isinstance(gates.get("passed"), int) or not isinstance(gates.get("total"), int):
                 a43_bad.append("health_gates")
-            if len(health.get("endpoints") or []) != 9:
+            if len(health.get("endpoints") or []) != 10:
                 a43_bad.append("health_endpoints")
             code, status = _call(port, "/api/status")
             if code != 200 or "deterministic" not in str(status.get("mode", "")).lower():
@@ -2219,6 +2219,21 @@ def run(run_tag="default"):
                 if body.get("receipt", {}).get("run_id") != want_multi.get("receipt", {}).get("run_id"):
                     a43_bad.append("trial_multi_receipt")
 
+            from . import dossier as dossier_pack
+            code, body = _call(port, "/api/dossier",
+                               {"conclusions": [trial_claim], "sources": multi_sources})
+            want_dos = dossier_pack.build_dossier([trial_claim], multi_sources)
+            if code != 200:
+                a43_bad.append("dossier_status(%d)" % code)
+            else:
+                if body.get("summary") != want_dos["summary"]:
+                    a43_bad.append("dossier_summary")
+                if [c.get("alignment") for c in body.get("conclusions") or []] != \
+                        [c.get("alignment") for c in want_dos["conclusions"]]:
+                    a43_bad.append("dossier_alignments")
+                if not body.get("markdown"):
+                    a43_bad.append("dossier_markdown")
+
             code, body = _call(port, "/api/analyze", {"text": ""})
             report["empty"] = code
             if code != 400:
@@ -2256,10 +2271,11 @@ def run(run_tag="default"):
     results["A43_api_contract"] = {
         "pass": not a43_bad,
         "detail": "serve.py started on an ephemeral port with the local model disabled and no key: "
-                  "/api/health reports its gate tally (9 endpoints), /api/status declares the offline core, "
-                  "/api/analyze, /api/batch, /api/citation, /api/trial, /api/trial_stream and /api/trial_multi match "
-                  "the in-process kernel (verdicts, citations, scope, plan, findings, rules-only fallback, ordered "
-                  "rules→evidence→ai→judge progress events and source deduplication), a citation source "
+                  "/api/health reports its gate tally (10 endpoints), /api/status declares the offline core, "
+                  "/api/analyze, /api/batch, /api/citation, /api/trial, /api/trial_stream, /api/trial_multi and "
+                  "/api/dossier match the in-process kernel (verdicts, citations, scope, plan, findings, rules-only "
+                  "fallback, ordered rules→evidence→ai→judge progress events, source deduplication and handoff "
+                  "dossier summary, alignments and Markdown), a citation source "
                   "hash is checked, an empty citation source is a 400, newline batches split, empty text is "
                   "a 400, and the 60-request window returns 429; %d violations"
                   % len(a43_bad),

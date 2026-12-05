@@ -1,6 +1,6 @@
 {
   "run_tag": "final",
-  "llm_mode": "Local Qwen2.5-3B found, server not running",
+  "llm_mode": "Local Qwen2.5-3B · llama.cpp CPU",
   "passed": 48,
   "total": 48,
   "all_pass": true,
@@ -181,7 +181,7 @@
     },
     "A37_run_receipt": {
       "pass": true,
-      "detail": "the acceptance run carries a receipt (ef6a8c80ba138863b90d88f6c70ec355) that binds 66 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green at 47/47; every hash recomputed; 0 violations",
+      "detail": "the acceptance run carries a receipt (de1097ac19d88b86d03c177b74abd437) that binds 69 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green at 47/47; every hash recomputed; 0 violations",
       "bad": [],
       "notes": []
     },
@@ -280,7 +280,7 @@
     },
     "A43_api_contract": {
       "pass": true,
-      "detail": "serve.py started on an ephemeral port with the local model disabled and no key: /api/health reports its gate tally (9 endpoints), /api/status declares the offline core, /api/analyze, /api/batch, /api/citation, /api/trial, /api/trial_stream and /api/trial_multi match the in-process kernel (verdicts, citations, scope, plan, findings, rules-only fallback, ordered rules→evidence→ai→judge progress events and source deduplication), a citation source hash is checked, an empty citation source is a 400, newline batches split, empty text is a 400, and the 60-request window returns 429; 0 violations",
+      "detail": "serve.py started on an ephemeral port with the local model disabled and no key: /api/health reports its gate tally (10 endpoints), /api/status declares the offline core, /api/analyze, /api/batch, /api/citation, /api/trial, /api/trial_stream, /api/trial_multi and /api/dossier match the in-process kernel (verdicts, citations, scope, plan, findings, rules-only fallback, ordered rules→evidence→ai→judge progress events, source deduplication and handoff dossier summary, alignments and Markdown), a citation source hash is checked, an empty citation source is a 400, newline batches split, empty text is a 400, and the 60-request window returns 429; 0 violations",
       "bad": [],
       "report": {
         "analyze": 200,

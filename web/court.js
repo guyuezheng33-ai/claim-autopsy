@@ -1008,6 +1008,10 @@
     }
     if (queryJudge) {
       document.body.classList.add("court-judge-mode");
+      var judgeShell = document.getElementById("courtShell");
+      var judgeLegacy = document.getElementById("legacyAudit");
+      if (judgeShell) judgeShell.style.display = "block";
+      if (judgeLegacy) judgeLegacy.style.display = "none";
       var enter = document.getElementById("courtJudgeEnter");
       if (enter) {
         enter.textContent = "Test your own claim";
@@ -1042,14 +1046,21 @@
     var batchExample = document.getElementById("courtBatchExample");
     if (batchExample) batchExample.addEventListener("click", loadBatchExample);
     document.getElementById("courtRun").addEventListener("click", function () { runLive(true); });
-    document.getElementById("showLegacy").addEventListener("click", function () {
+    function toggleLegacy() {
       var legacy = document.getElementById("legacyAudit");
       var shell = document.getElementById("courtShell");
       var showing = legacy.style.display !== "none";
       legacy.style.display = showing ? "none" : "block";
       shell.style.display = showing ? "block" : "none";
-      this.textContent = showing ? "Legacy audit" : "Back to court";
-    });
+      var back = showing ? "Back to dossier" : "Citation audit (legacy)";
+      var b1 = document.getElementById("showLegacy");
+      var b2 = document.getElementById("openCourt");
+      if (b1) b1.textContent = back;
+      if (b2) b2.textContent = back;
+    }
+    document.getElementById("showLegacy").addEventListener("click", toggleLegacy);
+    var openCourtBtn = document.getElementById("openCourt");
+    if (openCourtBtn) openCourtBtn.addEventListener("click", toggleLegacy);
     if (isLocalServer) {
       var hostedRunBtn = document.getElementById("courtLive");
       if (hostedRunBtn) hostedRunBtn.style.display = "inline-block";

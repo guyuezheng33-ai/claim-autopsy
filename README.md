@@ -1,30 +1,30 @@
-# Claim Autopsy
+# Claim Lineage
 
 [![tests](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml/badge.svg)](https://github.com/guyuezheng33-ai/claim-autopsy/actions/workflows/tests.yml)
 
-**AI argues. Evidence decides.**
+**Every conclusion in an inherited report, mapped to the material behind it — exported as a Markdown dossier.**
 
-Claim Autopsy is a citation court. You paste a claim and the source you think supports it. An AI prosecutor and an AI defence each propose arguments with exact quotations. A deterministic judge then checks every quotation character by character, along with relation, subject, population, object, endpoint, quantity, strength and polarity. Any argument that cannot be quoted from the source is struck on the spot. The verdict belongs to the judge, never to the model.
+You took over a report nobody walked you through. Open it alongside the candidate sources; Claim Lineage lines each conclusion up with the passage that backs it, sets aside the lines that stand on nothing here, and flags where the sources disagree. What you leave with is a dossier: a line-by-line handoff pack you can read through and pass on.
 
-The product answers one narrow question: **does this source actually state this claim?** It is not an open-web fact checker and it does not decide whether a claim is true in the world. It decides whether the supplied text supports it, refutes it, or never says it.
+It works only on the text in front of you. It does not browse the open web, and it does not say whether the material itself is true. Its job is the handoff map: which passage rests on which source, and where the map has gaps.
 
-![Claim Autopsy citation court: claim and source on the left, prosecution / defence / judge ruling in three columns, with the citation receipt below](evidence/screenshots/20-court-landing.png)
+![Handoff dossier: report conclusions on the left, each lined up with its source passage; unsupported lines and source disagreements listed below](evidence/screenshots/20-court-landing.png)
 
 ## What a user gets
 
-- **A per-atom finding, never silence.** Every independently checkable atom receives `supported`, `refuted`, or `not_in_source`. If the source does not state it, the nearest sentence and its coverage are shown so the user can see why.
-- **A three-column trial.** Prosecution, defence, and the judge's ruling. Accepted arguments carry the exact quotation, evidence id and character offsets. Every argument is marked `AI` or `RULE`, so the reader can see which side the model actually produced. Struck arguments stay visible with a reason code.
-- **A citation receipt.** The dossier has a content-addressed `run_id`, the source hash, the model name, and the full argument ledger. The same input produces the same judge output. You can copy the JSON or download a Markdown receipt from the result.
+- **A line-by-line dossier.** Each conclusion is paired with the source passage behind it, the exact sentence and character range, and an evidence id. Lines the material does not back are listed separately with the nearest passage shown.
+- **Two-sided reading before you commit.** AI proposes the material that fits a conclusion and the material that pulls against it, each with a verbatim quotation; the matching is settled by a deterministic Python layer, never by the model.
+- **A pack you can take away.** The dossier has a content-addressed `run_id`, source hash, model name and full ledger. The same input produces the same output. Copy the JSON or download the Markdown pack.
 - **Built for a real passage.** Paste the source, or load a `.txt`/`.md` file (or drop one on the box). The character count is shown before the run, and a source over the 20,000-character limit is rejected with a plain explanation instead of a silent truncation.
-- **A working fallback.** If no model is available, the court still runs as a rules-only docket. The page says so; it never pretends a model ran.
-- **Multi-source triage.** One claim against up to 8 candidate sources. Rules triage every source first; AI is spent only on sources the rules cannot settle. Duplicate sources collapse by SHA-256, and a `supported` + `refuted` split is reported as a cross-source conflict without picking a winner.
-- **An auditable semantic bridge.** When the source uses a synonym (aspirin / acetylsalicylic acid), the model may propose anchor pairs. The judge rewrites the claim with those pairs and reruns every structural check. Anchors cannot touch negation, relation verbs or numbers; ungrounded anchors are struck.
+- **A working fallback.** If no model is available, the pack still assembles from rules alone. The page says so; it never pretends a model ran.
+- **Multi-source triage.** One conclusion against up to 8 candidate sources. Rules triage every source first; AI is spent only on sources the rules cannot settle. Duplicate sources collapse by SHA-256, and a fit-and-pull split is reported as a cross-source disagreement without picking a winner.
+- **A grounded term bridge.** When the source uses a synonym (aspirin / acetylsalicylic acid), the model may propose anchor pairs. The matching layer rewrites the conclusion with those pairs and reruns every structural check. Anchors cannot touch negation, relation verbs or numbers; ungrounded anchors are dropped.
 
-Who it is for: students and researchers checking a citation before submitting, editors checking an AI-assisted draft, and anyone who has been handed a confident sentence with a vague source.
+Who it is for: researchers and analysts who inherit reports they did not write, editors working from an AI-assisted draft, and anyone handed a confident sentence with a vague source.
 
-## Why this is not another fact-checker
+## Why this is not another chatbot answer
 
-| Question | Generic chatbot / label checker | Claim Autopsy |
+| Question | Generic chatbot / label checker | Claim Lineage |
 |---|---|---|
 | Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
 | What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |
@@ -35,11 +35,11 @@ Who it is for: students and researchers checking a citation before submitting, e
 
 ## Quick start
 
-**Zero-install review (no clone, no model, no key):** open the public Pages page and paste any claim and source:
+**Zero-install review (no clone, no model, no key):** open the public Pages page, paste the inherited report (one conclusion per line) and the candidate sources (`Name :: text` per line), then build the dossier:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
-**Local run (optional):** the runtime is Python standard library only. The 2.0 GB local model is **optional** — without it the court still runs as a rules-only docket and says so on the page; you do not need to download anything to review the kernel, fixtures or UI.
+**Local run (optional):** the runtime is Python standard library only. The 2.0 GB local model is **optional** — without it the dossier still assembles from rules alone and says so on the page; you do not need to download anything to review the kernel, fixtures or UI.
 
 ```bash
 # optional: download the local model once (2.0 GB, Q4_K_M; 1.5B and 7B profiles also exist)
@@ -47,14 +47,15 @@ python tools/get_model.py --size 3b
 
 # start the page; works rules-only if no model is present
 python serve.py
+# or: pip install -e .  then run the `claim-autopsy` console script
 # http://127.0.0.1:8765
 ```
 
 `serve.py` finds the model in `%LOCALAPPDATA%\claim-autopsy\models` or `models/`, starts `llama-server` on loopback, and waits for it. The model runs on CPU with `-ngl 0`; no API key and no outbound request are required. The measured 3B default takes about 20–35 seconds per docket on this CPU; the 1.5B fast profile takes about 8–12 seconds. The live page streams real stage updates (`/api/trial_stream`) so the wait shows rules triage, evidence packaging, AI advocacy and judge verification instead of a blank spinner.
 
-You can also open `web/index.html` directly. It works without a server and without a model, but it is a **recording**: the default docket is a real local Qwen run recorded into `data/court_replay.json`, labelled `RECORDED LIVE AI RUN`. The public GitHub Pages page is different: it calls a hosted Qwen2.5-3B endpoint, so any pasted claim/source can be tested live. Only `/api/status` + a real trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
+You can also open `web/index.html` directly. It works without a server and without a model, but the matching panels are **recordings**: the default dossier is frozen in `web/dossier_replay.js`, and the legacy matcher panel replays a real local Qwen run from `web/court_replay.js`, each labelled `RECORDED LIVE AI RUN`. The public GitHub Pages page is different: it calls a hosted Qwen2.5-3B endpoint, so any pasted conclusion/source can be tested live. Only `/api/status` + a real trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
 
-For the fastest zero-install review, open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, paste a claim and source, and click **Open the trial**. For a stable five-step read, use `web/index.html?judge=1`: judge mode hides the free-form form, starts on step 1, and gives a five-step rail. Step 1 is an adversarial fabricated quotation struck as `quote_not_found`; step 2 is a real recorded 1.5B mistake (`side_mismatch`); the last step pulses the receipt actions. The shorter `web/index.html?demo=struck` link preloads only the proof.
+For the fastest zero-install review, open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, check the preloaded dossier, or paste a conclusion and source into the legacy matcher panel. For a stable five-step read, use `web/index.html?judge=1`: matcher mode hides the free-form form, starts on step 1, and gives a five-step rail. Step 1 is an adversarial fabricated quotation struck as `quote_not_found`; step 2 is a real recorded 1.5B mistake (`side_mismatch`); the last step pulses the receipt actions. The shorter `web/index.html?demo=struck` link preloads only the proof.
 
 If you have a cloud key, the same code path uses it:
 
@@ -62,11 +63,11 @@ If you have a cloud key, the same code path uses it:
 LLM_API_KEY=... python serve.py
 ```
 
-`/api/status` reports the actual mode. `/api/health` lists the nine endpoints.
+`/api/status` reports the actual mode. `/api/health` lists the ten endpoints.
 
-## Three-minute judge path
+## Background matcher walkthrough (legacy citation court)
 
-Open the public hosted page to test a claim live:
+The dossier's matching layer is preserved as a legacy citation court behind the **Citation audit (legacy)** toggle. Open the public hosted page to test a conclusion live:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
@@ -92,7 +93,9 @@ On the `?judge=1` link, the page starts on step 1 and hides the free-form form. 
 The full click-by-click script is in [`JUDGE_PATH.md`](JUDGE_PATH.md). The first case is an
 adversarial fixture; the second is a real recorded model run. The page labels both.
 
-## How the AI is used
+## How the background matcher uses AI
+
+The dossier rests on a preserved citation-matching layer. Its AI roles are limited to proposing material; the deterministic matcher settles each pairing:
 
 | Role | Who | Allowed | Not allowed |
 |---|---|---|---|
@@ -101,20 +104,26 @@ adversarial fixture; the second is a real recorded model run. The page labels bo
 | Judge | `core/court.py`, deterministic Python | Check exact quotation, relation, subject, population, object, endpoint, quantity, strength, polarity; accept or strike; issue the verdict | Delegate the verdict to the model |
 | Clerk | Not implemented | — | — |
 
-The AI is not decoration. Without it the dossier has zero proposed arguments: the rules-only docket can still reach a verdict, but it cannot show two adversarial cases, cannot surface a plausible but fabricated quotation for the judge to strike, and cannot show the user what a model would have claimed. With it, the product's central experience exists: **the model argues, the evidence rejects**.
+The matching layer is not decoration. Without it the dossier has zero proposed arguments: the rules-only pack can still reach a verdict, but it cannot show two adversarial cases, cannot surface a plausible but fabricated quotation for the matcher to set aside, and cannot show what a model would have claimed. With it, the traceability case exists: **the model proposes, the evidence rejects**.
 
 Strict protocol: one call per side, JSON only, at most 3 arguments per atom per side, at most 8 atoms. Unknown evidence ids, unknown atoms, malformed JSON, invented quotations and model errors are dropped before the judge sees them. The model never writes `verdict`.
 
-## Representative input and output
+## Representative dossier pack
 
-Input:
+Input (inherited report + candidate sources):
 
 ```text
-Claim:  Getting a flu vaccine gives you the flu.
-Source: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.
+Conclusion: Getting a flu vaccine gives you the flu.
+Conclusion: Hand washing with soap reduces diarrhoeal disease in children.
+Source: CDC :: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.
+Source: Hand hygiene :: Hand washing with soap reduces diarrhoeal disease in children.
 ```
 
-Live local run (recorded in `evidence/court_live.json`):
+The pack lists a source shortlist, one mapping row per conclusion with the matched passage and character offsets, an unsupported page, and a disagreement page. Each conclusion carries an alignment: `supported`, `refuted`, `unsupported`, or `disagreement`. The Markdown export closes with the run receipt (`run_id`, source SHA-256, model, engine) and the disclaimer that the pack maps supplied material and does not judge whether that material is true.
+
+### Legacy matcher sample
+
+The preserved citation court still returns a per-atom verdict for one claim against one source. Recorded local run (`evidence/court_live.json`):
 
 ```json
 {
@@ -138,14 +147,14 @@ The defence tried to use the same sentence on the wrong side. The judge struck i
 ## Architecture
 
 ```text
-L0  Input             claim + source (bounded, empty rejected)
-L1  Triage            rule-based atom split; language/length/empty checks
-L2  Evidence packet   sentence split, char offsets, quote hashes, source hash
-L3  Advocates         AI prosecution + AI defence, one call each, parallel
-L4  Judge             deterministic quote/relation/subject/population/object/
-                      endpoint/quantity/strength/polarity checks
-L5  Dossier           per-atom verdict, accepted/struck ledger, nearest sentence,
-                      what-would-change-it, receipt
+L0  Input             report conclusions + candidate sources (bounded, empty rejected)
+L1  Triage            rule-based conclusion split; language/length/empty checks
+L2  Evidence packet    sentence split, char offsets, quote hashes, source hash
+L3  Advocates         AI prosecution + AI defence, one call each, parallel (background matcher)
+L4  Matcher           deterministic quote/relation/subject/population/object/
+                      endpoint/quantity/strength/polarity checks (background matcher)
+L5  Dossier           per-conclusion alignment, accepted/struck ledger, unsupported
+                      page, disagreement page, Markdown/JSON pack, receipt
 L6  Audit             fixtures, live evidence, 48 gates, SHA-256 run receipt
 ```
 
@@ -153,13 +162,15 @@ Key files:
 
 | File | Responsibility |
 |---|---|
-| `core/court.py` | evidence packet, judge, rule arguments, dossier, 33 fixtures |
+| `core/dossier.py` | handoff pack builder: conclusion ↔ material mapping, unsupported/disagreement pages, Markdown export, 4 fixtures |
+| `data/dossier_cases.json` | 4 offline dossier fixtures: two mapped, one source disagreement, one unsupported, one empty-input rejection |
+| `core/court.py` | background matcher: evidence packet, judge, rule arguments, 33 fixtures |
 | `data/court_cases.json` | 12 verdict fixtures + 13 argument fixtures + 5 anchor fixtures + 3 input fixtures |
 | `core/court_batch.py` | one claim × up to 8 sources; SHA-256 dedup, rules triage, capped AI, cross-source conflict |
 | `data/court_batch_cases.json` | 6 batch fixtures: duplicate, conflict, all-not-in-source, eight sources, ninth refused, empty |
 | `core/llm.py` | cloud/local provider, 3B/1.5B/7B profiles, llama-server lifecycle, strict advocate JSON, forced anchor completion and orientation repair |
 | `core/court_live.py` | records real model runs to `evidence/court_live.json`; keeps each local model under `runs`; refuses to write without a model |
-| `serve.py` | HTTP page, `/api/trial`, `/api/trial_stream` (ordered NDJSON progress), `/api/trial_multi`, `/api/status`, `/api/health`, static JS; public-hosted limits and CORS preflight |
+| `serve.py` | HTTP page, `/api/dossier`, `/api/trial`, `/api/trial_stream` (ordered NDJSON progress), `/api/trial_multi`, `/api/status`, `/api/health`, static JS; public-hosted limits and CORS preflight |
 | `web/court.js` | renders the dossier; single and batch modes; hosted endpoint or local same-origin; recorded AI is labelled as recorded |
 | `web/court_replay.js` | recorded dossiers, including real local-AI runs and one labelled adversarial fixture |
 | `web/court_batch_replay.js` | one real recorded four-source batch for the static page |
@@ -195,11 +206,13 @@ Receipt-backed numbers (fixed evaluation sets, not open-domain accuracy):
 |---|---:|---|
 | Corpus audit accuracy | 93/93 | `refuted` 41 · `supported` 37 · `undetermined` 15; 0 false refusals, 0 illegal citations |
 | Held-out probes | 39 | Disjoint from the golden set, with 7 controls that still decide; verdict, atoms, cited cards and near-miss reasons match kernel and page |
+| External dev slice | 840 claims | 11 answered, 10 correct, 1 wrong; low coverage published openly, precision-on-decided only (`evidence/external_eval_v4.json`) |
 | Court fixtures | 33/33 | 12 verdicts, 13 arguments, 5 anchor bridges, 3 inputs |
 | Batch fixtures | 6/6 | Dedup, cross-source conflict, 8-source cap, ninth refused, all-not-in-source, empty claim |
+| Dossier fixtures | 4/4 | Two mapped conclusions, one source disagreement, one unsupported conclusion, one empty-input rejection |
 | Anchor uplift baseline | 8/8 | Rules lose; fixed reference anchors win; live 3B proposes the same bridge; removing anchors returns to `not_in_source` |
 | Acceptance gates | 48 | Fixtures, AI firewall, batch, API contract, citation audit, browser smoke, receipts |
-| Unit tests | 10 | Core invariant tests under `tests/` |
+| Unit tests | 17 | Core invariant and dossier tests under `tests/` |
 | Evidence cards / sources | 112 / 41 | Legacy corpus audit, bound by SHA-256 in the run receipt |
 
 Measured latency: hosted 3B run recorded at 18.9s; local CPU 3B docket 20–35s; 1.5B fast profile 8–12s. These numbers describe the fixed sets and measured hardware, not open-domain recall.

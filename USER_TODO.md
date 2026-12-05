@@ -1,15 +1,15 @@
-# Claim Autopsy — user handoff checklist
+# Claim Lineage — user handoff checklist
 
-Freeze point: **2026-11-23**. This file lists only the steps that need your GitHub / hosting /
+Freeze point: **2026-12-05**. This file lists only the steps that need your GitHub / hosting /
 screen / reviewer access. The local product and the 57.4-second captioned video are built and
 verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 
 **Current state**
 
 - `python -m core.audit final` → **48/48, all_pass=True**
-- run receipt → `evidence/run_receipt.json`, **66 artefacts**, exit 0 (id is inside the file)
+- run receipt → `evidence/run_receipt.json`, **69 artefacts**, exit 0 (id is inside the file)
 - `FINAL_MANIFEST.md` → **0 problems**, **199 files**
-- court fixtures → **33/33**; batch fixtures → **6/6**; browser checks → static **ok**, live **ok**
+- court fixtures → **33/33**; dossier fixtures → **4/4**; batch fixtures → **6/6**; browser checks → static **ok**, live **ok**
 - judge path → `?judge=1`, five steps, 390px mobile assertion, **Test your own claim** exit
 - hosted live → **not deployed yet**. The public page degrades to `HOSTED API OFFLINE`;
   `evidence/hosted_live.json` records the earlier temporary tunnel run (do not present it as a
@@ -285,7 +285,7 @@ Numbers to paste, exactly:
 | Acceptance gates | 48/48 |
 | Court fixtures | 33/33 |
 | Batch fixtures | 6/6 |
-| Run receipt | 66 artefacts |
+| Run receipt | 69 artefacts |
 | Final manifest | 199 files |
 
 Do not round these into larger claims. Do not describe the five-step rail as live; the free-form hosted trial is the live part.

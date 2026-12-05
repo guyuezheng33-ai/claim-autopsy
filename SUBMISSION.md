@@ -1,36 +1,36 @@
-# Claim Autopsy — Devpost submission copy
+# Claim Lineage — Devpost submission copy
 
 Paste-ready English copy for the Devpost fields. Numbers match the current repository; do not replace them with rounder numbers.
 
-> **Judge shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, paste any claim and source, then click **Open the trial**. This page calls a hosted Qwen2.5-3B live; `evidence/hosted_live.json` records an 18.9s black-box run. For a stable five-step read, open `.../index.html?judge=1` and click **Next →** five times. A 57.4s captioned screen recording is at `evidence/demo_60s.mp4`.
+> **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, paste any conclusion and source, then open the dossier. This page calls a hosted Qwen2.5-3B live; `evidence/hosted_live.json` records an 18.9s black-box run. For a stable five-step read, open `.../index.html?judge=1` and click **Next →** five times. A 57.4s captioned screen recording is at `evidence/demo_60s.mp4`.
 
 ---
 
 ## 1. Project title
 
-**Claim Autopsy — AI argues. Evidence decides.**
+**Claim Lineage — conclusions mapped to the material behind them.**
 
 ## 2. Elevator pitch
 
-A citation court: AI prosecution and defence propose arguments, a deterministic judge checks every quotation, and any argument without an exact source quote is struck in front of you.
+Took over an inherited report? Open it with the candidate sources; Claim Lineage builds a line-by-line dossier: each conclusion next to the passage that backs it, the unsupported lines listed separately, and source disagreements flagged side by side. Export the pack as Markdown.
 
 ## 3. Who it is for and what problem it solves
 
-Students, researchers and editors who write sentences like “the source says…” and cannot afford to check every quotation by hand. AI writing tools make this worse: a model can produce a confident sentence with a plausible but nonexistent citation. Existing fact-checkers give a label and a paragraph of explanation; they rarely show whether the supplied source actually contains the quoted proposition.
+For researchers and analysts who inherit reports they did not write: the first job is finding out what each conclusion actually rests on, without hand-checking every quotation alone. AI writing tools make this worse: a model can produce a confident sentence with a plausible but nonexistent citation. Existing chatbot answers give a label and a paragraph of explanation; they rarely show which supplied source actually contains the quoted proposition.
 
-Claim Autopsy narrows the question to one a reader can verify:
+Claim Lineage narrows the handoff to one definite question on the supplied text:
 
-> Does this source state this claim — support it, refute it, or never say it?
+> Does the material back this conclusion — back it, pull against it, or never say it?
 
-That question has a checkable answer. The product returns a per-atom finding, the exact sentence and character range, the arguments that were accepted or struck, and a citation receipt. It does not decide whether the source itself is right, and it does not pretend to check the open web.
+That question has a definite answer on the supplied text. The dossier returns a per-atom pairing, the exact sentence and character range, the arguments kept or set aside, and a citation pack. It does not say whether the material itself is correct, and it does not pretend to browse the open web.
 
-**Why this is not another fact-checker:**
+**Why this is not another chatbot answer:**
 
-- It does not output a truth label. It outputs a receipt a reader can re-check: quote, character range, strike code, verdict.
-- The model is allowed to lose. The visible product moment is a plausible AI argument being struck because the source does not contain it.
-- The same quotation, the same judge, only the bridge changes: the 8-case uplift baseline is a controlled test of whether AI contributed anything, not a demo of a confident answer.
+- It does not end at a label. The dossier keeps the quote, character range, set-aside reason and source hash, so each line can be traced back.
+- The model is allowed to lose. The visible product moment is a plausible AI argument being set aside because the source does not contain it.
+- The same quotation, the same matching layer, only the bridge changes: the 8-case uplift baseline is a controlled test of whether AI contributed anything, not a demo of a confident answer.
 
-| Question | Generic chatbot / label checker | Claim Autopsy |
+| Question | Generic chatbot / label checker | Claim Lineage |
 |---|---|---|
 | Who owns the verdict | The model answers | A deterministic Python judge issues the verdict; the model never writes one |
 | What backs a claim | A paraphrase or a label | A verbatim quotation, character offsets, an evidence id and a quote hash |
@@ -41,27 +41,27 @@ That question has a checkable answer. The product returns a per-atom finding, th
 
 ## 4. What it does
 
-1. You paste a claim and the source you think supports it — or load a `.txt`/`.md` source, with a character count and a pre-run limit check.
-2. The claim is split into independently checkable atoms.
-3. The source is split into sentences with character offsets and hashes.
-4. A local AI prosecutor and a local AI defence each propose arguments. Every argument must name an atom, an evidence id, a verbatim quotation and a relation.
-5. A deterministic judge checks the quotation exists, then checks relation, subject, population, object, endpoint, quantity, strength and polarity. Any doubt means `struck`.
-6. The judge issues one of `supported`, `refuted` or `not_in_source` for every atom. `not_in_source` is a finding, not a refusal: the nearest sentence and its coverage are shown.
-7. You get a three-column trial and a dossier with a content-addressed run id. The dossier can be copied as JSON or downloaded as Markdown.
-8. **Multi-source mode:** one claim against up to 8 candidate sources. Rules triage every source first; AI is spent only on sources the rules cannot settle. Duplicate sources collapse by SHA-256. If one source supports and another refutes, the page reports `cross-source conflict` and does not pick a winner.
-9. **Semantic bridge:** when the source uses a true synonym, the model proposes anchor pairs such as `Aspirin → acetylsalicylic acid`. The judge rewrites the claim with those pairs and reruns every check. This is how the AI can change a verdict the rules lose, without letting it rewrite negation or direction.
+1. You paste the inherited report as one conclusion per line, and the candidate sources as `Name :: text` lines — or load a `.txt`/`.md` source, with a character count and a pre-run limit check.
+2. Each conclusion is split into independently checkable atoms.
+3. Each source is split into sentences with character offsets and hashes.
+4. The background matcher pairs conclusions with source passages: a local AI prosecutor and defence each propose arguments. Every argument must name an atom, an evidence id, a verbatim quotation and a relation.
+5. A deterministic matcher checks the quotation exists, then checks relation, subject, population, object, endpoint, quantity, strength and polarity. Any doubt means `struck`.
+6. Each atom gets one of `supported`, `refuted` or `not_in_source`; the dossier turns those into `supported`, `refuted`, `unsupported` or `disagreement` per conclusion. `not_in_source` is a finding, not a refusal: the nearest sentence and its coverage are shown.
+7. You get the handoff dossier: a source shortlist, per-conclusion mappings with offsets, an unsupported page and a disagreement page, with a content-addressed run id. The pack can be copied as JSON or downloaded as Markdown.
+8. **Multi-source mode:** one conclusion against up to 8 candidate sources. Rules triage every source first; AI is spent only on sources the rules cannot settle. Duplicate sources collapse by SHA-256. If one source supports and another refutes, the dossier reports `cross-source disagreement` and does not pick a winner.
+9. **Semantic bridge:** when the source uses a true synonym, the model proposes anchor pairs such as `Aspirin → acetylsalicylic acid`. The matcher rewrites the conclusion with those pairs and reruns every check. This is how the AI can change a pairing the rules lose, without letting it rewrite negation or direction.
 
-The visible product moment is a struck argument: a quotation that looks right, does not appear in the source, and is rejected before it can influence the verdict.
+The visible product moment is a clean handoff map: every conclusion rests on a named passage, and what nothing backs is set aside on its own page.
 
 ## 5. Why the AI is meaningful (not decorative)
 
 | Role | Who | What it does | What it may never do |
 |---|---|---|---|
-| Prosecution | Qwen2.5-3B-Instruct, local GGUF, llama.cpp CPU | Propose arguments that the source contradicts the claim, with a verbatim quote and optional semantic anchors | Write a verdict, invent a quote, invent evidence |
-| Defence | Same model, separate call, parallel | Propose arguments that the source supports the claim | Same limits |
-| Judge | `core/court.py`, deterministic Python | Verify every quotation and structural check; apply a grounded term bridge; accept or strike; issue the verdict | Delegate the verdict to the model |
+| Prosecution | Qwen2.5-3B-Instruct, local GGUF, llama.cpp CPU | Propose arguments that the source contradicts the conclusion, with a verbatim quote and optional semantic anchors | Write a verdict, invent a quote, invent evidence |
+| Defence | Same model, separate call, parallel | Propose arguments that the source supports the conclusion | Same limits |
+| Matcher | `core/court.py`, deterministic Python | Verify every quotation and structural check; apply a grounded term bridge; accept or strike; issue the verdict | Delegate the verdict to the model |
 
-Without the model, the product still runs a rules-only docket. It can still reach a verdict, but it cannot show two adversarial cases, cannot surface a plausible fabricated quotation, and cannot show what a model would have claimed. With the model, the central experience exists. The AI is not a wrapper around a classifier: it produces the arguments the judge cross-examines.
+Without the model, the product still runs a rules-only pack. It can still reach a verdict, but it cannot show two adversarial cases, cannot surface a plausible fabricated quotation, and cannot show what a model would have claimed. With the model, the traceability case exists. The AI is not a wrapper around a classifier: it produces the arguments the matcher cross-examines.
 
 **The honest increment test:** `evidence/ai_uplift.json` holds 8 pairs where the rules docket returns `not_in_source`. With fixed reference anchors, the same judge verifies the same quotation in 8/8. The live local 3B run is recorded separately and is never substituted for the fixed-anchor proof: `summary.model_live=true`, `model_uplift=8`, `anchor_causal=8`, `without_anchors_still_not_in_source=8`, model `qwen2.5-3b-instruct-q4_k_m.gguf`; each case keeps its own latency, accepted/struck ledger and bridge. The control removes anchors from the model's own arguments and the verdict returns to `not_in_source`, so the change is caused by the bridge, not by a looser judge.
 
@@ -107,13 +107,41 @@ The defence used the same sentence on the wrong side. The judge struck it; the v
 
 A second real case: `The Eiffel Tower is located in Paris.` against `The Eiffel Tower is located in Paris, France.` produces `supported`, with one accepted defence quotation and one struck prosecution argument. Six recorded live cases are in `evidence/court_live.json`: 2 accepted and 2 struck arguments; the deterministic verdict matched the expected fixture in 6/6 cases.
 
+### A handoff dossier in practice
+
+Input (an inherited report plus the candidate sources someone left with it):
+
+```text
+Conclusion: Getting a flu vaccine gives you the flu.
+Conclusion: Hand washing with soap reduces diarrhoeal disease in children.
+Source: CDC :: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.
+Source: Hand hygiene :: Hand washing with soap reduces diarrhoeal disease in children.
+```
+
+The pack returns one alignment row per conclusion: the vaccine conclusion is `refuted` against the CDC passage with its character range; the hand-washing conclusion is `supported` against the hand-hygiene passage. A third fixture (`data/dossier_cases.json`, case 03) pairs `Coffee stunts growth in children.` with two unrelated passages; neither backs it, so the line lands on the unsupported page with the nearest shown passage, instead of being forced into a verdict. When one source supports and another refutes the same conclusion, case 02 reports a cross-source disagreement and does not pick a winner. The Markdown export closes with the content-addressed receipt (`run_id`, source SHA-256, model, engine) and the disclaimer that the pack maps the supplied material; it does not judge whether that material is true.
+
 ## 7. How it was built
 
-- **Backend:** Python 3.13 standard library. `core/court.py` is the judge and dossier builder. `core/llm.py` owns the model provider, local server lifecycle and strict advocate protocol. `serve.py` is a stdlib HTTP server with nine endpoints; `/api/trial_stream` returns ordered NDJSON phase events (rules → evidence → AI advocates, with heartbeats → judge) so a slow CPU run is observable rather than a blank wait.
+- **Backend:** Python 3.13 standard library. `core/dossier.py` assembles the handoff pack (source shortlist, per-conclusion mappings, unsupported and disagreement pages, Markdown export). `core/court.py` is the background matcher and dossier builder for one-claim trials. `core/llm.py` owns the model provider, local server lifecycle and strict advocate protocol. `serve.py` is a stdlib HTTP server with ten endpoints; `/api/dossier` builds the pack, and `/api/trial_stream` returns ordered NDJSON phase events (rules → evidence → AI advocates, with heartbeats → matcher) so a slow CPU run is observable rather than a blank wait.
 - **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 2.0 GB, CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
 - **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page calls the hosted Qwen2.5-3B endpoint; on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
-- **Data:** 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
-- **Testing:** 48 acceptance gates (not 48 unit tests), 10 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch court modes, 33/33 court fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. These are fixed-set results, not open-domain accuracy claims.
+- **Data:** 4 dossier fixtures, 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
+- **Testing:** 48 acceptance gates (not 48 unit tests), 17 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch matcher modes, 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
+- **Continuous integration:** `.github/workflows/tests.yml` runs the 17 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
+
+### Evidence map (every behavioural claim links to a checkable artifact)
+
+| Claim in this submission | Where it is recorded | How to re-run |
+|---|---|---|
+| Dossier assembles mappings, an unsupported page and a disagreement page | `data/dossier_cases.json`, `tests/test_dossier.py` | `python -m unittest discover -s tests -t .` |
+| A forged quotation cannot enter the verdict | Gate A46, `core/audit.py`, adversarial fixture | `python -m core.audit final` |
+| Multi-source dedup, conflict and the 8-source cap hold | `data/court_batch_cases.json`, gate A47 | `python -m core.court --fixtures` |
+| AI contributed only through the grounded bridge | `evidence/ai_uplift.json`, gate A48 | `python tools/run_ai_uplift.py --live` |
+| External slice coverage and on-decision precision | `evidence/external_eval_v4.json`, gates A24/A25 | `python tools/eval_external.py --split dev` |
+| The shipped page works in single and batch modes | `tools/browser_check.py`, Edge click-through | `python tools/browser_check.py` |
+| The hosted 3B run is real, not a badge claim | `evidence/hosted_live.json` | `python tools/check_hosted_live.py` |
+| Every shipped artifact is bound by hash | `evidence/run_receipt.json`, 69 artefacts | `python tools/make_receipt.py final` |
+| External reviewer replay cannot be edited silently | `evidence/sessions/`, `tools/verify_sessions.py`, gate A40 | `python tools/verify_sessions.py` |
 
 ## 8. Testing, failure cases and limits
 
@@ -150,11 +178,11 @@ python tools/make_receipt.py final
 - The product has a zero-model fallback that is still useful and still honest.
 - A real local model runs the main path on CPU, with no key and no network.
 - The public page can call a hosted 3B live on arbitrary text; the five-step rail stays a labelled recording. A `file://` copy is recorded and says so.
-- 33/33 court fixtures, 6/6 batch fixtures, 8/8 fixed-anchor uplift cases, 8/8 live 3B uplift cases, 8/8 anchor-causal control, 48 gates, full-artefact SHA-256 receipt.
+- 33/33 court fixtures, 4/4 dossier fixtures, 6/6 batch fixtures, 8/8 fixed-anchor uplift cases, 8/8 live 3B uplift cases, 8/8 anchor-causal control, 48 gates, full-artefact SHA-256 receipt.
 
 ## 11. What we learned
 
-The interesting part of AI fact-checking is not generating an answer; it is making the answer **cross-examinable**. A small model is enough to produce useful adversarial arguments, but only if the product is designed so the model cannot be the judge. The judge is the product.
+The interesting part of an inherited-report handoff is not generating an answer; it is making each conclusion **traceable**. A small model is enough to propose useful adversarial material, but only if the product is designed so the model cannot own the pairing. The deterministic matcher and the dossier ledger are the product.
 
 ## 12. What's next
 
@@ -221,8 +249,9 @@ Numbers used in the Devpost form:
 | Deep-recall lift | +0.9286 (single-run snapshot, not an average) |
 | Acceptance gates | 48/48 |
 | Court fixtures | 33/33 |
+| Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
-| Run receipt | 66 artefacts |
+| Run receipt | 69 artefacts |
 | Final manifest | 0 problems; 199 files |
 
 The public GitHub Pages page calls the hosted 3B endpoint for any pasted citation; the five-step
@@ -234,7 +263,7 @@ One person: product and architecture, court kernel and judge, local model integr
 
 ## 16. Pre-existing vs work done during the event
 
-No other team's project or code was copied. The corpus/citation audit was written earlier in this same build and is kept as a legacy mode. The court kernel, deterministic judge, AI firewall, local Qwen 3B integration, semantic bridge, multi-source batch, recorded live dossiers and the 48-gate acceptance were added during this refactor. The repository is the honest record of both layers.
+No other team's project or code was copied. The corpus/citation audit was written earlier in this same build and is kept as a legacy mode. The dossier pack builder, deterministic matcher, AI firewall, local Qwen 3B integration, semantic bridge, multi-source batch, recorded live dossiers and the 48-gate acceptance were added during this refactor. The repository is the honest record of both layers.
 
 ## 17. AI assistance disclosure
 

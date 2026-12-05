@@ -15,6 +15,7 @@ from core import llm
 from core.citation import audit as citation_audit
 from core.court import build_evidence, make_dossier, rule_split
 from core.court_batch import run_batch
+from core.dossier import build_dossier as build_pack, from_report as pack_from_report, to_markdown as pack_markdown
 from core.pipeline import analyze, analyze_many
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +24,8 @@ WEB_DIR = os.path.join(ROOT, "web")
 STATIC = {
     "/court.js": ("court.js", "application/javascript; charset=utf-8"),
     "/court_replay.js": ("court_replay.js", "application/javascript; charset=utf-8"),
+    "/court_batch_replay.js": ("court_batch_replay.js", "application/javascript; charset=utf-8"),
+    "/dossier_replay.js": ("dossier_replay.js", "application/javascript; charset=utf-8"),
 }
 CORPUS = os.path.join(ROOT, "data", "claims.json")
 ACCEPT = os.path.join(ROOT, "evidence", "acceptance_final.json")
@@ -38,6 +41,7 @@ MAX_BODY = 256 * 1024
 MAX_CLAIM = 4000
 MAX_SOURCE = 20000
 MAX_BATCH_SOURCES = 8
+MAX_CONCLUSIONS = 12
 
 # One shared counter per client, 60 requests a minute. A demo endpoint that
 # accepts arbitrary text should not be an unbounded compute tap.
@@ -146,6 +150,50 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(b"0\r\n\r\n")
         self.wfile.flush()
 
+    def _handle_dossier(self, payload):
+        sources = payload.get("sources")
+        if not isinstance(sources, list) or not sources:
+            self._send(400, json.dumps({"error": "empty_conclusions_or_sources"}))
+            return
+        conclusions = payload.get("conclusions")
+        if isinstance(conclusions, list):
+            conclusions = [str(c).strip() for c in conclusions if str(c).strip()]
+            if not conclusions:
+                self._send(400, json.dumps({"error": "empty_conclusions_or_sources"}))
+                return
+            if len(conclusions) > MAX_CONCLUSIONS:
+                self._send(413, json.dumps({"error": "too_many_conclusions",
+                                            "limit": MAX_CONCLUSIONS}))
+                return
+            if any(_too_long(c, MAX_CLAIM) for c in conclusions) \
+                    or len(sources) > MAX_BATCH_SOURCES:
+                self._send(413, json.dumps({"error": "dossier_input_too_large",
+                                            "claim_limit": MAX_CLAIM,
+                                            "source_limit": MAX_BATCH_SOURCES}))
+                return
+            for item in sources:
+                if isinstance(item, dict) and _too_long(str(item.get("text", "")), MAX_SOURCE):
+                    self._send(413, json.dumps({"error": "source_too_large",
+                                                "source_limit": MAX_SOURCE}))
+                    return
+            res = build_pack(conclusions, sources, live=False)
+        else:
+            report = str(payload.get("report") or payload.get("text") or "")
+            if not report.strip():
+                self._send(400, json.dumps({"error": "empty_conclusions_or_sources"}))
+                return
+            if len(sources) > MAX_BATCH_SOURCES:
+                self._send(413, json.dumps({"error": "dossier_input_too_large",
+                                            "claim_limit": MAX_CLAIM,
+                                            "source_limit": MAX_BATCH_SOURCES}))
+                return
+            res = pack_from_report(report, sources, live=False)
+        if res.get("error"):
+            self._send(400, json.dumps(res, ensure_ascii=False))
+            return
+        res["markdown"] = pack_markdown(res)
+        self._send(200, json.dumps(res, ensure_ascii=False))
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
@@ -180,7 +228,8 @@ class Handler(BaseHTTPRequestHandler):
                 "model_live": status["model_live"], "gates": gates,
                 "endpoints": ["/api/status", "/api/health", "/api/corpus",
                               "/api/analyze", "/api/batch", "/api/citation",
-                              "/api/trial", "/api/trial_stream", "/api/trial_multi"],
+                              "/api/trial", "/api/trial_stream", "/api/trial_multi",
+                              "/api/dossier"],
             }, ensure_ascii=False))
         elif path == "/api/corpus":
             try:
@@ -194,7 +243,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = self.path.split("?")[0]
         if path not in ("/api/analyze", "/api/batch", "/api/citation", "/api/trial",
-                        "/api/trial_stream", "/api/trial_multi"):
+                        "/api/trial_stream", "/api/trial_multi", "/api/dossier"):
             self._send(404, json.dumps({"error": "not_found"}))
             return
         ip = _client_key(self)
@@ -234,6 +283,9 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(400, json.dumps(res, ensure_ascii=False))
                     return
                 self._send(200, json.dumps(res, ensure_ascii=False))
+                return
+            if path == "/api/dossier":
+                self._handle_dossier(payload)
                 return
             if path == "/api/trial_multi":
                 claim = str(payload.get("claim", "")).strip()

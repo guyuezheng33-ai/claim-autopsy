@@ -130,6 +130,10 @@ def main():
             })
         corpus = page.evaluate("document.querySelectorAll('#corpusList .corpus-item').length")
 
+        # The dossier view is the default first screen; reveal the legacy
+        # citation court before its own probes run.
+        page.evaluate("() => { var b = document.getElementById('openCourt'); if (b) b.click(); }")
+
         # Court mode: a judge opens the static page and must see a real recorded
         # model run, not a rules-only placeholder and not a fake "live" badge.
         court_default = page.evaluate(READ_COURT)

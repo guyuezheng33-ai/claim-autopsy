@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claim Autopsy — 60-second judge path</title>
+<title>Claim Lineage — handoff dossier walkthrough</title>
 <style>
 :root{--bg:#f6f7fb;--ink:#1f2430;--ink2:#4b5366;--ink3:#7b8499;--line:#dfe3ee;--accent:#303f9f}
 *{box-sizing:border-box}
@@ -32,9 +32,9 @@ video{display:block;width:100%;height:auto;background:#0f1420}
 </head>
 <body>
 <main class="wrap">
-  <p class="kicker">Claim Autopsy · public visual walkthrough</p>
-  <h1>AI argues. Evidence decides.</h1>
-  <p class="sub">A 57-second, captioned judge path through a citation court: a fabricated quotation is struck, a real recorded model mistake is struck, a grounded quote is accepted, four sources conflict without a winner, and the receipt closes the loop.</p>
+  <p class="kicker">Claim Lineage · public walkthrough</p>
+  <h1>Conclusions mapped to the material behind them.</h1>
+  <p class="sub">A 57-second walkthrough of the handoff dossier: an inherited report's conclusions are lined up with their sources, the unsupported lines are set aside, source disagreements are flagged, and the pack is exported.</p>
 
   <div class="video">
     <video controls playsinline preload="metadata" poster="../evidence/screenshots/01-judge-path.png">
@@ -49,20 +49,20 @@ video{display:block;width:100%;height:auto;background:#0f1420}
   </div>
 
   <div class="actions">
-    <a class="btn primary" href="index.html?judge=1">Open the five-step judge mode →</a>
+    <a class="btn primary" href="index.html?judge=1">Open the five-step dossier walkthrough →</a>
     <a class="btn" href="../evidence/demo_60s.mp4">Download the MP4</a>
     <a class="btn" href="https://github.com/guyuezheng33-ai/claim-autopsy">Repository</a>
   </div>
 
   <div class="grid">
-    <section class="step"><div class="n">1 · Trap</div><h3>Fabricated quote</h3><p>A plausible sentence is not in the source. The judge strikes it as <code>quote_not_found</code>; the verdict stays <code>refuted</code>.</p></section>
-    <section class="step"><div class="n">2 · Real mistake</div><h3>Recorded 1.5B run</h3><p>A real local model used a true quotation on the wrong side. The judge strikes it as <code>side_mismatch</code>.</p></section>
-    <section class="step"><div class="n">3 · Accepted</div><h3>Exact quote</h3><p>An accepted argument is a character-for-character match: offsets <code>0–108</code>, with the source span highlighted.</p></section>
-    <section class="step"><div class="n">4 · Conflict</div><h3>Four sources</h3><p>One source supports, one refutes. The court reports <code>cross-source conflict</code> and does not pick a winner.</p></section>
-    <section class="step"><div class="n">5 · Receipt</div><h3>Close the loop</h3><p>Step 5 returns to the struck trap case and pulses a JSON/Markdown receipt with the source hash, span and strike reason.</p></section>
+    <section class="step"><div class="n">1 · Report</div><h3>Inherited report</h3><p>The conclusions from the handoff report are listed on the left, next to the candidate sources.</p></section>
+    <section class="step"><div class="n">2 · Mapping</div><h3>Line to source</h3><p>Each conclusion is paired with the passage that backs it, with offsets and a source highlight.</p></section>
+    <section class="step"><div class="n">3 · Unsupported</div><h3>Lines that stand on nothing</h3><p>A conclusion the material never states is set aside on its own page, with the nearest passage shown.</p></section>
+    <section class="step"><div class="n">4 · Disagreement</div><h3>Four sources</h3><p>One source fits, one pulls against. The page reports a cross-source disagreement and does not pick a winner.</p></section>
+    <section class="step"><div class="n">5 · Pack</div><h3>Export the dossier</h3><p>The dossier closes with the Markdown/JSON pack: source hash, span, and the reason each line was kept or set aside.</p></section>
   </div>
 
-  <p class="note"><b>What is not claimed:</b> the public page is a recording, not a live model call. The live path is <code>python serve.py</code> on CPU; no API key is required. The judge never delegates the verdict to the model.</p>
+  <p class="note"><b>What is not claimed:</b> the public page is a recording, not a live model call. The local path is <code>python serve.py</code> on CPU; no API key is required. Background on how each pairing is grounded lives in the technical appendix.</p>
 </main>
 </body>
 </html>
