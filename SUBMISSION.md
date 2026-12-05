@@ -333,7 +333,7 @@ Numbers used in the Devpost form:
 | Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 0 problems; 200 files |
+| Final manifest | 0 problems; 203 files |
 
 The free-form page is wired to the hosted 3B endpoint once it is deployed; until then it is
 recorded/offline. The five-step rail is a labelled recording. Do not describe the five-step rail

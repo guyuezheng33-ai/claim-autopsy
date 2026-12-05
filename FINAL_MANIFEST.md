@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (3bb80cbe0f55ff3f0f5e90f771ba4377) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (e2014a29f591e38c1b7d9266f3e247e3) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -68,7 +68,7 @@ state is untouched; if a row differs, that file changed after the freeze — re-
 
 **Intentionally not final** (these are outputs of the submitter's own actions, not unfinished work):
 the public repository URL, the hosted demo URL, the public YouTube/Vimeo URL for the already-encoded
-`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order.
+`evidence/demo_60s.mp4`, and the Devpost form. `OWNER-TODO.md` lists those steps with dates; `USER_TODO.md` has the how-to.
 
 The superseded run outputs that used to live in `evidence/history/` were removed in the 2026-12-05
 cleanup (they remain in git history). Only git-tracked files are listed; per-run scratch files
@@ -81,19 +81,22 @@ manifest is the only project file not listed in its own table — it cannot hash
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
 | .gitignore | 127 | 63be6eda6b057a24 |
 | ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
+| AUDIT.md | 21556 | cf969983b8cc0917 |
 | COMPETITION_SCORECARD_CN.md | 13783 | 897b26e67231dad5 |
 | CONTRACT.md | 959 | f9fbf9e9114524e9 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
 | EXTERNAL_REVIEW.md | 3504 | 4d55c4253abfd4bf |
+| FIX-PLAN.md | 9606 | 8d62bfe319cd1de3 |
 | JUDGE_PATH.md | 5502 | 10dd6473cf458836 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
+| OWNER-TODO.md | 5126 | 793a9f5acf511923 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
 | README.md | 27925 | cb2c4dc6456fa568 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 41041 | 5aa61fbf9e78d554 |
-| USER_TODO.md | 13678 | 9c7c29b9cd7e5fd4 |
+| SUBMISSION.md | 41041 | c51dbddff0ace3ee |
+| USER_TODO.md | 13678 | 7d2e1b3f784dc9f1 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 136434 | a5c1a7115ba9eeaf |
@@ -158,7 +161,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
-| evidence/acceptance_final.json | 15666 | 9bd699d138ec59c4 |
+| evidence/acceptance_final.json | 15666 | 3215af118f8ef792 |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -178,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | ccb6adb7c043f1ed |
+| evidence/run_receipt.json | 7992 | 6099eb5dd4eed2a5 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -241,7 +244,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/check_hosted_live.py | 6710 | f4868e1c10eeec37 |
 | tools/check_label_noise.py | 5069 | a28b138b2a2c381f |
 | tools/check_links.py | 6084 | 66019380e615d19c |
-| tools/check_manifest.py | 5912 | 4f600d7b011d69ed |
+| tools/check_manifest.py | 6042 | f5e7654cb3939e99 |
 | tools/check_offline_page.py | 6920 | 0b03990f65b5a2da |
 | tools/check_retractions.py | 978 | 2e9a406f94a491ca |
 | tools/coverage_headroom.py | 5772 | 254fb5f874dc02fa |

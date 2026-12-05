@@ -76,7 +76,7 @@ state is untouched; if a row differs, that file changed after the freeze — re-
 
 **Intentionally not final** (these are outputs of the submitter's own actions, not unfinished work):
 the public repository URL, the hosted demo URL, the public YouTube/Vimeo URL for the already-encoded
-`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order.
+`evidence/demo_60s.mp4`, and the Devpost form. `OWNER-TODO.md` lists those steps with dates; `USER_TODO.md` has the how-to.
 
 The superseded run outputs that used to live in `evidence/history/` were removed in the 2026-12-05
 cleanup (they remain in git history). Only git-tracked files are listed; per-run scratch files
@@ -137,7 +137,8 @@ def verify():
 if __name__ == "__main__":
     if "--write" in sys.argv:
         text, n = build()
-        MANIFEST.write_text(text, encoding="utf-8", newline="\n")
+        # CRLF is what .gitattributes checks out, so the working copy matches a fresh clone.
+        MANIFEST.write_text(text, encoding="utf-8", newline="\r\n")
         print(f"wrote FINAL_MANIFEST.md with {n} files")
     else:
         bad = verify()
