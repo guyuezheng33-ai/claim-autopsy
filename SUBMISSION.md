@@ -39,6 +39,18 @@ That question has a definite answer on the supplied text. The dossier returns a 
 | Proof the AI contributed | "The model said so" | Controlled uplift baseline: rules lose, grounded bridge wins, without the bridge it loses again |
 | Reproducibility | A conversation | A content-addressed receipt: same input, same `run_id`, source hash, argument ledger |
 
+### Where this sits relative to existing verification approaches
+
+This build does not claim a new natural-language-inference model or an open-domain fact-checker. Its position relative to adjacent approaches:
+
+| Existing approach | What it typically does | Where Claim Lineage differs |
+|---|---|---|
+| Open-domain claim verification (e.g. FEVER-style systems) | Retrieves from a broad knowledge base, then labels the claim `supported` / `refuted` and cites an evidence sentence | No open-web or corpus retrieval here. The kernel judges only the material the user supplies, and reports when that material is silent; it does not browse outside it. |
+| Citation / provenance checking (e.g. scholarly manuscript review) | Checks whether an existing quotation actually supports the claim it is attached to, usually one citation at a time | The shipped product is a handoff pack: conclusions mapped to passages, an unsupported page and a disagreement page, each with character offsets, a quote hash and a struck-argument ledger — built for inheriting a report someone else wrote. |
+| Chatbot answer with a label | Returns a verdict paragraph; the model owns the judgment | A deterministic Python judge issues the verdict; the model only proposes prosecution/defence arguments that the matcher can strike. |
+
+The concrete increment in this build is the traceability artefact (the dossier pack) and the argument firewall around it, not a better standalone classifier. No third-party user study or cross-benchmark survey number is claimed; the measured evidence is the fixed-set fixtures, gates and external slice reported above.
+
 ## 4. What it does
 
 1. You paste the inherited report as one conclusion per line, and the candidate sources as `Name :: text` lines — or load a `.txt`/`.md` source, with a character count and a pre-run limit check.
@@ -135,6 +147,7 @@ The pack returns one alignment row per conclusion: the vaccine conclusion is `re
 |---|---|---|
 | Dossier assembles mappings, an unsupported page and a disagreement page | `data/dossier_cases.json`, `tests/test_dossier.py` | `python -m unittest discover -s tests -t .` |
 | A forged quotation cannot enter the verdict | Gate A46, `core/audit.py`, adversarial fixture | `python -m core.audit final` |
+| Each struck reason code is pinned to a fixed argument fixture | `data/court_cases.json` `argument_cases` (`expected_code`: `quote_not_found`, `unknown_evidence`, `side_mismatch`, `population_mismatch`, `number_missing`, `relation_mismatch`, `quote_too_short`, `anchor_not_grounded`, `anchor_no_effect`); gate A46 re-checks the forged-quote and unknown-evidence paths | `python -m core.court --fixtures`; `python -m core.audit final` |
 | Multi-source dedup, conflict and the 8-source cap hold | `data/court_batch_cases.json`, gate A47 | `python -m core.court --fixtures` |
 | AI contributed only through the grounded bridge | `evidence/ai_uplift.json`, gate A48 | `python tools/run_ai_uplift.py --live` |
 | External slice coverage and on-decision precision | `evidence/external_eval_v4.json`, gates A24/A25 | `python tools/eval_external.py --split dev` |
@@ -142,6 +155,27 @@ The pack returns one alignment row per conclusion: the vaccine conclusion is `re
 | The hosted 3B run is real, not a badge claim | `evidence/hosted_live.json` | `python tools/check_hosted_live.py` |
 | Every shipped artifact is bound by hash | `evidence/run_receipt.json`, 69 artefacts | `python tools/make_receipt.py final` |
 | External reviewer replay cannot be edited silently | `evidence/sessions/`, `tools/verify_sessions.py`, gate A40 | `python tools/verify_sessions.py` |
+
+### Measured precision on the decided external slice
+
+This slice scores five fixed external dev samples against the shipped kernel; it does not tune on them. The reported headline is **precision-on-decided**, defined as `correct / answers` over only the inputs the kernel actually ruled on. It is **not** open-domain accuracy: the kernel refuses what its supplied material does not licence, so coverage (`answers / n`) stays low by design, and a refusal is recorded as `not_in_source` or `undetermined`, not as a miss.
+
+| Dataset | Slice `n` | Decided (`answers`) | Correct | Wrong | Precision-on-decided | Refusal rate |
+|---|---:|---:|---:|---:|---:|---:|
+| Averitec | 149 | 3 | 3 | 0 | 1.000 | 0.980 |
+| FEVER | 203 | 0 | 0 | 0 | — (no decided) | 1.000 |
+| HealthVer | 214 | 8 | 7 | 1 | 0.875 | 0.963 |
+| PUBHealth | 143 | 0 | 0 | 0 | — (no decided) | 1.000 |
+| VitaminC | 131 | 0 | 0 | 0 | — (no decided) | 1.000 |
+| **Total** | **840** | **11** | **10** | **1** | **0.909** | — |
+
+Error and miss accounting, stated plainly:
+
+- **False positive (a decided verdict the gold disagrees with): 1 of 11 decided.** The single wrong case is `healthver-674` (`ER-001` in `data/error_review.json`). Its category is `contradictory_benchmark_label`: the benchmark itself splits that claim 8 Supports / 3 Refutes / 1 Neutral across 12 rows, so the verdict is checked against a label the file contradicts elsewhere. The kernel's verdict follows its own corpus card (`E117`, the WHO myth card); the conflict is pinned to `evidence/label_conflicts.json`.
+- **Missed / refused decisions:** inputs the kernel refused that the gold would have ruled on are not dressed up as errors. They show up here as low coverage and high refusal, not as a hidden recall number.
+- **Refusal hygiene:** the separate 93-item shipped corpus audit reports 0 false refusals and 0 illegal citations; that audit is on the shipped corpus, not on the external slice.
+
+Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.json`, gates A24/A25). The wrong-case review must match the wrong set in both directions (`data/error_review.json`, gate A41).
 
 ## 8. Testing, failure cases and limits
 
@@ -151,7 +185,12 @@ The pack returns one alignment row per conclusion: the vaccine conclusion is `re
 4. **No key and no model means rules-only.** The page says `RULES-ONLY DOCKET`; it does not fake AI. The public GitHub Pages page calls the hosted 3B endpoint; a `file://` copy has no API and shows `RECORDED LIVE AI RUN`, never `LIVE`.
 5. **One source, English-first.** Heavy paraphrase or a source in another language can return `not_in_source`. This is a finding about the supplied source, not a claim that the statement is false.
 6. **Not an authoritative fact-check.** The judge checks whether the source states the claim, not whether the source is correct.
-7. **Throughput and concurrency.** This build serves one docket at a time over a standard-library HTTP server; there is no request queue, response cache or concurrency pool. Measured local CPU 3B latency is 20–35s per docket (1.5B profile 8–12s); the hosted black-box run recorded 18.9s. It is a demo/research build, not a rated production service.
+7. **Scope and throughput — a deliberate trade-off, not an accidental limit.** This build optimizes for verifiability, zero-dependency reproduction and a CPU-runnable 3B model, not for production throughput. Each boundary below is a chosen point on that trade-off:
+   - **One docket at a time.** The HTTP server is Python standard library; there is no request queue, response cache or concurrency pool. The reason is that every receipt must stay content-addressed and replayable under a single recorded run; shared concurrent state would make receipts non-deterministic.
+   - **Up to 8 candidate sources per conclusion.** Rules triage every source first and AI spend is reserved for sources the rules cannot settle; the 8-source cap keeps one docket's advocate calls bounded and reviewable. Duplicate sources collapse by SHA-256.
+   - **20,000-character source cap.** Enforced with a pre-run character count and a plain rejection; it keeps the packet readable and the per-source quotation offsets auditable.
+   - **Measured latency.** Local CPU 3B is 20–35s per docket (1.5B profile 8–12s); the hosted black-box run recorded 18.9s. The four-phase stream makes the wait observable rather than a blank spinner.
+   These are demo/research-build limits, not a claimed production SLA. The path to scale — N claims × N sources, a concurrency pool, and a larger model — is listed under What's next; none is implied to be shipped.
 
 Testing commands:
 
@@ -187,6 +226,7 @@ The interesting part of an inherited-report handoff is not generating an answer;
 ## 12. What's next
 
 - Multi-source dossiers and cross-source conflicts shipped; the next step is N claims × N sources rather than one claim × N sources.
+- A concurrency queue and response cache, so multiple dossiers can be served without weakening the content-addressed, replayable receipt.
 - Better paraphrase recall on the measured 3B path. 7B is explicitly out of scope for this build; a larger model is not assumed to improve the product score.
 - A permanent hosted endpoint runs the same 3B CPU model behind a scale-to-zero container; the next step is a measured cold-start budget on free CPU.
 
@@ -252,7 +292,7 @@ Numbers used in the Devpost form:
 | Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 0 problems; 199 files |
+| Final manifest | 0 problems; 200 files |
 
 The public GitHub Pages page calls the hosted 3B endpoint for any pasted citation; the five-step
 rail is a labelled recording. Do not describe the five-step rail as a live model call.

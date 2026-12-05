@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (de1097ac19d88b86d03c177b74abd437) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (75b98bb903c1adf25a3833f5080adcfe) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -91,8 +91,8 @@ project file not listed in its own table — it cannot hash itself.
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
 | README.md | 22994 | 19ff6d27fe636d21 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 25631 | 5bb2d1d3d4a4c4a2 |
-| USER_TODO.md | 13092 | 45afe2bfcdf69df3 |
+| SUBMISSION.md | 31099 | 52aae44aa33038d6 |
+| USER_TODO.md | 13092 | 30026ce000c99890 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 135512 | d81109ddc25b4931 |
@@ -159,7 +159,7 @@ project file not listed in its own table — it cannot hash itself.
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
 | evidence/_cards_evidence_backup.jsonl | 98892 | e19d83bf947e708a |
-| evidence/acceptance_final.json | 15565 | f87c686fd0c5575a |
+| evidence/acceptance_final.json | 15565 | a4ea7d857e160e15 |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -180,7 +180,7 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | 630edc17f996042d |
+| evidence/run_receipt.json | 7992 | cf1943ecc667179b |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -274,4 +274,5 @@ project file not listed in its own table — it cannot hash itself.
 | web/court_batch_replay.js | 12351 | 7518b86559b14af3 |
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
 | web/demo.html | 4722 | 4c9a35dd1bfff58f |
+| web/dossier_replay.js | 4021 | e96da6c2578c54d5 |
 | web/index.html | 242982 | 9d615bcf5eefaa09 |

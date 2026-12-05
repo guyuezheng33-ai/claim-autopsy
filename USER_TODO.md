@@ -8,7 +8,7 @@ verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 
 - `python -m core.audit final` → **48/48, all_pass=True**
 - run receipt → `evidence/run_receipt.json`, **69 artefacts**, exit 0 (id is inside the file)
-- `FINAL_MANIFEST.md` → **0 problems**, **199 files**
+- `FINAL_MANIFEST.md` → **0 problems**, **200 files**
 - court fixtures → **33/33**; dossier fixtures → **4/4**; batch fixtures → **6/6**; browser checks → static **ok**, live **ok**
 - judge path → `?judge=1`, five steps, 390px mobile assertion, **Test your own claim** exit
 - hosted live → **not deployed yet**. The public page degrades to `HOSTED API OFFLINE`;
@@ -286,7 +286,7 @@ Numbers to paste, exactly:
 | Court fixtures | 33/33 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 199 files |
+| Final manifest | 200 files |
 
 Do not round these into larger claims. Do not describe the five-step rail as live; the free-form hosted trial is the live part.
 
