@@ -76,12 +76,12 @@ state is untouched; if a row differs, that file changed after the freeze — re-
 
 **Intentionally not final** (these are outputs of the submitter's own actions, not unfinished work):
 the public repository URL, the hosted demo URL, the public YouTube/Vimeo URL for the already-encoded
-`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order. `LICENSE` carries the placeholder holder
-"Claim Autopsy authors" — change it to your legal name before publishing if you prefer.
+`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order.
 
-`evidence/history/` is deliberately excluded from the table below: it holds superseded
-run credentials kept for traceability, not part of the deliverable. This manifest is the only
-project file not listed in its own table — it cannot hash itself.
+The superseded run outputs that used to live in `evidence/history/` were removed in the 2026-12-05
+cleanup (they remain in git history). Only git-tracked files are listed; per-run scratch files
+`evidence/acceptance_<tag>.json` other than `acceptance_final.json` are not deliverables. This
+manifest is the only project file not listed in its own table — it cannot hash itself.
 
 """
 

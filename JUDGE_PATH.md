@@ -1,14 +1,14 @@
 # Claim Lineage — three-minute judge path and live test
 
-## Primary: hosted live, no install
+## Primary: recorded rail, no install (hosted endpoint pending deploy)
 
 Open the public page:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
-Paste any inherited report conclusion and the source you want to check, then build the dossier. The page calls a hosted endpoint that runs **Qwen2.5-3B-Instruct Q4_K_M** on CPU. The badge reads `HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`. A cold model can take up to a minute to load; the page shows `HOSTED · WAKING 3B` and retries instead of pretending to be live.
+The free-form form is wired to a hosted **Qwen2.5-3B-Instruct Q4_K_M** CPU endpoint; that permanent endpoint is not deployed yet, so the public page currently shows `HOSTED API OFFLINE`. The badge reads `HOSTED LIVE · 3B` only after `/api/status` confirms `ai_available=true`; the checker never trusts the badge on its own.
 
-A verified black-box run is in `evidence/hosted_live.json`:
+A recorded temporary-tunnel snapshot (not a live permanent URL) is in `evidence/hosted_live.json`:
 
 - public page: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 - endpoint: recorded in the receipt's `status` block; the permanent hosted service replaces the earlier temporary tunnel address
@@ -32,7 +32,7 @@ performs a real CORS preflight, runs a live trial, and reads the receipt model n
 
 The page enters judge mode and starts on step 1. Click a step or **Next →**. Step 5 changes the
 button to **Restart ↺**. In judge mode, the top-right link becomes **Test your own claim** and
-returns to the live form.
+returns to the free-form form.
 
 ### 0:00–0:20 · Step 1 — the trap
 
@@ -100,7 +100,7 @@ model is available, the page says `RULES-ONLY DOCKET`; it never fakes AI.
 | `HOSTED API OFFLINE` | The page could not reach the endpoint; it does not fall back silently |
 
 The recorded rail and the hosted trial are separate. The rail is stable for a three-minute read;
-the form is the part that must be live.
+the free-form form is the part that goes live once the permanent endpoint is deployed.
 
 ## Video
 

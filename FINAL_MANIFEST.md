@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (75b98bb903c1adf25a3833f5080adcfe) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (04cedda396e94734a41a57a693490d0d) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -68,31 +68,31 @@ state is untouched; if a row differs, that file changed after the freeze — re-
 
 **Intentionally not final** (these are outputs of the submitter's own actions, not unfinished work):
 the public repository URL, the hosted demo URL, the public YouTube/Vimeo URL for the already-encoded
-`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order. `LICENSE` carries the placeholder holder
-"Claim Autopsy authors" — change it to your legal name before publishing if you prefer.
+`evidence/demo_60s.mp4`, and the Devpost form. `USER_TODO.md` holds those steps in order.
 
-`evidence/history/` is deliberately excluded from the table below: it holds superseded
-run credentials kept for traceability, not part of the deliverable. This manifest is the only
-project file not listed in its own table — it cannot hash itself.
+The superseded run outputs that used to live in `evidence/history/` were removed in the 2026-12-05
+cleanup (they remain in git history). Only git-tracked files are listed; per-run scratch files
+`evidence/acceptance_<tag>.json` other than `acceptance_final.json` are not deliverables. This
+manifest is the only project file not listed in its own table — it cannot hash itself.
 
 | File | Bytes | SHA256 (first 16) |
 | .dockerignore | 463 | 82c87b1792faebf9 |
 | .gitattributes | 246 | d786b12647e3d229 |
 | .github/workflows/tests.yml | 702 | ec59da049ce57037 |
 | .gitignore | 127 | 63be6eda6b057a24 |
-| ARCHITECTURE.md | 103494 | 58c799af1bb644ec |
+| ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
 | COMPETITION_SCORECARD_CN.md | 13346 | 9a9f5ca881f47334 |
 | CONTRACT.md | 955 | 3782cf5a32e6e672 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
-| JUDGE_PATH.md | 4613 | 0cc096765ec3f382 |
+| JUDGE_PATH.md | 4666 | 13c98f9bff1e3b0f |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 22994 | 19ff6d27fe636d21 |
+| README.md | 23217 | 4d8b274723f44881 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 31099 | 52aae44aa33038d6 |
-| USER_TODO.md | 13092 | 30026ce000c99890 |
+| SUBMISSION.md | 35387 | 07e138ec05d44b3a |
+| USER_TODO.md | 13092 | caca8857d8442895 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 135512 | d81109ddc25b4931 |
@@ -113,7 +113,6 @@ project file not listed in its own table — it cannot hash itself.
 | core/recall.py | 4572 | 919a1369cfb32bc7 |
 | core/semantic.py | 2027 | 320fe9fa0f4af8b3 |
 | core/snapshots.py | 7467 | 10ebb6756a44d41d |
-| data/_claims_backup.json | 68868 | f25bc0be0c109866 |
 | data/ai_recall_replay.json | 25703 | 40d5d8f86916a105 |
 | data/ai_uplift_cases.json | 2900 | 7d59df1cfd79677f |
 | data/citation_cases.json | 2953 | fb4d7913d0fa6123 |
@@ -158,12 +157,10 @@ project file not listed in its own table — it cannot hash itself.
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
-| evidence/_cards_evidence_backup.jsonl | 98892 | e19d83bf947e708a |
-| evidence/acceptance_final.json | 15565 | a4ea7d857e160e15 |
+| evidence/acceptance_final.json | 15565 | c4a61ee50875167a |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
-| evidence/corpus_v10_expansion.json | 4508 | 51936372d3653713 |
 | evidence/court_live.json | 177238 | 2c0e6d63c2920e61 |
 | evidence/coverage_headroom.json | 10510 | e3a03eaa486f2396 |
 | evidence/demo_60s.mp4 | 1488985 | a3e18beffe4d29b7 |
@@ -180,7 +177,7 @@ project file not listed in its own table — it cannot hash itself.
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | cf1943ecc667179b |
+| evidence/run_receipt.json | 7992 | b5fbe43a5b3d8562 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -243,7 +240,7 @@ project file not listed in its own table — it cannot hash itself.
 | tools/check_hosted_live.py | 6534 | 9e26fd6200f85e90 |
 | tools/check_label_noise.py | 5069 | a28b138b2a2c381f |
 | tools/check_links.py | 6084 | 66019380e615d19c |
-| tools/check_manifest.py | 5914 | 16b065699d35381c |
+| tools/check_manifest.py | 5912 | 4f600d7b011d69ed |
 | tools/check_retractions.py | 978 | 2e9a406f94a491ca |
 | tools/coverage_headroom.py | 5772 | 254fb5f874dc02fa |
 | tools/eval_external.py | 8752 | 09b6bf185fd7c714 |

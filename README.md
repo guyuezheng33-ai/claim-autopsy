@@ -53,7 +53,7 @@ python serve.py
 
 `serve.py` finds the model in `%LOCALAPPDATA%\claim-autopsy\models` or `models/`, starts `llama-server` on loopback, and waits for it. The model runs on CPU with `-ngl 0`; no API key and no outbound request are required. The measured 3B default takes about 20–35 seconds per docket on this CPU; the 1.5B fast profile takes about 8–12 seconds. The live page streams real stage updates (`/api/trial_stream`) so the wait shows rules triage, evidence packaging, AI advocacy and judge verification instead of a blank spinner.
 
-You can also open `web/index.html` directly. It works without a server and without a model, but the matching panels are **recordings**: the default dossier is frozen in `web/dossier_replay.js`, and the legacy matcher panel replays a real local Qwen run from `web/court_replay.js`, each labelled `RECORDED LIVE AI RUN`. The public GitHub Pages page is different: it calls a hosted Qwen2.5-3B endpoint, so any pasted conclusion/source can be tested live. Only `/api/status` + a real trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
+You can also open `web/index.html` directly. It works without a server and without a model, but the matching panels are **recordings**: the default dossier is frozen in `web/dossier_replay.js`, and the legacy matcher panel replays a real local Qwen run from `web/court_replay.js`, each labelled `RECORDED LIVE AI RUN`. The public GitHub Pages page is wired to a hosted Qwen2.5-3B endpoint; until that endpoint is deployed it stays in recorded/offline mode, so arbitrary pasted text cannot be tested live yet. Only `/api/status` + a real trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
 
 For the fastest zero-install review, open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, check the preloaded dossier, or paste a conclusion and source into the legacy matcher panel. For a stable five-step read, use `web/index.html?judge=1`: matcher mode hides the free-form form, starts on step 1, and gives a five-step rail. Step 1 is an adversarial fabricated quotation struck as `quote_not_found`; step 2 is a real recorded 1.5B mistake (`side_mismatch`); the last step pulses the receipt actions. The shorter `web/index.html?demo=struck` link preloads only the proof.
 
@@ -77,10 +77,10 @@ The dossier's matching layer is preserved as a legacy citation court behind the 
 
 Public 57.4-second visual walkthrough (embeds the captioned MP4): `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html`
 
-The hosted trial calls Qwen2.5-3B on CPU. A cold model can take up to a minute; the page shows
-`HOSTED · WAKING 3B` and retries, then `HOSTED API OFFLINE` rather than falling back silently.
-The black-box receipt is `evidence/hosted_live.json`; re-run it with
-`python tools/check_hosted_live.py`.
+The hosted trial is wired to call Qwen2.5-3B on CPU; the permanent endpoint is not deployed
+yet, so the public page shows `HOSTED API OFFLINE` rather than falling back silently.
+`evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9s), not a permanent
+URL; `python tools/check_hosted_live.py` runs against the deployed endpoint.
 
 On the `?judge=1` link, the page starts on step 1 and hides the free-form form. Use the rail, or **Next →**:
 
@@ -215,14 +215,14 @@ Receipt-backed numbers (fixed evaluation sets, not open-domain accuracy):
 | Unit tests | 17 | Core invariant and dossier tests under `tests/` |
 | Evidence cards / sources | 112 / 41 | Legacy corpus audit, bound by SHA-256 in the run receipt |
 
-Measured latency: hosted 3B run recorded at 18.9s; local CPU 3B docket 20–35s; 1.5B fast profile 8–12s. These numbers describe the fixed sets and measured hardware, not open-domain recall.
+Measured latency: an earlier temporary-tunnel 3B snapshot recorded 18.9s; local CPU 3B docket 20–35s; 1.5B fast profile 8–12s. These numbers describe the fixed sets and measured hardware, not open-domain recall.
 
 ```bash
 python -m core.court --fixtures      # 33/33 court fixtures
 python -m core.court --live          # real local model, writes evidence/court_live.json
 python tools/browser_check.py        # Edge: court, 10 legacy demos, 3 citation demos
 python tools/browser_check_live.py   # Edge: live /api/trial_stream progress panel
-python tools/check_hosted_live.py    # black-box public endpoint: status, CORS, real 3B trial
+python tools/check_hosted_live.py    # black-box endpoint check: status, CORS, real 3B trial (run after deploy)
 python -m core.audit final           # 48 gates
 python tools/make_receipt.py final --bootstrap
 python tools/make_receipt.py final
@@ -243,7 +243,7 @@ These are real, not decorative.
 4. **No key and no model means a rules-only docket.** The page says `RULES-ONLY DOCKET`; it does not fake AI. Static `file://` always says `RECORDED LIVE AI RUN`, never `LIVE`.
 5. **One claim at a time; batch is one claim × up to 8 sources; English-first.** Heavy paraphrase or a source in another language can return `not_in_source`. This is a finding about the supplied source, not a claim that the statement is false.
 6. **Not an authoritative fact-check.** The judge checks whether the source states the claim, not whether the source itself is correct.
-7. **Throughput.** One docket at a time over a standard-library HTTP server; no queue, cache or concurrency pool. Local CPU 3B runs 20–35s per docket, 1.5B 8–12s; the hosted black-box run recorded 18.9s. This is a demo/research build, not a rated production service.
+7. **Throughput.** One docket at a time over a standard-library HTTP server; no queue, cache or concurrency pool. Local CPU 3B runs 20–35s per docket, 1.5B 8–12s; an earlier temporary-tunnel snapshot recorded 18.9s. This is a demo/research build, not a rated production service.
 
 ## Stack, data and provenance
 
@@ -257,10 +257,11 @@ These are real, not decorative.
 
 ## Honest limitations of the demo
 
-The strongest demo is the public hosted page: no install, paste any claim/source, and the hosted
-3B runs the trial. The local path (`python serve.py`) is the reproducible fallback. The five-step
-rail is a labelled recording, not a live model call. The gap between the hosted live form and the
-recorded rail is stated on the page, not hidden.
+The public page is the no-install path: paste any claim/source, and it runs the trial against
+the deployed endpoint; until that endpoint is live it stays in recorded/offline mode. The local
+path (`python serve.py`) is the reproducible fallback. The five-step rail is a labelled recording,
+not a live model call. The gap between the free-form form and the recorded rail is stated on the
+page, not hidden.
 
 ## License
 
