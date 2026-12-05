@@ -18,7 +18,7 @@ Paste-ready English copy for the Devpost fields. Numbers match the current repos
 
 ## 2. Elevator pitch
 
-Took over an inherited report? Open it with the candidate sources; Claim Lineage builds a line-by-line dossier: each conclusion next to the passage that backs it, the unsupported lines listed separately, and source disagreements flagged side by side. Export the pack as Markdown.
+Took over an inherited report? Open it with the candidate sources. A local model argues prosecution and defence for each conclusion; a deterministic judge strikes every quotation the source does not contain, and keeps what survives with its exact character offset and quote hash. The result is a line-by-line dossier: each conclusion next to the passage that backs it, the unsupported lines listed separately, and source disagreements flagged side by side. Export the pack as Markdown.
 
 ## 3. Who it is for and what problem it solves
 

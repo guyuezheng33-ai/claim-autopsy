@@ -149,7 +149,7 @@ def _replay_check(payload, corpus, lift):
     return bad
 
 
-def run(run_tag="default"):
+def run(run_tag="default", strict=False):
     corpus = load_corpus()
     results = {}
 
@@ -1607,6 +1607,8 @@ def run(run_tag="default"):
 
     if a38_payload.get("skipped"):
         a38_note = a38_payload["skipped"]
+        if strict:
+            a38_bad.append("browser_skipped_strict:%s" % a38_note[:40])
     else:
         if not a38_payload.get("ok"):
             a38_bad.append("page_mismatch")
@@ -1633,10 +1635,14 @@ def run(run_tag="default"):
 
     results["A38_browser_smoke"] = {
         "pass": not a38_bad,
-        "detail": ("no browser available (%s), so the rendered page was not exercised in this "
-                   "run; the Node harness (A20) still executed the front-end functions" % a38_note
-                   if a38_note else
-                   "the built page ran in %s; the court docket plus %s corpus demos and %s "
+        "detail": ((
+            "strict mode: no browser available (%s); a browser skip is treated as a failure"
+            % a38_note
+            if strict else
+            "no browser available (%s), so the rendered page was not exercised in this "
+            "run; the Node harness (A20) still executed the front-end functions" % a38_note)
+            if a38_note else
+            "the built page ran in %s; the court docket plus %s corpus demos and %s "
                    "citation demos were clicked, each rendering the claim list, the verdict "
                    "badges and every cited source the engine produced (citation demos also "
                    "render the quoted source sentence and a (100%%) total); the static court "
@@ -2609,8 +2615,11 @@ def run(run_tag="default"):
 
 
 if __name__ == "__main__":
-    tag = sys.argv[1] if len(sys.argv) > 1 else "run1"
-    payload, path = run(tag)
+    argv = sys.argv[1:]
+    strict = "--strict" in argv
+    argv = [a for a in argv if a != "--strict"]
+    tag = argv[0] if argv else "run1"
+    payload, path = run(tag, strict=strict)
     print("=" * 60)
     print("Claim Autopsy - acceptance gates  run_tag=%s" % tag)
     print("=" * 60)

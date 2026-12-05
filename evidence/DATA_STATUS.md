@@ -120,9 +120,10 @@ inventing them, so the dataset is reported as not collected.
 
 ## 5. External evaluation (dev slice, five passes)
 
-`evidence/external_eval_v4.json` is the current run; `evidence/external_eval_v3.json`,
-`evidence/external_eval_v2.json` and `evidence/external_eval.json` (v1) are kept so the
-change is auditable rather than asserted. Kernel run offline (`use_llm=False`), one verdict
+`evidence/external_eval_v4.json` is the current run; `evidence/external_eval_v3.json` and
+`evidence/external_eval_v2.json` are kept so the change is auditable rather than asserted. The
+v1 file (`evidence/external_eval.json`) was not retained; its figures in the table below are
+quoted from the historical log only. Kernel run offline (`use_llm=False`), one verdict
 per claim, seed 20261120, dev slice first; **the hold-back slice was opened once at the end** (§5.1).
 
 | Dataset | n | Accuracy (v5) | v4 | v3 | v2 | v1 | Macro-F1 | Refusal (v5) | On decided (v5) | All-`undetermined` baseline |

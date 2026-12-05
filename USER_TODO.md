@@ -31,44 +31,25 @@ Red lines:
 
 ---
 
-## Step 1. Publish a public GitHub repository (30–40 min)
+## Step 1. Repository — already created; only the push remains
 
-1.1 Already done: `LICENSE` now reads `Copyright (c) 2026 HUCHAOZHENG`. If you later change the
-holder or any tracked file, run `python tools/check_manifest.py --write` so the manifest matches
-the file you will publish.
+The public repository exists at `https://github.com/guyuezheng33-ai/claim-autopsy`; `origin` is
+configured and the working tree is clean. The license reads `Copyright (c) 2026 HUCHAOZHENG`,
+the repo is on `main`, author `HUCHAOZHENG <guyuezheng33@gmail.com>` — do **not** run `git init`
+again. Git is at `C:\Program Files\Git\cmd\git.exe` (2.56.0); if the shell does not see it on
+`PATH`, use the full path below.
 
-1.2 Git is already installed at `C:\Program Files\Git\cmd\git.exe` (2.56.0). The current agent shell
-does not see it on `PATH`, so in a terminal either reopen the terminal or use the full path:
-
-```powershell
-& 'C:\Program Files\Git\cmd\git.exe' --version
-```
-
-1.3 The local repository is already initialized on `main` with an existing commit, author
-`HUCHAOZHENG <guyuezheng33@gmail.com>`. Do **not** run `git init` again. Verify it is clean:
+What is left is the push (the local branch is ahead of `origin/main`):
 
 ```powershell
-& 'C:\Program Files\Git\cmd\git.exe' status --short
-python -m core.audit final
+& 'C:\Program Files\Git\cmd\git.exe' status --short   # must print nothing
+& 'C:\Program Files\Git\cmd\git.exe' log --oneline origin/main..HEAD
+& 'C:\Program Files\Git\cmd\git.exe' push origin main
 ```
 
-`git status --short` should print nothing. Expect **48/48**, including `A8_no_secrets keys=0` and
-`A37_run_receipt` reading the id and artefact hashes from `evidence/run_receipt.json`.
-
-1.4 Create the empty public repo at `https://github.com/new` (name `claim-autopsy`, Public, no
-README), then add the remote and push:
-
-```powershell
-& 'C:\Program Files\Git\cmd\git.exe' remote add origin https://github.com/<your-username>/claim-autopsy.git
-& 'C:\Program Files\Git\cmd\git.exe' push -u origin main
-```
-
-The first push opens a browser for GitHub login / Git Credential Manager. Sign in as
-`guyuezheng33-ai` if that is your account, approve the credential, and wait for
-`branch 'main' set up to track 'origin/main'`.
-
-1.5 Open the repository in a signed-out window. Confirm the README title and screenshots render,
-and the repository is **Public** (Settings → General → Danger zone).
+The first push opens a browser for GitHub login / Git Credential Manager; sign in as
+`guyuezheng33-ai`. After it lands, open the repo in a signed-out window and confirm the README
+title and screenshots render and the repository is **Public** (Settings → General → Danger zone).
 
 ---
 

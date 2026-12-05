@@ -7,7 +7,7 @@ that passed the acceptance suite, so a later change is detectable instead of bei
 hand, so the summary below cannot drift from the run it describes):
 
 ```
-total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Offline deterministic core (degraded)"
+total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Local Qwen2.5-3B · llama.cpp CPU"
 A10  PASS 112 cards (>=40), 41 sources (>=8), 0 off-whitelist URLs, 0 without status
 A11  PASS accuracy 100.0% (93/93); distribution={'refuted': 41, 'supported': 37, 'undetermined': 15}; false refusals=...
 A12  PASS consistency 100.0% (12/12); verdicts dropped to refusal=0
@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (e2014a29f591e38c1b7d9266f3e247e3) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (bdf16e25972a43f3e72b8f1b77159413) that binds 69 artefacts by SHA-256,...
 A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -93,13 +93,13 @@ manifest is the only project file not listed in its own table — it cannot hash
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | OWNER-TODO.md | 5126 | 793a9f5acf511923 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 27925 | cb2c4dc6456fa568 |
+| README.md | 28052 | 8696b12c915039ec |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 41041 | c51dbddff0ace3ee |
-| USER_TODO.md | 13678 | 7d2e1b3f784dc9f1 |
+| SUBMISSION.md | 41247 | 55ea98a112d629c3 |
+| USER_TODO.md | 13000 | 21b014e9874bd2ea |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
-| core/audit.py | 136434 | a5c1a7115ba9eeaf |
+| core/audit.py | 136787 | eff79f26e330ae66 |
 | core/citation.py | 11046 | ee5e5a3799a20ea4 |
 | core/consistency.py | 9906 | dbfaed8293f581ab |
 | core/court.py | 29458 | 05eb1ba08455e562 |
@@ -160,8 +160,8 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/README.md | 975 | a2251f50f88eb2be |
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
-| evidence/DATA_STATUS.md | 28296 | 39200846e0129189 |
-| evidence/acceptance_final.json | 15666 | 3215af118f8ef792 |
+| evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
+| evidence/acceptance_final.json | 15662 | 05217f39fe8706c4 |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -181,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | 6099eb5dd4eed2a5 |
+| evidence/run_receipt.json | 7992 | 078ce46e9e4b92c6 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -278,4 +278,4 @@ manifest is the only project file not listed in its own table — it cannot hash
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
 | web/demo.html | 4790 | 896b348f5b4392cd |
 | web/dossier_replay.js | 4137 | 530c83067fe529d5 |
-| web/index.html | 248650 | 70da12352893ec24 |
+| web/index.html | 248695 | 28932fd5ad40cf84 |
