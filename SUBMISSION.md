@@ -161,23 +161,23 @@ This build has not run a third-party user study. The usefulness evidence here is
 - **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page is wired to the hosted Qwen2.5-3B endpoint (recorded/offline until it is deployed); on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
 - **Data:** 4 dossier fixtures, 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
 - **Testing:** 48 acceptance gates (not 48 unit tests), 17 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch matcher modes, 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
-- **Continuous integration:** `.github/workflows/tests.yml` runs the 17 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
+- **Continuous integration:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the 17 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
 
 ### Evidence map (every behavioural claim links to a checkable artifact)
 
 | Claim in this submission | Where it is recorded | How to re-run |
 |---|---|---|
-| Dossier assembles mappings, an unsupported page and a disagreement page | `data/dossier_cases.json`, `tests/test_dossier.py` | `python -m unittest discover -s tests -t .` |
-| A forged quotation cannot enter the verdict | Gate A46, `core/audit.py`, adversarial fixture | `python -m core.audit final` |
-| Each struck reason code is pinned to a fixed argument fixture | `data/court_cases.json` `argument_cases` (`expected_code`: `quote_not_found`, `unknown_evidence`, `side_mismatch`, `population_mismatch`, `number_missing`, `relation_mismatch`, `quote_too_short`, `anchor_not_grounded`, `anchor_no_effect`); gate A46 re-checks the forged-quote and unknown-evidence paths | `python -m core.court --fixtures`; `python -m core.audit final` |
-| Multi-source dedup, conflict and the 8-source cap hold | `data/court_batch_cases.json`, gate A47 | `python -m core.court --fixtures` |
-| AI contributed only through the grounded bridge | `evidence/ai_uplift.json`, gate A48 | `python tools/run_ai_uplift.py --out uplift_check.json` (add `--live` with the local model; the default `--out` overwrites the recorded file) |
-| The public page explains itself when no AI endpoint answers | `tools/check_offline_page.py`, Edge | `python tools/check_offline_page.py` |
-| External slice coverage and on-decision precision | `evidence/external_eval_v4.json`, gates A24/A25 | `python tools/eval_external.py --split dev` |
-| The shipped page works in single and batch modes | `tools/browser_check.py`, Edge click-through | `python tools/browser_check.py` |
-| A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | `evidence/hosted_live.json` | `python tools/check_hosted_live.py` against the deployed endpoint |
-| Every shipped artifact is bound by hash | `evidence/run_receipt.json`, 69 artefacts | `python tools/make_receipt.py final` |
-| External reviewer replay cannot be edited silently | `evidence/sessions/`, `tools/verify_sessions.py`, gate A40 | `python tools/verify_sessions.py` |
+| Dossier assembles mappings, an unsupported page and a disagreement page | [data/dossier_cases.json](data/dossier_cases.json), [tests/test_dossier.py](tests/test_dossier.py) | `python -m unittest discover -s tests -t .` |
+| A forged quotation cannot enter the verdict | Gate A46, [core/audit.py](core/audit.py), adversarial fixture | `python -m core.audit final` |
+| Each struck reason code is pinned to a fixed argument fixture | [data/court_cases.json](data/court_cases.json) `argument_cases` (`expected_code`: `quote_not_found`, `unknown_evidence`, `side_mismatch`, `population_mismatch`, `number_missing`, `relation_mismatch`, `quote_too_short`, `anchor_not_grounded`, `anchor_no_effect`); gate A46 re-checks the forged-quote and unknown-evidence paths | `python -m core.court --fixtures`; `python -m core.audit final` |
+| Multi-source dedup, conflict and the 8-source cap hold | [data/court_batch_cases.json](data/court_batch_cases.json), gate A47 | `python -m core.court --fixtures` |
+| AI contributed only through the grounded bridge | [evidence/ai_uplift.json](evidence/ai_uplift.json), gate A48 | `python tools/run_ai_uplift.py --out uplift_check.json` (add `--live` with the local model; the default `--out` overwrites the recorded file) |
+| The public page explains itself when no AI endpoint answers | [tools/check_offline_page.py](tools/check_offline_page.py), Edge | `python tools/check_offline_page.py` |
+| External slice coverage and on-decision precision | [evidence/external_eval_v4.json](evidence/external_eval_v4.json), gates A24/A25 | `python tools/eval_external.py --split dev` |
+| The shipped page works in single and batch modes | [tools/browser_check.py](tools/browser_check.py), Edge click-through | `python tools/browser_check.py` |
+| A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | [evidence/hosted_live.json](evidence/hosted_live.json) | `python tools/check_hosted_live.py` against the deployed endpoint |
+| Every shipped artifact is bound by hash | [evidence/run_receipt.json](evidence/run_receipt.json), 69 artefacts | `python tools/make_receipt.py final` |
+| External reviewer replay cannot be edited silently | [evidence/sessions/](evidence/sessions/), [tools/verify_sessions.py](tools/verify_sessions.py), gate A40 | `python tools/verify_sessions.py` |
 
 ### Measured precision on the decided external slice
 

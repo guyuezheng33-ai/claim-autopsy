@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-05T09:58:53Z",
+  "generated_at": "2026-12-05T10:30:29Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "0677c1139f5326035bf0c4605ab805eb7daa4501cb53cd490c486e15923d1b93",
+  "stdout_sha256": "63dda705664969734dc9c1a034b40f7670aa7e078f0c50432bd368126faff92f",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -72,8 +72,8 @@
     "deploy/hf-space/.gitattributes": "4dd72a420a9bff0e239a097040f54d6f26513968aa2db823cfda0fc21880156d",
     "deploy/cloudrun/Dockerfile": "9761a9f9353b70b216391828cc0dc58d6cfd620cf4e49f2e7217f7ca63a1b699",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
-    "README.md": "8696b12c915039ec4838995a99867f0308b74d716ccee6f8031b3070c4c832bd",
-    "SUBMISSION.md": "55ea98a112d629c37a264e66b5d3a0e00fbd41d12b3a6d99eb057154ba78c16b",
+    "README.md": "bc2cda901ca6f8d3de51612b3ad0ff09a6512189f486896cd6ae3948985c5db1",
+    "SUBMISSION.md": "2fbb7fe75931301a63991ae4b58c413598355e8a4a9f00a8833425ee67b732ad",
     "COMPETITION_SCORECARD_CN.md": "897b26e67231dad5f31407815867ec3f39794b94a7f42ab4fb9181eb116daa05",
     "JUDGE_PATH.md": "10dd6473cf458836abb409a8a52834a2a519cdb9e8e851746d7dcd6fd129f861",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
@@ -92,5 +92,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "bdf16e25972a43f3e72b8f1b77159413"
+  "receipt_id": "1627bb9043320c2c4932bf0a8ef791aa"
 }

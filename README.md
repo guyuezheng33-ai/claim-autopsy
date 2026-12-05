@@ -22,6 +22,8 @@ It works only on the text in front of you. It does not browse the open web, and 
 
 ![Handoff dossier: report conclusions on the left, each lined up with its source passage; unsupported lines and source disagreements listed below](evidence/screenshots/20-court-landing.png)
 
+57.4-second captioned walkthrough: [`web/demo.html`](web/demo.html) (embeds [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4)).
+
 ## What a user gets
 
 - **A line-by-line dossier.** Each conclusion is paired with the source passage behind it, the exact sentence and character range, and an evidence id. Lines the material does not back are listed separately with the nearest passage shown.
@@ -44,6 +46,8 @@ Who it is for: researchers and analysts who inherit reports they did not write, 
 | The AI's job | Generate the answer | Propose prosecution / defence arguments under a strict schema; one call per side |
 | Proof the AI contributed | "The model said so" | Controlled 8-case uplift baseline: rules lose → grounded bridge wins → without the bridge it loses again |
 | Reproducibility | A conversation | A content-addressed receipt: same input, same `run_id`, source hash, argument ledger |
+
+Where this sits next to existing verification approaches — open-domain FEVER-style claim verification, citation/provenance checking, and chatbot answer labels — is compared row by row in [`SUBMISSION.md`](SUBMISSION.md) section 3.
 
 ## Quick start
 
@@ -120,6 +124,33 @@ The AI layer is not decoration, and it currently runs only in the court: `/api/d
 
 Strict protocol: one call per side, JSON only, at most 3 arguments per atom per side, at most 8 atoms. Unknown evidence ids, unknown atoms, malformed JSON, invented quotations and model errors are dropped before the judge sees them. The model never writes `verdict`.
 
+### How to read a struck argument
+
+Every argument the judge sets aside stays in the ledger with a reason code. The code labels why it was struck; the argument is never hidden. Labels below match the deterministic judge in `core/court.py`.
+
+| Group | Strike code | What it means |
+|---|---|---|
+| Evidence / quotation | `unknown_evidence` | evidence id is not in the packet |
+| Evidence / quotation | `quote_not_found` | quotation does not appear in the cited evidence |
+| Evidence / quotation | `quote_too_short` | quotation is too short to establish a proposition |
+| Evidence / quotation | `low_coverage` | quotation shares too little of the claim's content |
+| Evidence / quotation | `empty_argument` | argument has no usable quotation |
+| Structure | `relation_mismatch` | quotation asserts a different relation |
+| Structure | `subject_mismatch` | quotation is about a different subject |
+| Structure | `population_mismatch` | quotation is about a different population |
+| Structure | `object_mismatch` | quotation is about a different condition |
+| Structure | `endpoint_mismatch` | quotation answers a different endpoint |
+| Structure | `quantity_mismatch` | quotation states a different quantity |
+| Structure | `number_missing` | quotation does not state the claim's number |
+| Structure | `strength_mismatch` | quotation states a different strength |
+| Structure | `polarity_ambiguous` | quotation or claim has ambiguous double negation |
+| Side | `side_mismatch` | quotation points the other way |
+| Anchor bridge | `anchor_not_grounded` | an anchor term does not appear in the claim or the quotation |
+| Anchor bridge | `anchor_forbidden` | an anchor tries to replace negation, a relation verb or a number |
+| Anchor bridge | `anchor_no_effect` | the bridge does not make the quotation state the claim |
+
+A struck argument does not flip the verdict: the deterministic judge still issues it. To revisit a struck line, supply the exact source sentence or a source that speaks to the same dimension; a paraphrase or a flipped side does not pass.
+
 ## Representative dossier pack
 
 Input (inherited report + candidate sources):
@@ -194,7 +225,7 @@ Key files:
 
 ## Reproduce on a clean machine
 
-- **Requirements:** Python 3.11 or newer. The application runtime is the Python standard library only; there is no web framework, database or vector store. `pytest` in `requirements.txt` is a development-only convenience and is not needed to run the tests below.
+- **Requirements:** Python 3.11 or newer. The application runtime is the Python standard library only; there is no web framework, database or vector store. Package metadata is in [pyproject.toml](pyproject.toml); `pytest` in [requirements.txt](requirements.txt) is a development-only convenience and is not needed to run the tests below.
 - **One command, invariant tests:**
 
 ```bash
@@ -208,7 +239,7 @@ python -m core.court --fixtures
 ```
 
 - **Local UI (optional model):** `python serve.py`; without a downloaded model it serves the rules-only docket.
-- **CI:** `.github/workflows/tests.yml` runs the invariant tests and the court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks merge the same way a local failure does.
+- **CI:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the invariant tests and the court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks merge the same way a local failure does.
 
 ## What is tested
 
@@ -217,15 +248,18 @@ Receipt-backed numbers (fixed evaluation sets, not open-domain accuracy):
 | Evidence | Count | What it proves |
 |---|---:|---|
 | Corpus audit accuracy | 93/93 | `refuted` 41 · `supported` 37 · `undetermined` 15; 0 false refusals, 0 illegal citations |
-| Held-out probes | 39 | Disjoint from the golden set, with 7 controls that still decide; verdict, atoms, cited cards and near-miss reasons match kernel and page |
-| External dev slice | 840 claims | 11 answered, 10 correct, 1 wrong; low coverage published openly, precision-on-decided only (`evidence/external_eval_v4.json`) |
-| Court fixtures | 33/33 | 12 verdicts, 13 arguments, 5 anchor bridges, 3 inputs |
-| Batch fixtures | 6/6 | Dedup, cross-source conflict, 8-source cap, ninth refused, all-not-in-source, empty claim |
-| Dossier fixtures | 4/4 | Two mapped conclusions, one source disagreement, one unsupported conclusion, one empty-input rejection |
-| Anchor uplift baseline | 8/8 | Rules lose; fixed reference anchors win; live 3B proposes the same bridge; removing anchors returns to `not_in_source` |
-| Acceptance gates | 48 | Fixtures, AI firewall, batch, API contract, citation audit, browser smoke, receipts |
-| Unit tests | 17 | Core invariant and dossier tests under `tests/` |
-| Evidence cards / sources | 112 / 41 | Legacy corpus audit, bound by SHA-256 in the run receipt |
+| Held-out probes | 39 | Disjoint from the golden set; 7 clean controls still decide (12 supported / 12 refuted / 15 undetermined). Verdict, atoms, cited cards and near-miss reasons match kernel and page ([data/guard_set.json](data/guard_set.json)) |
+| External dev slice | 840 claims | 11 answered, 10 correct, 1 wrong; low coverage published openly, precision-on-decided 0.909 only ([evidence/external_eval_v4.json](evidence/external_eval_v4.json)) |
+| Decided-slice error accounting | 1 FP / 11 decided | The single wrong decision is ER-001 (`healthver-674`), category `contradictory_benchmark_label` (8 Supports / 3 Refutes / 1 Neutral across 12 rows); refused inputs are reported as low coverage, not dressed as recall misses ([data/error_review.json](data/error_review.json), [evidence/label_conflicts.json](evidence/label_conflicts.json)) |
+| Court fixtures | 33/33 | 12 verdicts, 13 arguments, 5 anchor bridges, 3 inputs ([data/court_cases.json](data/court_cases.json)) |
+| Batch fixtures | 6/6 | Dedup, cross-source conflict, 8-source cap, ninth refused, all-not-in-source, empty claim ([data/court_batch_cases.json](data/court_batch_cases.json)) |
+| Dossier fixtures | 4/4 | Two mapped conclusions, one source disagreement, one unsupported conclusion, one empty-input rejection ([data/dossier_cases.json](data/dossier_cases.json)) |
+| Citation fixtures | 12 | Per-atom quote/relation checks on held citation pairs ([data/citation_cases.json](data/citation_cases.json)) |
+| Anchor uplift baseline | 8/8 | Rules lose; fixed reference anchors win; live 3B proposes the same bridge; removing anchors returns to `not_in_source` ([evidence/ai_uplift.json](evidence/ai_uplift.json)) |
+| Recorded live model runs | 6 cases × 2 models | 1.5B: 2 accepted / 3 struck; 3B: 2 accepted / 7 struck; the deterministic verdict matched the expected fixture in 6/6 under each ([evidence/court_live.json](evidence/court_live.json)) |
+| Acceptance gates | 48 | Fixtures, AI firewall, batch, API contract, citation audit, browser smoke, receipts ([core/audit.py](core/audit.py)) |
+| Unit tests | 17 | Core invariant and dossier tests under [tests/](tests/) ([tests/test_core_invariants.py](tests/test_core_invariants.py), [tests/test_dossier.py](tests/test_dossier.py)) |
+| Evidence cards / sources | 112 / 41 | Legacy corpus audit, bound by SHA-256 in the run receipt ([evidence/cards_evidence.jsonl](evidence/cards_evidence.jsonl), [evidence/run_receipt.json](evidence/run_receipt.json)) |
 
 Recorded latency: an earlier temporary-tunnel 3B snapshot took 18.9 s (`evidence/hosted_live.json`); local CPU 3B took 15.8–25.4 s per case on the 8 live uplift cases (`evidence/ai_uplift.json`); on the 6 recorded court cases the slower advocate call took 1.2–16.7 s with 3B and 0.6–6.3 s with 1.5B (`evidence/court_live.json`). These numbers describe the fixed sets and one machine, not open-domain recall.
 
@@ -254,7 +288,7 @@ These are real, not decorative.
 3. **A 3B model is not a reliable legal opponent.** It sometimes labels its own relation incorrectly, returns `[]` on a genuinely unrelated source, or proposes only one anchor in the full court schema. The judge catches these, which is the product working; it also means the AI side is not a guarantee of eloquence or recall. Forced anchor completion plus one focused question per missing phrase reaches 8/8 on the fixed rule-loss set (recorded in `evidence/ai_uplift.json` with `model_live=true`, `model_uplift=8`, `anchor_causal=8`), not on arbitrary claims.
 4. **No key and no model means a rules-only docket.** The page says `RULES-ONLY DOCKET`; it does not fake AI. Static `file://` always says `RECORDED LIVE AI RUN`, never `LIVE`.
 5. **One claim at a time; batch is one claim × up to 8 sources; English-first.** Heavy paraphrase or a source in another language can return `not_in_source`. This is a finding about the supplied source, not a claim that the statement is false.
-6. **Not an authoritative fact-check.** The judge checks whether the source states the claim, not whether the source itself is correct.
+6. **Not an authoritative fact-check, and not a vulnerability or advisory tracker.** The judge checks whether the source states the claim, not whether the source itself is correct; it does not map CVEs, OSV records or security advisories.
 7. **Throughput.** One docket at a time over a standard-library HTTP server; no queue, cache or concurrency pool. Recorded local CPU 3B latency is 15.8–25.4 s per case on the 8 uplift cases; an earlier temporary-tunnel snapshot recorded 18.9 s. This is a demo/research build, not a rated production service.
 8. **Out-of-sample decisions are weak.** The legacy corpus kernel decided 10 of 360 hold-back claims on its one scoring (2026-11-20 kernel) and got 5 wrong; on the 840-claim dev slice it decides 11 and gets 1 wrong (`healthver-674`, reviewed in `data/error_review.json`).
 9. **No outside user yet.** All 6 recorded sessions are by the builder; see [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md).
