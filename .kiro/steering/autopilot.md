@@ -1,9 +1,9 @@
-# 自主执行准则
+# Autonomous execution rules
 
-1. 不要就"该选哪个方案"问我。遇到分支决策时，选改动最小、最容易回滚的那个，继续做。
-2. 把所有自行决定的事项记下来，任务结束时统一列在报告的 `ASSUMPTION:` 段落里，标明"如果不认可，请回滚此处"。
-3. 只改我指定范围内的文件。范围外的文件即使看到问题也不要动，写进报告。
-4. 一次只跑一条命令，不要用 `;`、`&&`、管道串联多条。
-5. 禁止：删除文件、`git push`、`git reset --hard`、修改 `.env` 或任何凭据文件。
-6. 每完成一个阶段就先停下汇报，不要一路做到底再给结论。
-7. 报告格式固定为：改了什么 / 验证了什么（贴命令输出）/ ASSUMPTION / 还剩什么。
+1. Do not ask me which option to choose. When you hit a branch, pick the smallest, most reversible change and keep going.
+2. Record every decision you made on your own. At the end, list them under an `ASSUMPTION:` section in the report and note "roll back here if not accepted".
+3. Only touch files inside the scope I specified. If you see problems outside that scope, leave them alone and write them into the report.
+4. Run one command at a time. Do not chain commands with `;`, `&&` or pipes.
+5. Forbidden: deleting files, `git push`, `git reset --hard`, editing `.env` or any credential file.
+6. Report at the end of each phase instead of running everything and only summarising at the very end.
+7. Fixed report format: what changed / what was verified (paste command output) / ASSUMPTION / what remains.

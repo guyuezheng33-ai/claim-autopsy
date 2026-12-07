@@ -1,16 +1,16 @@
-# 当前任务：独立复核（不要修改业务代码）
+# Current task: independent re-check (do NOT change business code)
 
-截止 2026-12-11 13:00。这一轮只复核，不改代码。
+Deadline 2026-12-11 13:00. This round is verification only; no code changes.
 
-## 要做
-1. 跑 `python -m core.audit final`，贴完整输出。
-2. 把输出里的最终数字与 SUBMISSION.md 中写明的数字逐项对照，列出所有不一致。
-3. 逐条核实 SUBMISSION.md 里 4 个未完成项的真实状态：demo URL、视频、外部评审、Devpost 字段。
-4. 特别查两处：A40_session_evidence 的实际值；外部评审记录是否仍为 0。
+## Do
+1. Run `python -m core.audit final` and paste the complete output.
+2. Compare every final number in the output against the numbers stated in SUBMISSION.md and list all mismatches.
+3. Verify the real status of the 4 open items in SUBMISSION.md: demo URL, video, external review, Devpost fields.
+4. Check two specific points: the actual value of A40_session_evidence; whether external review records are still 0.
 
-## 不要做
-- 不修改 core/ 下任何业务逻辑。
-- 不修改 SUBMISSION.md 里的结论性表述来"让数字对上"。
+## Do not
+- Do not modify any business logic under core/.
+- Do not edit conclusion wording in SUBMISSION.md to make the numbers agree.
 
-## 完成标准
-输出一份《复核报告》，四段：数字是否一致 / 哪几项仍为空 / 哪些必须我本人完成 / 有无代码级阻塞。
+## Acceptance
+Produce a verification report with four sections: numbers consistent or not / which items are still empty / which must be done by the owner / any code-level blocker.
