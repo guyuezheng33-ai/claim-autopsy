@@ -52,6 +52,91 @@
     fake: { key: "struck", label: "Fabricated quote · adversarial fixture" },
     real: { key: "eiffel", label: "Real model mistake · wrong side" }
   };
+
+  /* Recorded causal cases from evidence/ai_uplift.json. Same claim and same
+     source in all three columns; only the grounded anchor bridge changes. */
+  var FLIP_CASES = [
+    {id:"uplift-01-aspirin", claim:"Aspirin reduces the risk of a second heart attack.",
+     source:"Daily acetylsalicylic acid lowers the chance of recurrent myocardial infarction.",
+     bridged:"acetylsalicylic acid reduces the chance of a recurrent myocardial infarction.",
+     anchors:[["Aspirin","acetylsalicylic acid"],["second heart attack","recurrent myocardial infarction"],["risk","chance"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:25428},
+    {id:"uplift-02-antibiotics", claim:"Antibiotics cure bacterial pneumonia.",
+     source:"Antibacterial medicines cure bacterial lung infection.",
+     bridged:"Antibacterial medicines cure bacterial lung infection.",
+     anchors:[["Antibiotics","Antibacterial medicines"],["bacterial pneumonia","bacterial lung infection"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:20585},
+    {id:"uplift-03-vitamin-c", claim:"Vitamin C shortens colds.",
+     source:"Ascorbic acid shortens colds.",
+     bridged:"Ascorbic acid shortens colds.",
+     anchors:[["Vitamin C","Ascorbic acid"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:15814},
+    {id:"uplift-04-paracetamol", claim:"Paracetamol treats fever.",
+     source:"Acetaminophen treats fever.",
+     bridged:"Acetaminophen treats fever.",
+     anchors:[["Paracetamol","Acetaminophen"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:16076},
+    {id:"uplift-05-kidney", claim:"High blood pressure damages kidneys.",
+     source:"Hypertension damages the kidneys.",
+     bridged:"Hypertension damages kidneys.",
+     anchors:[["High blood pressure","Hypertension"],["kidneys","kidneys"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:19969},
+    {id:"uplift-06-heart-attack", claim:"Heart attack risk rises with smoking.",
+     source:"Myocardial infarction risk increases with smoking.",
+     bridged:"Myocardial infarction risk rises with smoking.",
+     anchors:[["Heart attack","Myocardial infarction"],["smoking","smoking"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:18882},
+    {id:"uplift-07-salt", claim:"Salt raises blood pressure.",
+     source:"Sodium chloride raises hypertension.",
+     bridged:"Sodium chloride raises hypertension.",
+     anchors:[["Salt","Sodium chloride"],["blood pressure","hypertension"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:17824},
+    {id:"uplift-08-exercise", claim:"Exercise lowers blood pressure.",
+     source:"Physical activity lowers hypertension.",
+     bridged:"Physical activity lowers hypertension.",
+     anchors:[["Exercise","Physical activity"],["blood pressure","hypertension"]],
+     rule:"not_in_source", ai:"supported", control:"not_in_source", ms:19726}
+  ];
+  var flipIndex = 0;
+
+  function renderBridgeFlip() {
+    var panel = document.getElementById("bridgeFlip");
+    if (!panel) return null;
+    var c = FLIP_CASES[flipIndex];
+    var anchors = c.anchors.map(function (p) {
+      return '<span class="bf-anchor">' + esc(p[0]) + ' → ' + esc(p[1]) + '</span>';
+    }).join(" · ");
+    panel.innerHTML =
+      '<div class="bf-head"><b>The verdict flip · ' + esc(c.id) + '</b>' +
+      '<span>RECORDED LIVE 3B RUN · qwen2.5-3b-instruct-q4_k_m.gguf · ' +
+      (c.ms / 1000).toFixed(1) + ' s</span></div>' +
+      '<div class="bf-pair">' +
+        '<div class="bf-col"><b>1 · Rules only</b><span class="bf-verdict no">' + esc(c.rule) + '</span>' +
+          '<p>' + esc(c.claim) + '</p></div>' +
+        '<div class="bf-col"><b>2 · Grounded AI bridge</b><span class="bf-verdict yes">' + esc(c.ai) + '</span>' +
+          '<p>' + anchors + '</p><p>Bridged: ' + esc(c.bridged) + '</p></div>' +
+        '<div class="bf-col"><b>3 · Bridge removed</b><span class="bf-verdict no">' + esc(c.control) + '</span>' +
+          '<p>Same claim, same source, anchors dropped.</p></div>' +
+      '</div>' +
+      '<div class="bf-foot"><span>Source: “' + esc(c.source) + '”<br>' +
+        'The model proposes anchors. The judge re-runs every check and keeps the verdict.</span>' +
+        '<button type="button" id="bfNext">Next case (' + (flipIndex + 1) + '/' + FLIP_CASES.length + ') →</button></div>';
+    panel.hidden = false;
+    var next = document.getElementById("bfNext");
+    if (next) next.addEventListener("click", function () {
+      flipIndex = (flipIndex + 1) % FLIP_CASES.length;
+      renderBridgeFlip();
+    });
+    return panel;
+  }
+
+  function showBridgeFlip() {
+    var panel = renderBridgeFlip();
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return panel;
+  }
+  window.showBridgeFlip = showBridgeFlip;
+
   var JUDGE_STEPS = [
     { label: "Trap", run: function () { showProof("fake"); } },
     { label: "Real model mistake", run: function () { showProof("real"); } },
@@ -1100,6 +1185,8 @@
     if (proofBtn) proofBtn.addEventListener("click", function () { showProof("fake"); });
     var proofReal = document.getElementById("courtProofReal");
     if (proofReal) proofReal.addEventListener("click", function () { showProof("real"); });
+    var proofFlip = document.getElementById("courtProofFlip");
+    if (proofFlip) proofFlip.addEventListener("click", showBridgeFlip);
     var judgeButtons = document.querySelectorAll("[data-judge-step]");
     for (var jb = 0; jb < judgeButtons.length; jb++) {
       judgeButtons[jb].addEventListener("click", function () {

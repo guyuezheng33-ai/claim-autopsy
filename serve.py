@@ -176,7 +176,10 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(413, json.dumps({"error": "source_too_large",
                                                 "source_limit": MAX_SOURCE}))
                     return
-            res = build_pack(conclusions, sources, live=False)
+            # The dossier now uses the same AI bridge as the court when a model
+            # is reachable, bounded to one source per conclusion and two
+            # conclusions per pack. Rules still decide everything else.
+            res = build_pack(conclusions, sources, live=llm.available())
         else:
             report = str(payload.get("report") or payload.get("text") or "")
             if not report.strip():
@@ -187,7 +190,7 @@ class Handler(BaseHTTPRequestHandler):
                                             "claim_limit": MAX_CLAIM,
                                             "source_limit": MAX_BATCH_SOURCES}))
                 return
-            res = pack_from_report(report, sources, live=False)
+            res = pack_from_report(report, sources, live=llm.available())
         if res.get("error"):
             self._send(400, json.dumps(res, ensure_ascii=False))
             return

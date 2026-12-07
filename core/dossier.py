@@ -18,6 +18,9 @@ import os
 from . import court_batch
 
 MAX_CONCLUSIONS = 12
+# One claim may use AI on at most one source; a whole pack may use AI on at most
+# two conclusions. A dossier stays a handoff artefact, not an unbounded model job.
+MAX_AI_CONCLUSIONS = 2
 FIXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "data", "dossier_cases.json")
 
@@ -59,10 +62,13 @@ def _alignment(rows):
 
 
 def build_dossier(conclusions, sources, live=False, model=None,
-                   ai_limit=court_batch.MAX_AI_SOURCES):
+                   ai_limit=court_batch.MAX_AI_SOURCES, ai_conclusion_limit=MAX_AI_CONCLUSIONS):
     """Map every conclusion of an inherited report to the supplied sources.
 
-    Returns a pack dict. Ordinary input never raises; validation failures come
+    Rules always run first. When ``live`` is true the model is spent only on
+    conclusions the rules could not settle, at most one source per conclusion
+    and at most ``ai_conclusion_limit`` conclusions per pack. The judge still
+    owns every alignment. Ordinary input never raises; validation failures come
     back as ``{"error": ...}``.
     """
     raw = [c.strip() for c in (conclusions or [])
@@ -74,14 +80,25 @@ def build_dossier(conclusions, sources, live=False, model=None,
     if not isinstance(sources, list) or not sources:
         return {"error": "empty_sources"}
 
+    try:
+        ai_conclusion_limit = max(0, min(int(ai_conclusion_limit), MAX_AI_CONCLUSIONS))
+    except (TypeError, ValueError):
+        ai_conclusion_limit = 0
+    budget = ai_conclusion_limit if live else 0
     entries = []
     shortlist = {}
     order = []
+    ai_used_total = 0
     for i, text in enumerate(raw, 1):
-        res = court_batch.run_batch(text, sources, live=live,
-                                     ai_limit=ai_limit, model=model)
+        use_ai = budget > 0
+        res = court_batch.run_batch(text, sources, live=use_ai,
+                                     ai_limit=1 if use_ai else 0, model=model)
         if res.get("error"):
             return res
+        used = int((res.get("summary") or {}).get("ai_used", 0) or 0)
+        if used:
+            budget -= 1
+            ai_used_total += used
         rows = res["rows"]
         for r in rows:
             if r["sha256"] not in shortlist:
@@ -106,6 +123,8 @@ def build_dossier(conclusions, sources, live=False, model=None,
             "mappings": mappings,
             "sources_supporting": [r["name"] for r in supports],
             "sources_refuting": [r["name"] for r in refutes],
+            "ai_assisted": bool(used),
+            "ai_sources": [r["name"] for r in rows if r.get("mode") == "ai"],
         })
 
     unsupported = [{"conclusion_id": c["conclusion_id"], "text": c["text"]}
@@ -124,6 +143,8 @@ def build_dossier(conclusions, sources, live=False, model=None,
         "unsupported": len(unsupported),
         "disagreements": len(disagreements),
         "sources": len(shortlist),
+        "ai_assisted_conclusions": sum(1 for c in entries if c["ai_assisted"]),
+        "ai_model_calls": ai_used_total,
     }
     generated_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
     receipt = {
@@ -131,11 +152,12 @@ def build_dossier(conclusions, sources, live=False, model=None,
             "conclusions": raw,
             "sources": [shortlist[s]["sha256"] for s in order],
             "alignments": [c["alignment"] for c in entries],
+            "ai_assisted": [c["ai_assisted"] for c in entries],
         })[:16],
         "generated_at": generated_at,
-        "model": model or (court_batch.llm.active_model() if live else None),
-        "engine": "deterministic matcher + rules triage" if not live else
-                  "deterministic matcher + rules triage + targeted AI",
+        "model": (model or court_batch.llm.active_model()) if ai_used_total else None,
+        "engine": ("deterministic matcher + rules triage + bounded AI bridge"
+                   if ai_used_total else "deterministic matcher + rules triage"),
     }
     return {
         "mode": "handoff dossier",
@@ -163,6 +185,11 @@ def to_markdown(pack):
     lines.append("- Generated: " + receipt.get("generated_at", ""))
     lines.append("- Conclusions: %d · Sources: %d" % (
         summary.get("conclusions", 0), summary.get("sources", 0)))
+    lines.append("- Engine: %s" % receipt.get("engine", ""))
+    if summary.get("ai_assisted_conclusions"):
+        lines.append("- AI bridge: %d conclusion(s) re-checked by %s after rules lost; "
+                     "the judge kept every verdict." % (
+                         summary["ai_assisted_conclusions"], receipt.get("model") or "the model"))
     lines.append("")
 
     lines.append("## Source shortlist")
@@ -177,8 +204,9 @@ def to_markdown(pack):
     lines.append("## Conclusions mapped to material")
     lines.append("")
     for c in pack.get("conclusions", []):
-        lines.append("### %s — %s" % (
-            c["conclusion_id"], ALIGNMENT_LABEL.get(c["alignment"], c["alignment"])))
+        lines.append("### %s — %s%s" % (
+            c["conclusion_id"], ALIGNMENT_LABEL.get(c["alignment"], c["alignment"]),
+            " · AI BRIDGE" if c.get("ai_assisted") else ""))
         lines.append("")
         lines.append("> " + c["text"])
         lines.append("")

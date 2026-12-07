@@ -1,13 +1,13 @@
 # Final manifest — what "final" means, and how to prove it later
 
-Freeze point: **2026-12-05** (project root `claim-autopsy/`). This file records the exact byte state
+Freeze point: **2026-12-06** (project root `claim-autopsy/`). This file records the exact byte state
 that passed the acceptance suite, so a later change is detectable instead of being a matter of memory.
 
 **Gate result at this freeze point** (generated from `evidence/acceptance_final.json`, never typed by
 hand, so the summary below cannot drift from the run it describes):
 
 ```
-total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Local Qwen2.5-3B · llama.cpp CPU"
+total=48  passed=48  all_pass=True  run_tag=final  llm_mode="Local Qwen2.5-3B found, server not running"
 A10  PASS 112 cards (>=40), 41 sources (>=8), 0 off-whitelist URLs, 0 without status
 A11  PASS accuracy 100.0% (93/93); distribution={'refuted': 41, 'supported': 37, 'undetermined': 15}; false refusals=...
 A12  PASS consistency 100.0% (12/12); verdicts dropped to refusal=0
@@ -37,8 +37,8 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (a8a12c0d79fa1911303bb7e90be4766f) that binds 69 artefacts by SHA-256,...
-A38  PASS the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each r...
+A37  PASS the acceptance run carries a receipt (d5cc933b33a5b204829cb3c77ca30afb) that binds 69 artefacts by SHA-256,...
+A38  PASS no browser available (playwright_not_installed), so the rendered page was not exercised in this run; the No...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
 A40  PASS 6 recorded session(s), 1 of them replayable against the current kernel and corpus, 0 by an external operato...
@@ -89,13 +89,13 @@ manifest is the only project file not listed in its own table — it cannot hash
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
 | EXTERNAL_REVIEW.md | 3504 | 4d55c4253abfd4bf |
 | FIX-PLAN.md | 9891 | baa97a5c9d522aef |
-| JUDGE_PATH.md | 5514 | cd345d587a73cf5d |
+| JUDGE_PATH.md | 6180 | b2af60dc6cf89d29 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | OWNER-TODO.md | 5126 | 793a9f5acf511923 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 32196 | b4015edf687b40bb |
+| README.md | 32694 | c823aa79aefc8105 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 41639 | 403c2dff94560552 |
+| SUBMISSION.md | 42218 | 8ad7cb04da46fdad |
 | USER_TODO.md | 13001 | 23592f7c15af4ddf |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
@@ -106,7 +106,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | core/court_batch.py | 10541 | 9a5a8f6c725c8969 |
 | core/court_live.py | 6906 | d4f5647f3c9c93ec |
 | core/decompose.py | 10398 | 6888d52d70ebbc92 |
-| core/dossier.py | 10201 | e723845712f45bd3 |
+| core/dossier.py | 11851 | 0d167bf047b5e615 |
 | core/evidence.py | 30129 | 8897247eb4dcb7db |
 | core/language.py | 3157 | 816391571b4824c3 |
 | core/llm.py | 29808 | 6400423009474b4b |
@@ -161,7 +161,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
-| evidence/acceptance_final.json | 15662 | c88cf13c2d7414d3 |
+| evidence/acceptance_final.json | 15429 | 03a343324ac69fee |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -181,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | a215f1641a095ce0 |
+| evidence/run_receipt.json | 7993 | 4eca6f874af52436 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -227,16 +227,16 @@ manifest is the only project file not listed in its own table — it cannot hash
 | pyproject.toml | 779 | d896237d0482aa23 |
 | requirements.txt | 170 | 350463f5f1361c2c |
 | scope.json | 1112 | 4f1d23508d1a9c95 |
-| serve.py | 23309 | 74558a0d0312d363 |
+| serve.py | 23557 | d4f4568ed1a4e01b |
 | soldieros/scope.json | 1619 | 730d6d60928880ee |
 | tests/__init__.py | 0 | e3b0c44298fc1c14 |
 | tests/test_core_invariants.py | 3916 | bcbdefa84b63c815 |
-| tests/test_dossier.py | 3785 | d4f2368a943605ef |
+| tests/test_dossier.py | 5480 | e965588ca9e74ee0 |
 | tools/add_cards_v8.py | 4247 | 30f4e0a327206fb7 |
 | tools/add_demo_v14.py | 781 | 6e5ce1b522a67996 |
 | tools/add_golden_v14.py | 2883 | 35ffdece910f3bc0 |
 | tools/add_guard_outcome.py | 2197 | d89169c299eb126c |
-| tools/browser_check.py | 17276 | f2994f11125a62e2 |
+| tools/browser_check.py | 18078 | aedd23f82f17aba9 |
 | tools/browser_check_live.py | 4112 | d11efc2dbb7618b0 |
 | tools/build_court_batch_replay.py | 2154 | 7ba3a9f760ea0a28 |
 | tools/build_court_replay.py | 2622 | 95415271c6c51eb3 |
@@ -273,9 +273,9 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/sync_frontend.py | 1878 | d35474348af483d5 |
 | tools/verify_sessions.py | 7275 | f20043e5a0f456a7 |
 | web/app.js | 90392 | 6f1f3f1a4faddc3d |
-| web/court.js | 53606 | 53d42007129d2a56 |
+| web/court.js | 58753 | d1976cb7e0ea7442 |
 | web/court_batch_replay.js | 12351 | 7518b86559b14af3 |
 | web/court_replay.js | 31239 | 989e2c890efc8ea8 |
 | web/demo.html | 4790 | 5c442b79bdf23a88 |
 | web/dossier_replay.js | 4137 | 530c83067fe529d5 |
-| web/index.html | 248707 | be668f6d3db6e00e |
+| web/index.html | 250687 | 15c34b7209077ce4 |

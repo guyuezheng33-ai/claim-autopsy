@@ -26,6 +26,10 @@ Use `--base https://<your-service>.run.app` after a permanent endpoint replaces 
 The checker never trusts the page badge: it calls `/api/status`, sends an `Origin` header,
 performs a real CORS preflight, runs a live trial, and reads the receipt model name.
 
+## The verdict flip (zero install, open first)
+
+On the same page click **See the verdict flip →**. It replays a recorded 3B run on the eight cases in `evidence/ai_uplift.json`: the rules-only docket returns `not_in_source` on all 8, the grounded synonym bridge returns `supported` on all 8, and dropping the anchors returns `not_in_source` on all 8 again. Case 1 is aspirin / acetylsalicylic acid; each panel shows the exact anchor pairs the model proposed. The claim, the source and the judge are identical in all three columns — only the grounded bridge changes. Re-run the underlying numbers with `python tools/run_ai_uplift.py --out uplift_check.json`.
+
 ## Five-step rail (stable recording)
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1`

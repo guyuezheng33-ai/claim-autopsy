@@ -273,6 +273,15 @@ def main():
             pulse: !!document.querySelector('#courtResult .court-actions.receipt-pulse'),
             trap: document.getElementById('courtProofVerdict') ? document.getElementById('courtProofVerdict').textContent : ''
         })""")
+        # Recorded causal proof: rules lose, grounded bridge wins, bridge
+        # removed loses again. This is the AI's contribution on the page.
+        judge_page.click("#courtProofFlip")
+        judge_page.wait_for_timeout(250)
+        judge_flip = judge_page.evaluate("""() => ({
+            visible: !document.getElementById('bridgeFlip').hidden,
+            cols: document.querySelectorAll('#bridgeFlip .bf-col').length,
+            text: document.getElementById('bridgeFlip').textContent || ''
+        })""")
         judge_page.set_viewport_size({"width": 390, "height": 844})
         judge_page.reload()
         judge_page.wait_for_timeout(700)
@@ -298,6 +307,10 @@ def main():
             and judge_receipt["active"].startswith("5")
             and judge_receipt["actions"] and judge_receipt["pulse"]
             and "quote_not_found" in judge_receipt["trap"]
+            and judge_flip["visible"] and judge_flip["cols"] == 3
+            and "not_in_source" in judge_flip["text"]
+            and "supported" in judge_flip["text"]
+            and "RECORDED LIVE 3B RUN" in judge_flip["text"]
             and judge_mobile["active"].startswith("1")
             and judge_mobile["railVisible"] and judge_mobile["overflow"] <= 1
         )
@@ -332,6 +345,7 @@ def main():
         "judge_path_second": judge_second,
         "judge_path_conflict": judge_conflict,
         "judge_path_receipt": judge_receipt,
+        "judge_path_flip": judge_flip,
         "judge_path_mobile": judge_mobile,
         "judge_path_ok": judge_path_ok,
         "page_errors": errors,

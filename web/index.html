@@ -281,6 +281,26 @@
   .court-proof-actions button{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
   .court-proof-actions button:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
   .court-proof-note{font-size:10.8px;line-height:1.5;color:#b9c1d6;margin:10px 0 0}
+  .bridge-flip{margin:13px 0 0;padding:13px 14px;border-radius:10px;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16)}
+  .bridge-flip[hidden]{display:none}
+  .bf-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .bf-head b{font-size:12px;color:#fff;letter-spacing:.01em}
+  .bf-head span{font-size:10px;color:#b9c4ff;letter-spacing:.04em}
+  .bf-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bf-col{border-radius:8px;padding:9px 10px;background:rgba(15,20,32,.35);border:1px solid rgba(255,255,255,.1);min-width:0}
+  .bf-col b{display:block;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#b9c4ff;margin-bottom:6px}
+  .bf-verdict{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:3px 7px;margin-bottom:6px}
+  .bf-verdict.no{background:rgba(206,150,110,.18);color:#f3c9a8;border:1px solid rgba(243,201,168,.35)}
+  .bf-verdict.yes{background:rgba(122,201,158,.18);color:#b9ecd0;border:1px solid rgba(185,236,208,.35)}
+  .bf-col p{font-size:11px;line-height:1.5;color:#d7dbea;margin:0;overflow-wrap:anywhere}
+  .bf-col .bf-anchor{color:#fff;font-weight:600}
+  .bf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px}
+  .bf-foot span{font-size:10.5px;color:#c7ccdf;line-height:1.5}
+  .bf-foot button{font-size:10px;padding:5px 9px;border-radius:12px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#e2e6f2}
+  .bf-foot button:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+  @media(max-width:840px){.bf-pair{grid-template-columns:1fr}}
   .court-judge-rail{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:13px 0 0;
     padding-top:11px;border-top:1px solid rgba(255,255,255,.14)}
   .jr-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b9c4ff;font-weight:700;margin-right:2px}
@@ -521,10 +541,12 @@
         <div class="court-proof-step"><b>3</b><div><strong>Pack exported</strong><span>Unsupported lines and disagreements land on their own pages; the dossier exports as Markdown.</span></div></div>
       </div>
       <div class="court-proof-actions">
-        <button class="primary" type="button" id="courtProofRun">Show the fabricated quote →</button>
+        <button class="primary" type="button" id="courtProofFlip">See the verdict flip →</button>
+        <button type="button" id="courtProofRun">Show the fabricated quote</button>
         <button type="button" id="courtProofReal">Show a real model mistake</button>
       </div>
-      <p class="court-proof-note">First case is an adversarial fixture, not a model run. Second case is an actual recorded 1.5B run. A fresh 3B run on your own citation needs a reachable AI endpoint: the hosted one (not deployed yet) or <code>python serve.py</code> on your machine.</p>
+      <div class="bridge-flip" id="bridgeFlip" hidden></div>
+      <p class="court-proof-note">The verdict flip replays a recorded 3B run: rules lose, a grounded synonym bridge wins, removing the bridge loses again. The other two cases are an adversarial fixture and a real recorded 1.5B mistake. A fresh 3B run on your own citation needs a reachable AI endpoint: the hosted one (not deployed yet) or <code>python serve.py</code> on your machine.</p>
       <div class="court-judge-rail" id="courtJudgeRail" aria-label="Three-minute judge path">
         <span class="jr-label">3-minute judge path</span>
         <button type="button" class="jr-step" data-judge-step="0">1 · Trap</button>
