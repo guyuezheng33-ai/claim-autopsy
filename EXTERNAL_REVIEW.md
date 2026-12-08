@@ -45,6 +45,19 @@ After the three claims the tool asks, and stores verbatim:
 
 ## Commands
 
+The commands below use `python` for portability (stdlib-only, Python 3.11+). On the
+builder's Windows machine a fresh PowerShell's bare `python` is a 0-byte Microsoft Store
+stub, so use the interpreter that matches `evidence/run_receipt.json` and has **no**
+Playwright installed — Python 3.13.16 at
+`C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe`
+(discover a moved base with
+`Get-ChildItem "$env:LOCALAPPDATA\Doubao\User Data\sandbox_runtime\bases\*\python\python.exe"`).
+Do **not** re-mint with any virtualenv that has Playwright installed (a separate local dev
+venv is Python 3.13.18 + Playwright): gate A38 must stay the honest `playwright_not_installed`
+skip that the stdlib-only CI reproduces.
+Recording and `verify_sessions.py` also run under the no-Playwright interpreter; the session
+fingerprint records the Python version, but replay compares only the kernel/corpus hashes.
+
 ```bash
 # dry run: walks the three claims with canned answers and writes nothing
 python tools/run_external_session.py --rehearse
@@ -56,13 +69,22 @@ python tools/run_external_session.py --operator external-reviewer --channel scre
 python tools/verify_sessions.py
 ```
 
-After recording, re-mint in the fixed order so the receipt and manifest include the new file:
+On that Windows machine, prefix each call with the absolute interpreter, for example:
+
+```powershell
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/run_external_session.py --rehearse
+```
+
+After recording, re-mint in the fixed six-step order so the receipt and manifest include the
+new file; the last command must print `0 problems`:
 
 ```bash
 python tools/make_receipt.py final --bootstrap
+python -m core.audit final
 python tools/make_receipt.py final
 python -m core.audit final
 python tools/check_manifest.py --write
+python tools/check_manifest.py
 ```
 
 ## What to claim afterwards

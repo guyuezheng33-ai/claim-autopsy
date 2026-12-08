@@ -37,6 +37,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Add .nojekyll (publish every file as-is; no Jekyll filtering)
+        run: touch .nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site (repository root; entry is web/index.html)

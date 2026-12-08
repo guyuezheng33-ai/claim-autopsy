@@ -181,7 +181,7 @@
     },
     "A37_run_receipt": {
       "pass": true,
-      "detail": "the acceptance run carries a receipt (cee1ef2a1a1114cbd28603facdf211b3) that binds 69 artefacts by SHA-256, records the command, exit code 1, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 47/48); every hash recomputed; 0 violations",
+      "detail": "the acceptance run carries a receipt (a290c3ec3a3ce70d619212e28db82a6b) that binds 69 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 48/48); every hash recomputed; 0 violations",
       "bad": [],
       "notes": []
     },

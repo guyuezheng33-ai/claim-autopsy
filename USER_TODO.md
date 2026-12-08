@@ -10,7 +10,7 @@ verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 
 - `python -m core.audit final` → **48/48, all_pass=True**
 - run receipt → `evidence/run_receipt.json`, **69 artefacts**, exit 0 (id is inside the file)
-- `FINAL_MANIFEST.md` → **0 problems**, **203 files**
+- `FINAL_MANIFEST.md` → **0 problems**, **204 files** (the added row is `.github/workflows/pages.yml`; the count is rows the manifest verifies, not `git ls-files`)
 - court fixtures → **33/33**; dossier fixtures → **4/4**; batch fixtures → **6/6**; browser checks → static **ok**, live **ok**
 - judge path → `?judge=1`, five steps, 390px mobile assertion, **Test your own claim** exit
 - hosted live → **not deployed yet**. The public page degrades to `HOSTED API OFFLINE`;
@@ -20,12 +20,35 @@ verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 - live 3B → recorded **15.8–25.4 s** per case on the 8 uplift cases (`evidence/ai_uplift.json`); the page shows four real stages instead of a blank spinner
 - 7B → **explicitly out of scope for this build**
 
+**Python interpreter on this machine (read before copying any `python` command).** A fresh
+PowerShell's bare `python` is a 0-byte Microsoft Store stub (it opens the Store instead of running
+the project). Use the interpreter that matches the committed receipt and has **no** Playwright:
+Python 3.13.16 at
+`C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe`.
+If that path is gone after a Doubao update, discover the current base with
+`Get-ChildItem "$env:LOCALAPPDATA\Doubao\User Data\sandbox_runtime\bases\*\python\python.exe"`
+and pick the one whose `python -c "import playwright"` fails (no Playwright) and whose version is
+3.13.x. In every code block below, replace `python` with that absolute path (or set
+`$py = '<that path>'` and call `& $py`). Do **not** re-mint with any virtualenv that has
+Playwright installed (a separate local dev venv is Python 3.13.18 + Playwright): it would make
+A38 run a real browser and drift the receipt interpreter. The authoritative interpreter above is
+the only one the committed receipt matches. Recording and `verify_sessions.py` also run under the
+no-Playwright interpreter.
+After you record external sessions, the Doubao agent can run verify + the re-mint sequence +
+tests + the local commit for you (no push); you only have to run the interactive recording.
+
 Red lines:
 
 - Never commit a key. `.gitignore` blocks `.env`; A8 asserts `keys=0`.
-- Do not edit a bound file after publishing without re-minting the receipt and manifest. The order is:
-  `python tools/make_receipt.py final --bootstrap` → `python tools/make_receipt.py final` →
-  `python -m core.audit final` → `python tools/check_manifest.py --write`.
+- Do not edit a bound file after publishing without re-minting the receipt and manifest. Use the
+  no-Playwright Python 3.13 interpreter above (so gate A38 stays the honest skip the stdlib-only
+  CI reproduces), and run the full sequence; only commit when the final verify is clean:
+  1. `python tools/make_receipt.py final --bootstrap` — writes the bootstrap receipt (A37 is red until it exists).
+  2. `python -m core.audit final` — A37 now green; expect `Result 48/48  all_pass=True` with A38 skipped.
+  3. `python tools/make_receipt.py final` — writes the ordinary receipt (`bootstrap=false`, `exit_code=0`).
+  4. `python -m core.audit final` — re-check A37 against the ordinary receipt; still 48/48.
+  5. `python tools/check_manifest.py --write` — refresh `FINAL_MANIFEST.md`.
+  6. `python tools/check_manifest.py` — must print `0 problems`.
 - Say “recorded” for the five-step rail and `file://` copy; say “hosted live” only when `/api/status`
   confirms `ai_available=true` and the receipt names the 3B model. Do not blur them.
 
@@ -55,7 +78,15 @@ title and screenshots render and the repository is **Public** (Settings → Gene
 
 ## Step 2. Publish the static demo (10 min)
 
-2.1 GitHub Pages: Settings → Pages → Source “Deploy from a branch” → branch `main`, folder `/ (root)`.
+2.1 The repo now ships `.github/workflows/pages.yml` (a zero-build Actions deploy). Pick ONE Pages
+    Source in **Settings → Pages**:
+    - **GitHub Actions (recommended):** Source = **GitHub Actions**. After `git push origin main`, the
+      `deploy-pages` workflow publishes the repo root (entry `web/index.html`); watch the Actions tab
+      until it is green. If the workflow was pushed before you switched Source, re-run it once.
+    - **Deploy from a branch (legacy):** Source = **Deploy from a branch** → branch `main`, folder
+      `/ (root)`. GitHub then serves the root directly; the `deploy-pages` deploy step fails because
+      Source is not Actions (the branch site still updates). Use the GitHub Actions option above to
+      keep the Actions tab green.
 
 2.2 The URL is:
 
@@ -127,10 +158,12 @@ Then backfill the permanent URL, in this order:
 3. Rebuild the page: `python tools/build_frontend.py`. Since 2026-12-05 `web/app.js` holds every inline function, so a rebuild changes only what you edited; check with `git diff --stat web/index.html`.
 4. Re-mint receipt and manifest:
    ```powershell
-   python tools/make_receipt.py final --bootstrap
-   python tools/make_receipt.py final
-   python -m core.audit final
+   python tools/make_receipt.py final --bootstrap   # bootstrap receipt; A37 is red until it exists
+   python -m core.audit final                        # expect 48/48, A38 skipped (no Playwright)
+   python tools/make_receipt.py final                # ordinary receipt: bootstrap=false, exit=0
+   python -m core.audit final                        # re-check A37 against the ordinary receipt
    python tools/check_manifest.py --write
+   python tools/check_manifest.py                    # must print 0 problems
    ```
 5. Commit and push; reopen Pages in incognito and confirm the 2.3 checks above.
 
@@ -188,14 +221,39 @@ you upload one.
 Upload kit:
 
 ```text
-Title: Claim Autopsy — AI argues. Evidence decides. (57s)
-Description: A citation court. The AI prosecutor and defence propose arguments; a deterministic
-judge checks every quotation character by character and strikes anything that is not in the
-source. Five steps: trap, real model mistake, accepted quote, four-source conflict, receipt.
-Repo: https://github.com/guyuezheng33-ai/claim-autopsy
-Demo: https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html
-Tags: AI, fact-checking, citations, hackathon, local-first
-Visibility: Unlisted (not private; Devpost reviewers need the link)
+Title (64 chars; paste exactly):
+Claim Autopsy citation court — AI argues, evidence decides (57 s)
+
+Description (paste into YouTube. The chapter times are approximate from a 5-second frame check;
+nudge them to the real cuts before publishing):
+A citation court for AI answers. The local Qwen model proposes prosecution and defence arguments;
+a deterministic judge checks every quotation character by character and strikes anything the source
+does not contain. Five steps in 57 seconds:
+0:00 Trap — a fabricated quotation is struck as quote_not_found
+0:13 Real mistake — a recorded 1.5B run is struck as side_mismatch
+0:23 Accepted quote — a real quotation accepted with character offsets
+0:29 Conflict — four sources, cross-source disagreement, no winner picked
+0:38 Receipt — accepted and struck arguments bound to a SHA-256 receipt
+0:45 Closing — "AI argues. Evidence decides."
+
+Reproduce it (Python 3.11+, standard library; the rules path needs no model or key):
+git clone https://github.com/guyuezheng33-ai/claim-autopsy
+cd claim-autopsy
+python -m unittest discover -s tests -t .
+python -m core.court --fixtures
+python -m core.audit final
+
+No-install demo (offline replay): https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html
+Visual walkthrough: https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html
+Repository: https://github.com/guyuezheng33-ai/claim-autopsy
+
+AI disclosure: the on-screen AI advocate is a local Qwen2.5 model on recorded runs; the verdict is
+issued by a deterministic Python judge, never by the model. This is a genuine screen recording with
+burned-in captions (no AI-generated footage or voiceover); no evidence number, quotation or verdict
+was generated by a model.
+
+Tags: claim autopsy, fact checking, citation verification, AI hallucination, LLM evaluation, hackathon, local-first, open source
+Visibility: Unlisted (not Private; Devpost reviewers need the link). This is a real product capture, so YouTube's altered/synthetic-content disclosure is normally not required; answer any platform prompt truthfully. Then open the link in a signed-out window and paste it into SUBMISSION.md section 14 and the Devpost Video field.
 ```
 
 ---
@@ -206,17 +264,18 @@ Current A40 external-operator count is **0**. This is the remaining Testing & Co
 the independent judge scored **16/20** partly because all six recorded sessions are `operator=self`.
 It does not change the 96/100 internal product score, but it is visible to a reviewer.
 
-Run one rehearsal first:
+Run one rehearsal first with the absolute interpreter from the top of this file (it walks the
+three claims with canned answers, prints the verdicts and writes no file):
 
 ```powershell
-python tools/run_external_session.py --rehearse
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/run_external_session.py --rehearse
 ```
 
 Then run 2–3 sessions with people who are not you. Each person gets the same three claims
-(refuted, supported, refused) and then three recorded answers: an outcome (one of four: used / discarded / re_prompted / no_opinion), one sentence why, and whether they would pay. No training and no scripts. Full protocol: `EXTERNAL_REVIEW.md`.
+(refuted, supported, refused) and then three recorded answers: an outcome (one of four: used / discarded / re_prompted / no_opinion), one sentence why, and whether they would pay. No training and no scripts. Full protocol: `EXTERNAL_REVIEW.md`. Run this in the same PowerShell window; it is interactive, so the reviewer talks and you type:
 
 ```powershell
-python tools/run_external_session.py --operator external-reviewer --channel screen-share
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/run_external_session.py --operator external-reviewer --channel screen-share --scenario paper
 ```
 
 What the reviewer does (12–15 min):
@@ -235,10 +294,17 @@ Copy-paste invite:
 Record what they actually did, including “discarded” or “re_prompted”. Then:
 
 ```powershell
-python tools/verify_sessions.py
-python tools/make_receipt.py final --bootstrap
-python tools/make_receipt.py final
-python -m core.audit final
+# 1) verify the recorded sessions (the A40 external count must rise from 0)
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/verify_sessions.py
+# 2) stage the new evidence/sessions/*.json files so the manifest tracks them
+& 'C:\Program Files\Git\cmd\git.exe' add evidence/sessions/
+# 3) re-mint on the no-Playwright interpreter so A38 stays the reproducible skip
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/make_receipt.py final --bootstrap
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' -m core.audit final
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/make_receipt.py final
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' -m core.audit final
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/check_manifest.py --write
+& 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe' tools/check_manifest.py
 ```
 
 If you skip this, do not claim external user testing. The submission currently says the sessions
@@ -269,7 +335,7 @@ Numbers to paste, exactly:
 | Court fixtures | 33/33 |
 | Batch fixtures | 6/6 |
 | Run receipt | 69 artefacts |
-| Final manifest | 203 files |
+| Final manifest | 204 files |
 
 Do not round these into larger claims. Do not describe the five-step rail as live; the free-form hosted trial is the live part only after the endpoint is deployed and answers.
 
@@ -277,19 +343,25 @@ Do not round these into larger claims. Do not describe the five-step rail as liv
 
 ## Step 7. Final pre-submit check (10 min)
 
+Run with the no-Playwright system Python so the committed receipt keeps the reproducible A38 skip:
+
 ```powershell
+python tools/normalize_eol.py --check
 python -m core.audit final
 python tools/check_manifest.py
+git status --short
 ```
 
-Expect `Result 48/48 all_pass=True` and `manifest rows verified, 0 problems`.
-
-Then, signed out:
+Expect `Result 48/48 all_pass=True` with A38 reading "no browser available (playwright_not_installed)", `manifest rows verified, 0 problems`, and an empty `git status --short` (commit any re-minted receipt/manifest/acceptance files first). Then push and, after the `deploy-pages` Actions run is green, open the page signed out:
 
 - repository opens and is public;
-- `/web/index.html` opens and all examples work;
-- video plays;
+- `/web/index.html` opens with the "Offline replay, not a fault" note first and the badge settling on `HOSTED API OFFLINE` (no JS error, no hang on the dead tunnel);
+- `?judge=1` five-step rail works and the 390px mobile view has no horizontal overflow;
+- `web/demo.html` plays the 57.4 s video and its poster loads;
+- the YouTube video plays (after the Step 4 upload);
 - Devpost page shows the repository, demo and video links;
 - no placeholder text remains in `SUBMISSION.md` section 14.
 
-Submit by **2026-12-09** to keep a day before the **2026-12-10** deadline.
+Target submit **Wed 2026-12-09 22:00 SGT** for a day of slack before the hard stop
+**2026-12-11 13:00 SGT** (**2026-12-10 US Eastern**; read the exact deadline Devpost shows in
+your own time zone on the submission page).
