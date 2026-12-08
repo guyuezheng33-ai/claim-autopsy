@@ -72,8 +72,8 @@ self-explaining; do not describe anything as live.
 
 ## 3. Upload the video and fill SUBMISSION §14 — P1, target Wed 2026-12-09 (the 2026-12-08 20:00 target passed)
 
-- Upload `evidence/demo_60s.mp4` (57.4 s, 1280×720) to YouTube, visibility **Unlisted**.
-- Title: `Claim Autopsy citation court — AI argues, evidence decides (57 s)`.
+- Upload `evidence/demo_60s.mp4` (58.5 s, 1920×1080, 30 fps, ~1.4 MB) to YouTube, visibility **Unlisted**.
+- Title: `Claim Autopsy citation court — AI argues, evidence decides (59 s)`.
 - Description: the upload kit in `USER_TODO.md` Step 4 (repo and `web/demo.html` links).
 - Open the link in a signed-out window; it must play without a login.
 - In `SUBMISSION.md` §14 replace the bullet that starts with **Devpost "Video" field — not

@@ -2,7 +2,7 @@
 
 Paste-ready English copy for the Devpost fields. Numbers match the current repository; do not replace them with rounder numbers.
 
-> **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` and click **See the verdict flip →** first: rules say `not_in_source`, a grounded AI bridge flips the same claim to `supported`, and removing the bridge flips it back. Then click **Next →** five times: a fabricated quotation is struck, a real recorded model mistake is struck, an exact quote is accepted, four sources disagree without a winner, and the receipt closes the loop. A 57.4 s captioned screen recording is at `evidence/demo_60s.mp4`.
+> **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` and click **See the verdict flip →** first: rules say `not_in_source`, a grounded AI bridge flips the same claim to `supported`, and removing the bridge flips it back. Then click **Next →** five times: a fabricated quotation is struck, a real recorded model mistake is struck, an exact quote is accepted, four sources disagree without a winner, and the receipt closes the loop. A 58.5 s 1080p captioned screen recording is at `evidence/demo_60s.mp4`.
 >
 > **Status, stated first:** the hosted Qwen2.5-3B endpoint is **not deployed**, so the public page is an offline replay. It says so in a note at the top, labels every AI result as a recording, and never shows `LIVE`. Live AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 1.96 GiB (2.10 GB) model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
 >
@@ -282,9 +282,9 @@ Python, `llama.cpp`, Qwen2.5-3B-Instruct-GGUF, HTML, CSS, JavaScript, SHA-256 co
 - Deployment: `.github/workflows/pages.yml` is a zero-build GitHub Actions workflow that publishes the repository root (entry `web/index.html`) to GitHub Pages on push to `main`; the page remains the labelled offline replay until a hosted endpoint is deployed.
 - Five-step judge mode: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1`
 - Shorter proof-only link: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?demo=struck`
-- Public visual walkthrough: `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` — embeds the 57.4s captioned MP4 and the five steps.
-- Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 57.4s, 1280×720, captioned, silent; five steps end on the struck-quote receipt.
-- **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (57 s)`, description and tags from `OWNER-TODO.md`, then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
+- Public visual walkthrough: `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` — embeds the 58.5s 1080p captioned MP4 and the five steps.
+- Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 58.5s, 1920×1080, 30 fps, captioned, silent; the five steps run trap → real mistake → accepted quote → four-source conflict → receipt, closing on a real receipt JSON card and a try-it CTA.
+- **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (59 s)`, description and tags from `OWNER-TODO.md`, then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
 - Recorded temporary-tunnel receipt (snapshot, not a live permanent URL): [`evidence/hosted_live.json`](evidence/hosted_live.json) — 204 CORS preflight, 18.9s trial, run `8b65d66160855ed5`, model `qwen2.5-3b-instruct-q4_k_m.gguf`.
 - Re-run the hosted check: `python tools/check_hosted_live.py`
 
@@ -373,7 +373,7 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 - [x] Public repository and license visible; public page opens without permission (offline replay, stated on the page)
 - [x] Explicit "run locally" instruction (top of this file, README, and the note on the page)
 - [ ] Hosted demo URL: endpoint not deployed (owner step, `OWNER-TODO.md`)
-- [x] Captioned screen recording: `evidence/demo_60s.mp4` (57.4 s), embedded in `web/demo.html`
+- [x] Captioned screen recording: `evidence/demo_60s.mp4` (58.5 s, 1080p), embedded in `web/demo.html`
 - [ ] Video on YouTube (unlisted) and URL pasted into section 14 and the Devpost video field (owner step)
 - [x] Screenshots: judge path, struck, real model mistake, supported, not-in-source, conflict, receipt
 - [x] Stack, models, datasets, open-source components and AI assistance; pre-existing vs event work (sections 13, 16, 17)

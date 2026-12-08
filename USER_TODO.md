@@ -3,7 +3,7 @@
 The dated owner checklist is `OWNER-TODO.md`; this file is the detailed how-to behind it.
 
 Freeze point: **2026-12-05**. This file lists only the steps that need your GitHub / hosting /
-screen / reviewer access. The local product and the 57.4-second captioned video are built and
+screen / reviewer access. The local product and the 58.5-second 1080p captioned video are built and
 verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 
 **Current state**
@@ -16,7 +16,7 @@ verified; the permanent hosted endpoint is the remaining deploy in Step 2.5.
 - hosted live → **not deployed yet**. The public page degrades to `HOSTED API OFFLINE`;
   `evidence/hosted_live.json` records the earlier temporary tunnel run (do not present it as a
   permanent URL). Step 2.5 turns this into a permanent endpoint.
-- video → `evidence/demo_60s.mp4`, 57.4 s, 1280×720, captioned; public URL still needs your upload
+- video → `evidence/demo_60s.mp4`, 58.5 s, 1920×1080, 30 fps, captioned; public URL still needs your upload
 - live 3B → recorded **15.8–25.4 s** per case on the 8 uplift cases (`evidence/ai_uplift.json`); the page shows four real stages instead of a blank spinner
 - 7B → **explicitly out of scope for this build**
 
@@ -209,8 +209,9 @@ restart `serve.py`. Do not use a GPU backend; this build is pinned to `-ngl 0`.
 
 ## Step 4. Share the encoded 60-second video (10–15 min, optional platform upload)
 
-The captioned screen recording is already built: `evidence/demo_60s.mp4` — 57.4 s, 1280×720,
-five judge-path steps, silent with burned-in captions. It ends on the struck-quote receipt.
+The captioned screen recording is already built: `evidence/demo_60s.mp4` — 58.5 s, 1920×1080,
+30 fps, five judge-path steps, silent with burned-in captions. It runs trap → real mistake →
+accepted quote → four-source conflict → receipt, closing on a real receipt JSON card and a CTA.
 It is also embedded in the public visual walkthrough: `web/demo.html` on Pages.
 
 For a native Devpost embed, upload to **Vimeo (free)** or **YouTube (unlisted)**. Devpost normally
@@ -222,19 +223,19 @@ Upload kit:
 
 ```text
 Title (64 chars; paste exactly):
-Claim Autopsy citation court — AI argues, evidence decides (57 s)
+Claim Autopsy citation court — AI argues, evidence decides (59 s)
 
-Description (paste into YouTube. The chapter times are approximate from a 5-second frame check;
-nudge them to the real cuts before publishing):
+Description (paste into YouTube. Chapter times match the rendered 30 fps cut; nudge only if you re-cut):
 A citation court for AI answers. The local Qwen model proposes prosecution and defence arguments;
 a deterministic judge checks every quotation character by character and strikes anything the source
-does not contain. Five steps in 57 seconds:
-0:00 Trap — a fabricated quotation is struck as quote_not_found
-0:13 Real mistake — a recorded 1.5B run is struck as side_mismatch
-0:23 Accepted quote — a real quotation accepted with character offsets
-0:29 Conflict — four sources, cross-source disagreement, no winner picked
-0:38 Receipt — accepted and struck arguments bound to a SHA-256 receipt
-0:45 Closing — "AI argues. Evidence decides."
+does not contain. Five steps in 58.5 seconds:
+0:00 Hook — "Your AI cites a source. Did it actually quote it?"
+0:09 Step 1 Trap — a fabricated quotation is struck as quote_not_found
+0:20 Step 2 Real mistake — a recorded 1.5B run is struck as side_mismatch
+0:27 Step 3 Accepted quote — a real quotation accepted with character offsets
+0:32 Step 4 Conflict — four sources, cross-source disagreement, no winner picked
+0:39 Step 5 Receipt — run id, source hash, span and strike reason, exportable
+0:49 Try it — no install, no API key; repo, Pages and reproduce command
 
 Reproduce it (Python 3.11+, standard library; the rules path needs no model or key):
 git clone https://github.com/guyuezheng33-ai/claim-autopsy
@@ -357,7 +358,7 @@ Expect `Result 48/48 all_pass=True` with A38 reading "no browser available (play
 - repository opens and is public;
 - `/web/index.html` opens with the "Offline replay, not a fault" note first and the badge settling on `HOSTED API OFFLINE` (no JS error, no hang on the dead tunnel);
 - `?judge=1` five-step rail works and the 390px mobile view has no horizontal overflow;
-- `web/demo.html` plays the 57.4 s video and its poster loads;
+- `web/demo.html` plays the 58.5 s 1080p video and its poster loads;
 - the YouTube video plays (after the Step 4 upload);
 - Devpost page shows the repository, demo and video links;
 - no placeholder text remains in `SUBMISSION.md` section 14.
