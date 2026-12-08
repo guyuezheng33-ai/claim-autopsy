@@ -1,6 +1,6 @@
 # Final manifest — what "final" means, and how to prove it later
 
-Freeze point: **2026-12-06** (project root `claim-autopsy/`). This file records the exact byte state
+Freeze point: **2026-12-08** (project root `claim-autopsy/`). This file records the exact byte state
 that passed the acceptance suite, so a later change is detectable instead of being a matter of memory.
 
 **Gate result at this freeze point** (generated from `evidence/acceptance_final.json`, never typed by
@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (d5cc933b33a5b204829cb3c77ca30afb) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (cee1ef2a1a1114cbd28603facdf211b3) that binds 69 artefacts by SHA-256,...
 A38  PASS no browser available (playwright_not_installed), so the rendered page was not exercised in this run; the No...
 A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -79,7 +79,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | .dockerignore | 463 | 82c87b1792faebf9 |
 | .gitattributes | 422 | da1bb58ff79db46d |
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
-| .gitignore | 160 | d6eb52a7b9d1ebc6 |
+| .gitignore | 168 | 5a37b7402100cfe8 |
 | ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
 | AUDIT.md | 21574 | ecbd25080194ef18 |
 | COMPETITION_SCORECARD_CN.md | 13783 | 897b26e67231dad5 |
@@ -95,7 +95,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
 | README.md | 32694 | c823aa79aefc8105 |
 | REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 42218 | 8ad7cb04da46fdad |
+| SUBMISSION.md | 42740 | 31b10b31adcfa0af |
 | USER_TODO.md | 13001 | 23592f7c15af4ddf |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
@@ -161,7 +161,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
-| evidence/acceptance_final.json | 15429 | 03a343324ac69fee |
+| evidence/acceptance_final.json | 15429 | 35c37d0d86d2309a |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -181,7 +181,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7993 | 4eca6f874af52436 |
+| evidence/run_receipt.json | 7992 | 11c9ddc0bc2e9269 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |

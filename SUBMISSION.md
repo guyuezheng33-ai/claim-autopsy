@@ -152,7 +152,7 @@ Fit and non-fit, stated plainly:
 - **Fits:** an inherited report whose sources you actually hold; you need a line-by-line trace of which conclusion rests on which passage, and a separate page for what nothing backs.
 - **Does not fit:** open-web fact-checking, judging whether the source itself is true, heavy paraphrase or non-English sources, or production-scale concurrent serving.
 
-This build has not run a third-party user study. The usefulness evidence here is the recorded fixtures, the Edge click-through and the offline/live timings above; no user-satisfaction or adoption score is claimed.
+This build has not run a third-party user study. The usefulness evidence here is the recorded fixtures, the front-end harness checks and the offline/live timings above; no user-satisfaction or adoption score is claimed.
 
 ## 7. How it was built
 
@@ -160,8 +160,8 @@ This build has not run a third-party user study. The usefulness evidence here is
 - **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 1.96 GiB (2.10 GB), CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
 - **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page is wired to the hosted Qwen2.5-3B endpoint (recorded/offline until it is deployed); on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
 - **Data:** 4 dossier fixtures, 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
-- **Testing:** 48 acceptance gates (not 48 unit tests), 19 unit tests, SHA-256 run receipts binding every code/data/UI artefact, a real Edge browser check of single-source and batch matcher modes, 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
-- **Continuous integration:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the 17 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
+- **Testing:** 48 acceptance gates (not 48 unit tests), 19 unit tests, SHA-256 run receipts binding every code/data/UI artefact, Edge click-through checks of single-source and batch matcher modes (`tools/browser_check.py`, requires Playwright with Edge; in the recorded final run no browser was installed, so gate A38 logged the skip and the Node harness A20 exercised the front-end functions), 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
+- **Continuous integration:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the 19 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
 
 ### Evidence map (every behavioural claim links to a checkable artifact)
 
@@ -170,11 +170,11 @@ This build has not run a third-party user study. The usefulness evidence here is
 | Dossier assembles mappings, an unsupported page and a disagreement page | [data/dossier_cases.json](data/dossier_cases.json), [tests/test_dossier.py](tests/test_dossier.py) | `python -m unittest discover -s tests -t .` |
 | A forged quotation cannot enter the verdict | Gate A46, [core/audit.py](core/audit.py), adversarial fixture | `python -m core.audit final` |
 | Each struck reason code is pinned to a fixed argument fixture | [data/court_cases.json](data/court_cases.json) `argument_cases` (`expected_code`: `quote_not_found`, `unknown_evidence`, `side_mismatch`, `population_mismatch`, `number_missing`, `relation_mismatch`, `quote_too_short`, `anchor_not_grounded`, `anchor_no_effect`); gate A46 re-checks the forged-quote and unknown-evidence paths | `python -m core.court --fixtures`; `python -m core.audit final` |
-| Multi-source dedup, conflict and the 8-source cap hold | [data/court_batch_cases.json](data/court_batch_cases.json), gate A47 | `python -m core.court --fixtures` |
+| Multi-source dedup, conflict and the 8-source cap hold | [data/court_batch_cases.json](data/court_batch_cases.json), gate A47 | `python -m core.audit final` (gate A47; `core.court --fixtures` runs the 33 court cases only) |
 | AI contributed only through the grounded bridge | [evidence/ai_uplift.json](evidence/ai_uplift.json), gate A48 | `python tools/run_ai_uplift.py --out uplift_check.json` (add `--live` with the local model; the default `--out` overwrites the recorded file) |
 | The public page explains itself when no AI endpoint answers | [tools/check_offline_page.py](tools/check_offline_page.py), Edge | `python tools/check_offline_page.py` |
-| External slice coverage and on-decision precision | [evidence/external_eval_v4.json](evidence/external_eval_v4.json), gates A24/A25 | `python tools/eval_external.py --split dev` |
-| The shipped page works in single and batch modes | [tools/browser_check.py](tools/browser_check.py), Edge click-through | `python tools/browser_check.py` |
+| External slice coverage and on-decision precision | [evidence/external_eval_v4.json](evidence/external_eval_v4.json), gates A35/A39 | `python tools/eval_external.py --split dev` |
+| The shipped page works in single and batch modes | [tools/browser_check.py](tools/browser_check.py), Edge click-through (requires Playwright + Edge; not exercised in the recorded final run — gate A38 logs the skip, Node harness A20 covers the front-end functions) | `python tools/browser_check.py` |
 | A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | [evidence/hosted_live.json](evidence/hosted_live.json) | `python tools/check_hosted_live.py` against the deployed endpoint |
 | Every shipped artifact is bound by hash | [evidence/run_receipt.json](evidence/run_receipt.json), 69 artefacts | `python tools/make_receipt.py final` |
 | External reviewer replay cannot be edited silently | [evidence/sessions/](evidence/sessions/), [tools/verify_sessions.py](tools/verify_sessions.py), gate A40 | `python tools/verify_sessions.py` |
@@ -198,7 +198,7 @@ Error and miss accounting, stated plainly:
 - **Missed / refused decisions:** inputs the kernel refused that the gold would have ruled on are not dressed up as errors. They show up here as low coverage and high refusal, not as a hidden recall number.
 - **Refusal hygiene:** the separate 93-item shipped corpus audit reports 0 false refusals and 0 illegal citations; that audit is on the shipped corpus, not on the external slice.
 
-Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.json`, gates A24/A25). The wrong-case review must match the wrong set in both directions (`data/error_review.json`, gate A41).
+Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.json`, gates A35/A39). The wrong-case review must match the wrong set in both directions (`data/error_review.json`, gate A41).
 
 ## 8. Testing, failure cases and limits
 
@@ -226,7 +226,7 @@ Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.
 | Shipped corpus | 112 evidence cards · 41 sources · 1,812 archived paragraphs | `evidence/cards_evidence.jsonl`, `evidence/paragraphs.jsonl` | gate A10, `python -m core.audit final` |
 | Corpus audit | 93 items: 41 refuted / 37 supported / 15 undetermined; 0 false refusals, 0 illegal citations | gate A11 | `python -m core.audit final` |
 | Golden set | 93 cases (10 negation cases), 12 paraphrase pairs | `data/golden_set.json` | gate A14 |
-| Behavioural fixtures | 33 court · 4 dossier · 6 batch · 12 citation | `data/court_cases.json`, `data/dossier_cases.json`, `data/court_batch_cases.json`, `data/citation_cases.json` | `python -m core.court --fixtures` |
+| Behavioural fixtures | 33 court · 4 dossier · 6 batch · 12 citation | `data/court_cases.json`, `data/dossier_cases.json`, `data/court_batch_cases.json`, `data/citation_cases.json` | `python -m core.court --fixtures` (33 court); `python -m core.audit final` (dossier, batch and citation gates) |
 | Held-out probes | 39, disjoint from the golden set | `data/guard_set.json` (`probes`) | gate A32 |
 | External dev slice | 840 claims; 11 decided, 10 correct, 1 wrong; precision-on-decided 0.909 | `evidence/external_eval_v4.json` | `python tools/eval_external.py --split dev` |
 | Live local 3B CPU | 15.8–25.4 s per case on the 8 uplift cases; slower advocate call 1.2–16.7 s (3B) and 0.6–6.3 s (1.5B) on the 6 court cases | `evidence/ai_uplift.json` (`latency_ms`), `evidence/court_live.json` (`model_meta`) | `python tools/run_ai_uplift.py --live --out <file>` with the local model |
@@ -352,7 +352,7 @@ Event window: 2026-11-05 to 2026-12-10 (Eastern Time). No other team's project o
 | Model and inference | Qwen2.5-3B/1.5B-Instruct GGUF weights (Apache-2.0), `llama.cpp` `llama-server` (MIT) | The advocate protocol in `core/llm.py` (strict JSON, one call per side, forced anchor completion, orientation repair), the local server lifecycle, the `-ngl 0` CPU pinning |
 | Judgment | — | The deterministic judge and strike codes (`core/court.py`), the anchor bridge and its grounding checks, multi-source triage (`core/court_batch.py`), the handoff pack (`core/dossier.py`) |
 | Data | Five public benchmark datasets (FEVER, HealthVer, AVeriTeC, PUBHEALTH, VitaminC); the public pages of the 41 cited sources; a MiniLM sentence-embedding model used once in the offline card-to-paragraph resolution | The 112 evidence cards, all fixtures (33 court, 6 batch, 4 dossier, 12 citation, 93 golden, 39 held-out probes, 8 uplift cases), the frozen samples, the label-conflict review |
-| Verification | Python standard library, Node.js, Playwright with Edge | The 48 acceptance gates, the SHA-256 run receipt and manifest, the browser checks, the session recorder |
+| Verification | Python standard library, Node.js, Playwright with Edge (optional, for the browser checks) | The 48 acceptance gates, the SHA-256 run receipt and manifest, the browser checks, the session recorder |
 | Interface | — | `web/` (dossier view, citation court, judge path, offline note), `serve.py` |
 
 The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the git history starts 2026-11-21. Versions v1–v3 of the legacy corpus checker (gates A1–A15, the first 54–66 cards) come before that log and are undated in the repository.
