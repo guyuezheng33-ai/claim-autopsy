@@ -1,0 +1,48 @@
+name: deploy-pages
+
+# Static hosting for the Claim Autopsy web app. There is deliberately NO build
+# step: web/index.html is a self-contained static page (data is injected by
+# tools/build_frontend.py before commit) and the only runtime calls are to an
+# optional hosted API. When no endpoint answers, the page degrades to a labelled
+# recorded/offline replay (see tools/check_offline_page.py).
+#
+# The uploaded artifact root is the repository root, not web/, for two reasons:
+#   1. the public URL is fixed at /claim-autopsy/web/index.html (every document
+#      and the YouTube kit link to that path);
+#   2. web/demo.html references ../evidence/demo_60s.mp4 and
+#      ../evidence/screenshots/01-judge-path.png, so web/ alone is not
+#      self-contained. Packaging the repo root keeps both relative paths valid.
+# The deploy job only publishes static files; it never installs Playwright or
+# runs the browser gates (those stay local, stdlib-only CI runs tests.yml).
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static site (repository root; entry is web/index.html)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

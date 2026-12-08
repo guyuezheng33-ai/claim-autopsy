@@ -78,6 +78,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | File | Bytes | SHA256 (first 16) |
 | .dockerignore | 463 | 82c87b1792faebf9 |
 | .gitattributes | 422 | da1bb58ff79db46d |
+| .github/workflows/pages.yml | 1715 | 83cad453b591dda0 |
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
 | .gitignore | 168 | 5a37b7402100cfe8 |
 | ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
