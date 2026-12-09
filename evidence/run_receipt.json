@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T16:50:51Z",
+  "generated_at": "2026-12-09T17:22:42Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "fcedefa8afac217c2ff8fe216d33322ff3932c3be7a7a2baaf419ab313727d14",
+  "stdout_sha256": "3c77f4f5ee5f0dea14aed053024a993bdce3460a3187d1a73a7596b50a964744",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -49,9 +49,9 @@
     "evidence/paragraphs.jsonl": "084ada8b292013747f433b4003ff88d6154749bdd68decc1e288931fc74b4881",
     "evidence/court_live.json": "2c0e6d63c2920e618f5e0035359865225edf2d5f03f558e47beec69fb197aaf1",
     "evidence/ai_uplift.json": "b153e186bf35424989c886286534e71bd8a03882fda2ae2cc4b268a721515d18",
-    "web/index.html": "e8cdbd03938d2e464e713748030217c65cfd7c2566a4652eca75a58668a91755",
+    "web/index.html": "7dbeeb45e335a89dfbef28fc0479cb0cfdb58f17155b5f07c8ea60ec0bfc3bf0",
     "web/demo.html": "cc76eea20ac08ab607339c71eeea8aadb17da58c31bb0eef7781ea50da0d7e0e",
-    "web/app.js": "6acabb7a0a25d01b469105cff2cfa1949f239c8e7719ed3be7ec3aa1e1658b5e",
+    "web/app.js": "ba1e824e0f69aa735c1d848f33f801bb0a08a10b44548232e2c6efcfa4b47752",
     "web/court.js": "d1976cb7e0ea7442ff5fb77516b936ddd6c49af05c43222d234bf01b159ea5ab",
     "web/court_replay.js": "989e2c890efc8ea8ae312dd8c3b7b1c5b956c32210a099098d04dbe85db8bdf6",
     "web/court_batch_replay.js": "7518b86559b14af340534456efa7a00e8f892954fb8b8aabe870ce25b22057c5",
@@ -91,5 +91,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "216528f99db3d758bac2b0f369b327cb"
+  "receipt_id": "1d70386f47a7f96961f219976a02b5d9"
 }

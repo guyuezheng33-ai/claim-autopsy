@@ -1310,6 +1310,67 @@ function render(r, mode){
   wireQueryChips();
 }
 
+// --- hosted API -> local render shape adapter (2026-12-10) ---
+// render() is written against the local JS kernel output: citations use
+// sid/src/snip/snap, the retrieve trace output is a string[], and the verdict
+// uses explain. The Python /api/analyze payload uses source_id/source_name/
+// snippet/snapshot, an object[] retrieve output and explanation. Normalize
+// before render so the hosted demo renders the same cards, snapshots and
+// anatomy as the offline page.
+function normalizeSnap(s){
+  if(!s || typeof s !== "object") return null;
+  return {
+    st: s.status || s.st || null,
+    d: s.fetched_at ? String(s.fetched_at).slice(0,10) : (s.d || s.status_text || ""),
+    p: (s.paragraph_index != null ? s.paragraph_index : s.p),
+    h: s.sha256 || s.h || null,
+    x: s.excerpt || s.x || null,
+    o: Array.isArray(s.char_offset) ? s.char_offset : (Array.isArray(s.o) ? s.o : null),
+    ph: s.page_sha256 || s.ph || null,
+    note: s.note || ""
+  };
+}
+function normalizeCitation(c){
+  if(!c || typeof c !== "object") return c;
+  const out = Object.assign({}, c);
+  out.sid = c.sid || c.source_id || null;
+  out.src = c.src || c.source_name || null;
+  out.snip = c.snip || c.snippet || null;
+  if(!out.snap && c.snapshot) out.snap = normalizeSnap(c.snapshot);
+  return out;
+}
+function normalizeTrace(trace){
+  return (trace || []).map(t => {
+    const out = Object.assign({}, t);
+    if(t && t.step === "retrieve" && Array.isArray(t.output)){
+      out.output = t.output.map(x => {
+        if(typeof x === "string") return x;
+        if(x && typeof x === "object"){
+          const id = x.card_id || x.id || "";
+          const score = (x.score != null ? x.score : x.s);
+          return id + (score != null && score !== "" ? ":" + Number(score).toFixed(2) : "");
+        }
+        return String(x);
+      });
+    }
+    return out;
+  });
+}
+function normalizeApiResult(r){
+  if(!r || typeof r !== "object") return r;
+  const out = Object.assign({}, r);
+  out.verdicts = (r.verdicts || []).map(v => {
+    const nv = Object.assign({}, v);
+    if(!nv.explain) nv.explain = v.explanation || v.reason || "";
+    nv.citations = (v.citations || []).map(normalizeCitation);
+    if(Array.isArray(v.near_miss)) nv.near_miss = v.near_miss.map(nm => Object.assign({}, nm));
+    return nv;
+  });
+  out.trace = normalizeTrace(r.trace);
+  return out;
+}
+if (typeof window !== "undefined") window.normalizeApiResult = normalizeApiResult;
+
 let API_OK = null;
 async function apiReady(){
   if (!LOCAL_SERVER) return false;
@@ -1365,7 +1426,7 @@ async function run(text){
   if (await apiReady()){
     try {
       const r = await fetch(API("/api/analyze"), {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text:text})});
-      if (r.ok){ result = await r.json(); mode = result.mode || "Online core"; }
+      if (r.ok){ result = normalizeApiResult(await r.json()); mode = result.mode || "Online core"; }
     } catch(e){ /* fall back explicitly, never silently */ }
   }
   if (!result){ result = analyze(text); mode = "Local deterministic core"; }
