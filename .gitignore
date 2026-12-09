@@ -12,10 +12,10 @@ evidence/ai_uplift.scratch.json
 .forge_lock/
 .kiro/
 
-# Owner-only internal docs: local operational manual / scoring / audit / internal plans, not published
+# Local-only working notes and drafts (never committed)
 USER_TODO.md
 OWNER-TODO.md
-COMPETITION_SCORECARD_CN.md
+*SCORECARD*.md
 AUDIT.md
-REFACTOR_PLAN_CN.md
-FIX-PLAN.md
+REFACTOR_PLAN*.md
+FIX-PLAN*.md
