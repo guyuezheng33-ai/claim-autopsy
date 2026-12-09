@@ -82,7 +82,7 @@ volume these teams actually face.
   support, refutation or `not_in_source` with the exact quoted span. Coverage is 100% by
   construction, and the measured question becomes precision on near-verbatim citations, not
   whether an unbounded proposition happens to be in a 112-card corpus.
-- **Verification is part of the product, not of the pitch.** 48 acceptance gates, a run receipt binding the green run to 69 artefacts by SHA-256, a second receipt binding the external evaluation to the sample files and the run that scored them, the shipped page clicked in a real browser on every run (including all three citation findings), an error review that must account for every wrong external decision, and an external benchmark that is a gate rather than a slide.
+- **Verification is part of the product, not of the pitch.** 48 acceptance gates, a run receipt binding the green run to 68 artefacts by SHA-256, a second receipt binding the external evaluation to the sample files and the run that scored them, the shipped page clicked in a real browser on every run (including all three citation findings), an error review that must account for every wrong external decision, and an external benchmark that is a gate rather than a slide.
 
 ## 4. What evidence exists today, and what is still missing
 

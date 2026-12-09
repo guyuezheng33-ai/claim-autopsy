@@ -37,7 +37,7 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (d5c95453a2affb3b3281c68979d8d249) that binds 68 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (b30aef73fb4dbfde0e2938e08e0ee9dc) that binds 68 artefacts by SHA-256,...
 A38  PASS no browser available (playwright_not_installed), so the rendered page was not exercised in this run; the No...
 A39  PASS the external table carries a receipt (6223c1b7d6e6db8f45ee766758034578): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
@@ -89,9 +89,9 @@ manifest is the only project file not listed in its own table — it cannot hash
 | EXTERNAL_REVIEW.md | 4352 | 3258083e7bc7a49c |
 | JUDGE_PATH.md | 6186 | c13ee9c424eefd03 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
-| PRODUCT.md | 12749 | 6f0ef8c767774f20 |
+| PRODUCT.md | 12749 | 5bf53471919004ac |
 | README.md | 32741 | ab9f292153aa7114 |
-| SUBMISSION.md | 44494 | b97723a5ee7dde61 |
+| SUBMISSION.md | 44494 | 56d2794972a52a5d |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
 | core/audit.py | 136815 | d01310c8e5650cc4 |
@@ -156,7 +156,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
 | evidence/DATA_STATUS.md | 28401 | 7264516a2e0e6b7a |
-| evidence/acceptance_final.json | 15429 | 53fd45da859a67fa |
+| evidence/acceptance_final.json | 15429 | dbbabc14b2b8875d |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
@@ -176,7 +176,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7836 | 243085f7a8d6c2bf |
+| evidence/run_receipt.json | 7836 | af1450bdc7020793 |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |

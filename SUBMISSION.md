@@ -176,7 +176,7 @@ This build has not run a third-party user study. The usefulness evidence here is
 | External slice coverage and on-decision precision | [evidence/external_eval_v4.json](evidence/external_eval_v4.json), gates A35/A39 | `python tools/eval_external.py --split dev` |
 | The shipped page works in single and batch modes | [tools/browser_check.py](tools/browser_check.py), Edge click-through (requires Playwright + Edge; not exercised in the recorded final run — gate A38 logs the skip, Node harness A20 covers the front-end functions) | `python tools/browser_check.py` |
 | A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | [evidence/hosted_live.json](evidence/hosted_live.json) | `python tools/check_hosted_live.py` against the deployed endpoint |
-| Every shipped artifact is bound by hash | [evidence/run_receipt.json](evidence/run_receipt.json), 69 artefacts | `python tools/make_receipt.py final` |
+| Every shipped artifact is bound by hash | [evidence/run_receipt.json](evidence/run_receipt.json), 68 artefacts | `python tools/make_receipt.py final` |
 | External reviewer replay cannot be edited silently | [evidence/sessions/](evidence/sessions/), [tools/verify_sessions.py](tools/verify_sessions.py), gate A40 | `python tools/verify_sessions.py` |
 
 ### Measured precision on the decided external slice
@@ -333,8 +333,8 @@ Numbers used in the Devpost form:
 | Court fixtures | 33/33 |
 | Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
-| Run receipt | 69 artefacts |
-| Final manifest | 0 problems; 204 files |
+| Run receipt | 68 artefacts |
+| Final manifest | 0 problems; 198 files |
 
 The free-form page is wired to the hosted 3B endpoint once it is deployed; until then it is
 recorded/offline. The five-step rail is a labelled recording. Do not describe the five-step rail
