@@ -23,7 +23,7 @@ It works only on the text in front of you. It does not browse the open web, and 
 
 ![Handoff dossier: report conclusions on the left, each lined up with its source passage; unsupported lines and source disagreements listed below](evidence/screenshots/20-court-landing.png)
 
-58.5-second 1080p captioned walkthrough: [`web/demo.html`](web/demo.html) (embeds [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4)).
+58.5-second 1080p captioned, narrated walkthrough (synthesized TTS voiceover): [`web/demo.html`](web/demo.html) (embeds [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4)).
 
 ## What a user gets
 
@@ -92,7 +92,7 @@ The dossier's matching layer is preserved as a legacy citation court behind the 
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1`
 
-Public 58.5-second 1080p visual walkthrough (embeds the captioned MP4): `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html`
+Public 58.5-second 1080p visual walkthrough (embeds the captioned, narrated MP4): `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html`
 
 The hosted trial is wired to call Qwen2.5-3B on CPU; the permanent endpoint is not deployed
 yet, so the public page shows `HOSTED API OFFLINE` rather than falling back silently.

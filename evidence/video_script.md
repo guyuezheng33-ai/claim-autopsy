@@ -1,5 +1,10 @@
 # Claim Autopsy - 60-second screen-recording script
 
+> **Superseded (2026-12-09):** this is the early six-shot live-recording script. The shipped
+> `evidence/demo_60s.mp4` is the final 58.5 s, 10-shot 1080p cut with burned-in captions and a
+> synthesized English TTS narration (disclosed in `SUBMISSION.md` section 17). Keep this file as
+> the historical shot plan; the authoritative timeline is the rendered video and `web/demo.html`.
+
 No presenter needed. Record the browser window only, 1920x1080, at about 110% zoom.
 Six shots, six voiceover lines. Total about 60 seconds.
 
