@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T08:51:51Z",
+  "generated_at": "2026-12-09T09:43:40Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "78d668268ec05bc9fda0f8972f80cbac969dc68c65901c712e15acd786fb4c5c",
+  "stdout_sha256": "bef9800baaa112bc9866a1f384d55f1a24c9d463731dcd2c2aa105e0c3300a7a",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -56,7 +56,7 @@
     "web/court_replay.js": "989e2c890efc8ea8ae312dd8c3b7b1c5b956c32210a099098d04dbe85db8bdf6",
     "web/court_batch_replay.js": "7518b86559b14af340534456efa7a00e8f892954fb8b8aabe870ce25b22057c5",
     "tools/js_ui_verify.js": "6b75ab192f279c824b68f115c1ab50aac1ef7e6de50ef5e585d6876906de6d2a",
-    "tools/browser_check.py": "aedd23f82f17aba97612bda7bade4b23a02cbf98fb0956c4196ee0504998aac5",
+    "tools/browser_check.py": "f434065244d57245ce790539ed06f518316aff315054cac6ba4895c2a7326cdc",
     "tools/browser_check_live.py": "d11efc2dbb7618b08bdf34abca62d56b82ed8623911c0b144ad7268c4dbe2eff",
     "tools/make_court_screenshots.py": "75d1b44b3bea874a200dc43fe275d2cc0fcff6046722653f09f4cf526fc7f33a",
     "tools/get_model.py": "93b710f59079d9b8721b53359a8ca3848547d8402adfc30eec075d88d113cf50",
@@ -91,5 +91,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "b30aef73fb4dbfde0e2938e08e0ee9dc"
+  "receipt_id": "6b56609e2990d4b99333ba0baad6ceea"
 }

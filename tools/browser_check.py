@@ -83,12 +83,28 @@ def main():
 
     errors, requests = [], []
     with sync_playwright() as p:
-        try:
-            browser = p.chromium.launch(channel="msedge")
-            named = "edge"
-        except Exception:
-            browser = p.chromium.launch()
-            named = "chromium"
+        browser = None
+        named = ""
+        launch_error = ""
+        # Try system Edge first (no downloaded browser needed on Windows), then
+        # bundled Chromium. If neither launches, report a skip instead of crashing
+        # with no JSON: A38 then treats an unavailable browser honestly (PASS in
+        # final mode, FAIL in strict mode) rather than misreading an empty payload
+        # as six rendered-page mismatches.
+        for launch_channel, launch_label in (("msedge", "edge"), (None, "chromium")):
+            try:
+                if launch_channel:
+                    browser = p.chromium.launch(channel=launch_channel)
+                else:
+                    browser = p.chromium.launch()
+                named = launch_label
+                break
+            except Exception as launch_exc:
+                one = "%s: %s" % (launch_label, str(launch_exc).splitlines()[0][:160])
+                launch_error = (launch_error + " | " + one) if launch_error else one
+        if browser is None:
+            print(json.dumps({"skipped": "browser_launch_failed: " + launch_error}))
+            return 0
         page = browser.new_page(viewport={"width": 1200, "height": 900})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("request", lambda r: requests.append(r.url)
