@@ -4,7 +4,7 @@ Paste-ready English copy for the Devpost fields. Numbers match the current repos
 
 > **Reviewer shortcut:** open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` and click **See the verdict flip →** first: rules say `not_in_source`, a grounded AI bridge flips the same claim to `supported`, and removing the bridge flips it back. Then click **Next →** five times: a fabricated quotation is struck, a real recorded model mistake is struck, an exact quote is accepted, four sources disagree without a winner, and the receipt closes the loop. A 58.5 s 1080p captioned screen recording is at `evidence/demo_60s.mp4`.
 >
-> **Status, stated first:** the hosted Qwen2.5-3B endpoint is **not deployed**, so the public page is an offline replay. It says so in a note at the top, labels every AI result as a recording, and never shows `LIVE`. Live AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 1.96 GiB (2.10 GB) model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
+> **Status, stated first (updated 2026-12-10):** a permanent **rules-only hosted service is live on Cloud Run** at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` — the full UI plus the same deterministic evidence / citation / court / dossier API over the public internet. Public verification on 2026-12-10: `/api/health` returns `hosted:true`, `model_live:false`, `gates 48/48 all_pass:true`; the root page returns HTTP 200; a live `POST /api/analyze` returns the correct `refuted` (WHO flu-vaccine claim) and `undetermined` (scope-guarded coffee claim) verdicts. The image intentionally ships **no model weights**, so the hosted AI panel is not a live 3B call — `model_live:false` is the honest rules-only state, not a fault. The **Qwen2.5-3B hosted endpoint is still not deployed**; the GitHub Pages judge track (`.../web/index.html?judge=1`) remains an offline replay with labelled recordings and never shows `LIVE`. Live 3B AI on your own text runs locally: `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py` (rules-only until the 1.96 GiB (2.10 GB) model and llama.cpp are present). `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9 s), not a current endpoint.
 >
 > **Re-run it yourself (no model, no key):** `python -m unittest discover -s tests -t .` (19 tests) · `python -m core.court --fixtures` (33/33) · `python -m core.audit final` (48/48).
 >
@@ -175,7 +175,7 @@ This build has not run a third-party user study. The usefulness evidence here is
 | The public page explains itself when no AI endpoint answers | [tools/check_offline_page.py](tools/check_offline_page.py), Edge | `python tools/check_offline_page.py` |
 | External slice coverage and on-decision precision | [evidence/external_eval_v4.json](evidence/external_eval_v4.json), gates A35/A39 | `python tools/eval_external.py --split dev` |
 | The shipped page works in single and batch modes | [tools/browser_check.py](tools/browser_check.py), Edge click-through (requires Playwright + Edge; not exercised in the recorded final run — gate A38 logs the skip (including browser_launch_failed when a browser cannot start), Node harness A20 covers the front-end functions) | `python tools/browser_check.py` |
-| A recorded temporary-tunnel 3B trial (snapshot; permanent endpoint pending) | [evidence/hosted_live.json](evidence/hosted_live.json) | `python tools/check_hosted_live.py` against the deployed endpoint |
+| A recorded temporary-tunnel 3B trial (historical snapshot; the permanent **rules-only** Cloud Run endpoint is live, the 3B endpoint is not) | [evidence/hosted_live.json](evidence/hosted_live.json) | `python tools/check_hosted_live.py` against a future **model-live** endpoint — it requires `model_live:true` + the named 3B, so it does not pass on the rules-only Cloud Run service |
 | Every shipped artifact is bound by hash | [evidence/run_receipt.json](evidence/run_receipt.json), 68 artefacts | `python tools/make_receipt.py final` |
 | External reviewer replay cannot be edited silently | [evidence/sessions/](evidence/sessions/), [tools/verify_sessions.py](tools/verify_sessions.py), gate A40 | `python tools/verify_sessions.py` |
 
@@ -231,7 +231,7 @@ Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.
 | External dev slice | 840 claims; 11 decided, 10 correct, 1 wrong; precision-on-decided 0.909 | `evidence/external_eval_v4.json` | `python tools/eval_external.py --split dev` |
 | Live local 3B CPU | 15.8–25.4 s per case on the 8 uplift cases; slower advocate call 1.2–16.7 s (3B) and 0.6–6.3 s (1.5B) on the 6 court cases | `evidence/ai_uplift.json` (`latency_ms`), `evidence/court_live.json` (`model_meta`) | `python tools/run_ai_uplift.py --live --out <file>` with the local model |
 
-The 18.9s hosted black-box trial in `evidence/hosted_live.json` is a recorded snapshot only; the permanent hosted endpoint is still pending owner deploy, and that snapshot must not be quoted as a live current endpoint.
+The 18.9s hosted black-box trial in `evidence/hosted_live.json` is a recorded snapshot only (2026-11-22 temporary tunnel) and must not be quoted as a live current endpoint. A permanent **rules-only** Cloud Run service has been live since 2026-12-10 at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` (verified `/api/health` 48/48 and `/api/analyze`); the **3B model endpoint remains undeployed**, so `check_hosted_live.py` (which requires `model_live:true`) does not apply to the rules-only service.
 
 Testing commands:
 
@@ -257,7 +257,7 @@ python tools/make_receipt.py final
 - The judge is genuinely independent: a model that says `supported` cannot make the verdict `supported` unless the quotation passes every check.
 - The product has a zero-model fallback that is still useful and still honest.
 - A real local model runs the citation court on CPU, with no key and no network.
-- The page keeps the full hosted-client path (`/api/analyze`, `/api/trial_stream`, CORS and a `?api=` override), but the shipped default base is empty because no permanent endpoint is deployed; until one is configured it runs the deterministic kernel in the browser and degrades to labelled recorded mode. The five-step rail stays a labelled recording. A `file://` copy is recorded and says so.
+- The page keeps the full hosted-client path (`/api/analyze`, `/api/trial_stream`, CORS and a `?api=` override). A permanent **rules-only** Cloud Run endpoint is live (`https://claim-autopsy-503152003830.asia-southeast1.run.app/`, 2026-12-10) and serves the same deterministic API plus the full UI; the GitHub Pages static build keeps an empty default base, so it runs the in-browser kernel and labelled recorded mode. The five-step rail stays a labelled recording. A `file://` copy is recorded and says so. The 3B model endpoint is not hosted.
 - 33/33 court fixtures, 4/4 dossier fixtures, 6/6 batch fixtures, 8/8 fixed-anchor uplift cases, 8/8 live 3B uplift cases, 8/8 anchor-causal control, 48 gates, full-artefact SHA-256 receipt.
 
 ## 11. What we learned
@@ -269,7 +269,7 @@ The interesting part of an inherited-report handoff is not generating an answer;
 - Multi-source dossiers and cross-source conflicts shipped; the next step is N claims × N sources rather than one claim × N sources.
 - A concurrency queue and response cache, so multiple dossiers can be served without weakening the content-addressed, replayable receipt.
 - Better paraphrase recall on the measured 3B path. 7B is explicitly out of scope for this build; a larger model is not assumed to improve the product score.
-- A permanent hosted endpoint runs the same 3B CPU model behind a scale-to-zero container; the next step is a measured cold-start budget on free CPU.
+- The permanent **rules-only** endpoint is now live on Cloud Run (scale-to-zero, `min-instances 0`); the remaining hosted step is the heavier 3B CPU image (`deploy/cloudrun/Dockerfile`, ~2 GB GGUF, 8 GiB, 1–3 min cold start) behind the same scale-to-zero pattern, with a measured cold-start budget on free CPU.
 
 ## 13. Built with
 
@@ -278,15 +278,16 @@ Python, `llama.cpp`, Qwen2.5-3B-Instruct-GGUF, HTML, CSS, JavaScript, SHA-256 co
 ## 14. Try it
 
 - Repository: `https://github.com/guyuezheng33-ai/claim-autopsy`
-- Public page: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html` — offline replay until the hosted endpoint is deployed; the note at the top of the page says so and gives the local command.
-- Deployment: `.github/workflows/pages.yml` is a zero-build GitHub Actions workflow that publishes the repository root (entry `web/index.html`) to GitHub Pages on push to `main`; the page remains the labelled offline replay until a hosted endpoint is deployed.
+- Public page (GitHub Pages, static judge track): `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1` — labelled offline replay / in-browser deterministic kernel; the note at the top of the page says so and gives the local command.
+- **Live hosted demo (Cloud Run, rules-only):** `https://claim-autopsy-503152003830.asia-southeast1.run.app/` — full UI plus the same deterministic API over the public internet (`/api/health` 48/48, `model_live:false`; no hosted 3B model). This is the Devpost Demo URL.
+- Deployment: `.github/workflows/pages.yml` is a zero-build GitHub Actions workflow that publishes the repository root (entry `web/index.html`) to GitHub Pages on push to `main`; the Pages build remains the labelled offline replay. The permanent Cloud Run service is deployed separately from the repository-root `Dockerfile` (`gcloud run deploy claim-autopsy --source . --region asia-southeast1 --allow-unauthenticated --port 8080 --memory 512Mi --cpu 1 --concurrency 40 --min-instances 0 --max-instances 3`), a rules-only image with no model weights.
 - Five-step judge mode: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?judge=1`
 - Shorter proof-only link: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?demo=struck`
 - Public visual walkthrough: `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` — embeds the 58.5s 1080p captioned MP4 and the five steps.
 - Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 58.5s, 1920×1080, 30 fps, burned-in captions with a synthesized English TTS narration (not a human voiceover); the five steps run trap → real mistake → accepted quote → four-source conflict → receipt, closing on a real receipt JSON card and a try-it CTA.
 - **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (59 s)`, with the prepared description, chapter list and tags (the AI-disclosure wording is the one in section 17), then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
 - Recorded temporary-tunnel receipt (snapshot, not a live permanent URL): [`evidence/hosted_live.json`](evidence/hosted_live.json) — 204 CORS preflight, 18.9s trial, run `8b65d66160855ed5`, model `qwen2.5-3b-instruct-q4_k_m.gguf`.
-- Re-run the hosted check against a current endpoint: `python tools/check_hosted_live.py --base https://<your-service>.run.app --write` (or set `CLAIM_HOSTED_API`). The hard-coded temporary-tunnel host was removed from the page default and this tool on 2026-12-09: that quick-tunnel domain died after the 2026-11-22 snapshot above, so the shipped page now defaults to the offline kernel with no dead request; the online path stays available through `?api=` or a future permanent URL.
+- The hard-coded temporary-tunnel host was removed from the page default and this tool on 2026-12-09: that quick-tunnel domain died after the 2026-11-22 snapshot above, so the shipped Pages page defaults to the offline kernel with no dead request; the online path stays available through `?api=` or the live Cloud Run endpoint above. `python tools/check_hosted_live.py --base https://<model-live-service>.run.app --write` (or `CLAIM_HOSTED_API`) is reserved for a future **model-live 3B** deployment: it requires `model_live:true` and the named 3B model, so it intentionally does not pass against the current rules-only Cloud Run service — verify that one with `/api/health` plus `/api/analyze` instead.
 
 The hosted page does not hide the free-form form. The judge-mode link hides it for a stable five-step rail: trap, real model mistake, accepted quote, four-source conflict, receipt. In judge mode the top-right link becomes **Test your own claim** and returns to the free-form form. The page labels the fixture, the recorded 1.5B run and the recorded 3B snapshot separately.
 
@@ -316,8 +317,8 @@ python serve.py
 
 No API key is required for the local path. `python tools/get_model.py` downloads the 1.96 GiB (2.10 GB)
 model once; without it `python serve.py` runs rules-only and the page says so. If the judge
-prefers not to run Python, the public page shows the labelled rail and recorded fixtures; the
-hosted-client code path is present but no permanent endpoint is deployed yet, and the note at the top of the page says so.
+prefers not to run Python, the GitHub Pages page shows the labelled rail and recorded fixtures; the
+permanent rules-only Cloud Run endpoint is live at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` (no hosted 3B model), and the note at the top of the Pages page says so.
 A `file://` copy stays in labelled recorded mode. `?judge=1` is the five-step rail.
 
 Numbers used in the Devpost form:
@@ -336,10 +337,12 @@ Numbers used in the Devpost form:
 | Run receipt | 68 artefacts |
 | Final manifest | 0 problems; 199 files |
 
-The free-form page keeps the hosted-client code path but ships with an empty default base until a
-permanent endpoint is deployed; until then it runs the deterministic kernel in the browser and
-shows recorded/offline mode. The five-step rail is a labelled recording. Do not describe the
-five-step rail as a live model call.
+The GitHub Pages free-form page keeps the hosted-client code path but ships with an empty default
+base, so it runs the deterministic kernel in the browser and shows recorded/offline mode; the
+separate Cloud Run service at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` serves
+the same deterministic API and full UI live (rules-only, `model_live:false`). The five-step rail is
+a labelled recording. Do not describe the five-step rail as a live model call, and do not describe
+the rules-only Cloud Run service as a hosted 3B model.
 
 ## 15. Team
 
@@ -363,7 +366,7 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 
 - **AI inside the product:** Qwen2.5-3B-Instruct (local GGUF via `llama.cpp`) proposes prosecution and defence arguments in the citation court and a bounded grounded bridge in the handoff pack; it never writes a verdict.
 - **AI used to build the product:** AI coding assistants were used for code, refactoring, test scaffolding and documentation drafts. Before 2026-12-05 the author used the **Kiro IDE agent** and **WorkBuddy**; the 2026-12-05 consistency audit was also carried out with the Kiro IDE agent.
-- **Pre-submission wrap-up (2026-12-08; final consistency pass 2026-12-09):** a Doubao coding assistant helped with final packaging — the zero-build GitHub Pages workflow, documentation consistency fixes, the SHA-256 receipt/manifest re-mint, a clean-machine reproduction that found and fixed a cross-platform browser-launch failure in `tools/browser_check.py` (gate A38 now skips honestly as `browser_launch_failed` instead of reporting false mismatches), and draft upload/review/submission materials. Every claim was re-verified by local commands on the author's machine and on a clean Linux/Python 3.12/Node 22 clone (48/48 acceptance gates, 19 unit tests, 33/33 court fixtures, 0 manifest problems). Under the author's explicit authorization the assistant ran local `git commit`/`git push` to the author's own public repository; it did not upload the video, submit the Devpost form, send mail, record an external reviewer session, or deploy a hosted endpoint — those account-bound actions remain the author's own. The product design, judge, kernel, fixtures and data remain the author's work described in section 15.
+- **Pre-submission wrap-up (2026-12-08; final consistency pass 2026-12-09):** a Doubao coding assistant helped with final packaging — the zero-build GitHub Pages workflow, documentation consistency fixes, the SHA-256 receipt/manifest re-mint, a clean-machine reproduction that found and fixed a cross-platform browser-launch failure in `tools/browser_check.py` (gate A38 now skips honestly as `browser_launch_failed` instead of reporting false mismatches), and draft upload/review/submission materials. Every claim was re-verified by local commands on the author's machine and on a clean Linux/Python 3.12/Node 22 clone (48/48 acceptance gates, 19 unit tests, 33/33 court fixtures, 0 manifest problems). Under the author's explicit authorization the assistant ran local `git commit`/`git push` to the author's own public repository. On 2026-12-10, after the author personally completed the Google account sign-in and linked the project to the author's own billing account, the assistant ran the `gcloud` commands that created the `claim-autopsy-2026` project, enabled the APIs and deployed the **rules-only** Cloud Run service (`https://claim-autopsy-503152003830.asia-southeast1.run.app/`); the Google account login and billing relationship are the author's own account-bound actions, and the assistant did not upload the video, submit the Devpost form, send mail, or record an external reviewer session. The 3B model endpoint was not deployed. The product design, judge, kernel, fixtures and data remain the author's work described in section 15.
 - **AI-generated assets:** the Devpost cover image (`evidence/screenshots/00-devpost-cover.jpg`) is an AI-generated design asset and is labelled as such; it is not a product screenshot.
 - **AI-generated audio (added 2026-12-09):** the demo video (`evidence/demo_60s.mp4`) is a genuine screen recording of real local runs, captured and cut with automated tooling; its English narration is synthesized text-to-speech (a Microsoft neural voice via the open-source `edge-tts` tool), not a human voiceover. Every evidence number, quotation, run id, source hash and verdict shown comes from a real run or the deterministic judge; the narration only describes them.
 - **Not generated by a model:** no evidence number, quotation, benchmark label or fixture expectation. Every behavioural claim in this submission is backed by a local command, a fixture, a browser run or a SHA-256 receipt.
@@ -374,7 +377,7 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 - [x] The AI shown: model, role, representative input and output (sections 5–6)
 - [x] Public repository and license visible; public page opens without permission (offline replay, stated on the page)
 - [x] Explicit "run locally" instruction (top of this file, README, and the note on the page)
-- [ ] Hosted demo URL: endpoint not deployed (owner-side deploy step; the public static offline replay at `/web/index.html` is the current demo)
+- [x] Hosted demo URL: `https://claim-autopsy-503152003830.asia-southeast1.run.app/` — permanent **rules-only** Cloud Run service (verified `/api/health` 48/48 + `/api/analyze` on 2026-12-10; no hosted 3B model); the static offline replay at `/web/index.html?judge=1` remains the judge rail. The 3B model endpoint is still not deployed.
 - [x] Captioned screen recording: `evidence/demo_60s.mp4` (58.5 s, 1080p), embedded in `web/demo.html`
 - [ ] Video on YouTube (unlisted) and URL pasted into section 14 and the Devpost video field (owner step)
 - [x] Screenshots: judge path, struck, real model mistake, supported, not-in-source, conflict, receipt

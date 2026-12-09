@@ -10,7 +10,7 @@ It works only on the text in front of you. It does not browse the open web, and 
 
 ## Read this first: status, three checks, one failure case
 
-- **Public page status (2026-12-05):** the hosted Qwen2.5-3B endpoint is **not deployed**. The public page is an offline replay and says so in a note at the top: every AI result there is a labelled recording of a real earlier run, and nothing is labelled live. Live AI runs on your machine:
+- **Live hosted demo (2026-12-10):** a permanent **rules-only** service is live on Cloud Run at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` — the full UI plus the same deterministic API over the public internet (`/api/health` 48/48, `model_live:false`; no hosted 3B model). The **Qwen2.5-3B endpoint is still not deployed**, and the GitHub Pages page (`.../web/index.html?judge=1`) remains an offline replay that says so in a top note: every AI result there is a labelled recording of a real earlier run, and nothing is labelled live. Live 3B AI runs on your machine:
   `git clone https://github.com/guyuezheng33-ai/claim-autopsy && cd claim-autopsy && python serve.py`, then open `http://127.0.0.1:8765`. That is rules-only until the local model (`python tools/get_model.py`, 1.96 GiB / 2.10 GB) and llama.cpp's `llama-server` are present.
 - **Where the AI is:** in the citation court (`/api/trial`, `/api/trial_stream`, `/api/trial_multi`) a local Qwen model argues prosecution and defence, and a deterministic judge strikes every quotation the source does not contain. The handoff dossier pack (`/api/dossier`) uses the same model for a **bounded bridge** when one is reachable: at most one source per conclusion and two conclusions per pack. Rules still decide everything else, and the pack labels which conclusions were re-checked. Without a model it stays rules-only and says so.
 - **The verdict flip, zero install:** on the public page, **See the verdict flip →** replays a recorded 3B run on eight fixed synonym cases: rules return `not_in_source`, a grounded anchor bridge returns `supported`, and removing the bridge returns `not_in_source` again. Same claim, same source, same judge — only the grounded bridge changes.
@@ -52,9 +52,11 @@ Where this sits next to existing verification approaches — open-domain FEVER-s
 
 ## Quick start
 
-**Zero-install review (no clone, no model, no key):** open the public Pages page. While the hosted endpoint is not deployed it is an offline replay: the preloaded dossier, the five-step judge path (`?judge=1`) and the recorded court runs are all labelled recordings, and **Build dossier** on new text says that the text was not run. The in-page **Check against a source I paste** mode runs the rules-only kernel on your own text in the browser.
+**Zero-install review (no clone, no model, no key):** open the **live Cloud Run demo** `https://claim-autopsy-503152003830.asia-southeast1.run.app/` for the full app backed by the same deterministic API (rules-only, no hosted 3B model), or open the public Pages page for the offline judge track. On Pages the preloaded dossier, the five-step judge path (`?judge=1`) and the recorded court runs are all labelled recordings, and **Build dossier** on new text says that the text was not run; the in-page **Check against a source I paste** mode runs the rules-only kernel on your own text in the browser.
 
-`https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
+Live Cloud Run demo (rules-only, full app + API): `https://claim-autopsy-503152003830.asia-southeast1.run.app/`
+
+Offline Pages judge track: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
 **Local run (optional):** the runtime is Python standard library only. The 1.96 GiB (2.10 GB) local model is **optional** — without it the dossier still assembles from rules alone and says so on the page; you do not need to download anything to review the kernel, fixtures or UI.
 
@@ -70,7 +72,7 @@ python serve.py
 
 `serve.py` finds the model in `%LOCALAPPDATA%\claim-autopsy\models` or `models/`, starts `llama-server` on loopback, and waits for it. The model runs on CPU with `-ngl 0`; no API key and no outbound request are required. Recorded 3B latency on the build machine's CPU: 15.8–25.4 s per case on the 8 live uplift cases (`evidence/ai_uplift.json`, `latency_ms`); on the 6 recorded court cases the slower of the two parallel advocate calls took 1.2–16.7 s with 3B and 0.6–6.3 s with the 1.5B profile (`evidence/court_live.json`, `model_meta`). The live page streams real stage updates (`/api/trial_stream`) so the wait shows rules triage, evidence packaging, AI advocacy and judge verification instead of a blank spinner.
 
-You can also open `web/index.html` directly. It works without a server and without a model, but the matching panels are **recordings**: the default dossier is frozen in `web/dossier_replay.js`, and the legacy matcher panel replays a real local Qwen run from `web/court_replay.js`, each labelled `RECORDED LIVE AI RUN`. The public GitHub Pages page is wired to a hosted Qwen2.5-3B endpoint; until that endpoint is deployed it stays in recorded/offline mode, so arbitrary pasted text cannot be tested live yet. Only `/api/status` + a real trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
+You can also open `web/index.html` directly. It works without a server and without a model, but the matching panels are **recordings**: the default dossier is frozen in `web/dossier_replay.js`, and the legacy matcher panel replays a real local Qwen run from `web/court_replay.js`, each labelled `RECORDED LIVE AI RUN`. The GitHub Pages page keeps an empty default API base, so its AI panels stay in recorded/offline mode; the separate Cloud Run service at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` serves the same deterministic API live (rules-only, `model_live:false`, no hosted 3B). Only `/api/status` + a real model-live trial receipt can produce `HOSTED LIVE · 3B` and `LIVE AI · JUDGE VERIFIED`.
 
 For the fastest zero-install review, open `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`, check the preloaded dossier, or paste a conclusion and source into the legacy matcher panel. For a stable five-step read, use `web/index.html?judge=1`: matcher mode hides the free-form form, starts on step 1, and gives a five-step rail. Step 1 is an adversarial fabricated quotation struck as `quote_not_found`; step 2 is a real recorded 1.5B mistake (`side_mismatch`); the last step pulses the receipt actions. The shorter `web/index.html?demo=struck` link preloads only the proof.
 
@@ -84,7 +86,7 @@ LLM_API_KEY=... python serve.py
 
 ## Background matcher walkthrough (legacy citation court)
 
-The dossier's matching layer is preserved as a legacy citation court behind the **Citation audit (legacy)** toggle. It is the part of the product where the model runs. On the public page it replays recorded runs until the hosted endpoint is deployed; run `python serve.py` to test a conclusion live:
+The dossier's matching layer is preserved as a legacy citation court behind the **Citation audit (legacy)** toggle. It is the part of the product where the model runs. On the GitHub Pages page it replays recorded runs (the 3B endpoint is not hosted); the live rules-only Cloud Run service at `https://claim-autopsy-503152003830.asia-southeast1.run.app/` runs the deterministic court API, and `python serve.py` runs the full local model path:
 
 `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html`
 
@@ -94,10 +96,13 @@ The dossier's matching layer is preserved as a legacy citation court behind the 
 
 Public 58.5-second 1080p visual walkthrough (embeds the captioned, narrated MP4): `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html`
 
-The hosted trial is wired to call Qwen2.5-3B on CPU; the permanent endpoint is not deployed
-yet, so the public page shows `HOSTED API OFFLINE` rather than falling back silently.
+The hosted trial is wired to call Qwen2.5-3B on CPU; the 3B model endpoint is not deployed,
+so the GitHub Pages AI panel shows `HOSTED API OFFLINE` rather than falling back silently.
+The permanent Cloud Run service at `https://claim-autopsy-503152003830.asia-southeast1.run.app/`
+is the rules-only deterministic core (`model_live:false`), not the 3B model.
 `evidence/hosted_live.json` is an earlier temporary-tunnel snapshot (18.9s), not a permanent
-URL; `python tools/check_hosted_live.py` runs against the deployed endpoint.
+URL; `python tools/check_hosted_live.py` runs against a future model-live 3B endpoint (it
+requires `model_live:true` and does not pass on the rules-only service).
 
 On the `?judge=1` link, the page starts on step 1 and hides the free-form form. Use the rail, or **Next →**:
 
@@ -269,7 +274,7 @@ python -m core.court --fixtures      # 33/33 court fixtures
 python -m core.court --live          # real local model, writes evidence/court_live.json
 python tools/browser_check.py        # Edge: court, 10 legacy demos, 3 citation demos
 python tools/browser_check_live.py   # Edge: live /api/trial_stream progress panel
-python tools/check_hosted_live.py    # black-box endpoint check: status, CORS, real 3B trial (run after deploy)
+python tools/check_hosted_live.py    # black-box check for a model-live 3B endpoint (status, CORS, real trial); requires model_live:true, not the rules-only Cloud Run service
 python -m core.audit final           # 48 gates
 python tools/make_receipt.py final --bootstrap
 python tools/make_receipt.py final
@@ -306,13 +311,15 @@ These are real, not decorative.
 
 ## Honest limitations of the demo
 
-The public page is the no-install path. It is wired to a hosted endpoint that is not deployed yet,
-so today it is an offline replay and says so at the top of the page; it reaches `HOSTED API
-OFFLINE` within a few seconds and never shows a recording as the result of new text
-(`python tools/check_offline_page.py` checks this in a real browser). The local path
-(`python serve.py`) is the way to run your own text. The five-step rail is a labelled recording,
-not a live model call. The gap between the free-form form and the recorded rail is stated on the
-page, not hidden.
+The GitHub Pages page is the no-install offline path: it keeps an empty default API base, so it is
+an offline replay and says so at the top of the page; it reaches `HOSTED API OFFLINE` within a few
+seconds and never shows a recording as the result of new text (`python tools/check_offline_page.py`
+checks this in a real browser). The permanent rules-only Cloud Run service at
+`https://claim-autopsy-503152003830.asia-southeast1.run.app/` is the live no-install path for the
+deterministic API and full UI (`model_live:false`, no hosted 3B model). The local path
+(`python serve.py`) is the way to run your own text with the 3B model. The five-step rail is a
+labelled recording, not a live model call. The gap between the free-form form and the recorded
+rail is stated on the page, not hidden.
 
 ## License
 
