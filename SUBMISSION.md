@@ -284,7 +284,7 @@ Python, `llama.cpp`, Qwen2.5-3B-Instruct-GGUF, HTML, CSS, JavaScript, SHA-256 co
 - Shorter proof-only link: `https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html?demo=struck`
 - Public visual walkthrough: `https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` — embeds the 58.5s 1080p captioned MP4 and the five steps.
 - Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 58.5s, 1920×1080, 30 fps, burned-in captions with a synthesized English TTS narration (not a human voiceover); the five steps run trap → real mistake → accepted quote → four-source conflict → receipt, closing on a real receipt JSON card and a try-it CTA.
-- **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (59 s)`, description and tags from `OWNER-TODO.md`, then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
+- **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (59 s)`, with the prepared description, chapter list and tags (the AI-disclosure wording is the one in section 17), then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
 - Recorded temporary-tunnel receipt (snapshot, not a live permanent URL): [`evidence/hosted_live.json`](evidence/hosted_live.json) — 204 CORS preflight, 18.9s trial, run `8b65d66160855ed5`, model `qwen2.5-3b-instruct-q4_k_m.gguf`.
 - Re-run the hosted check: `python tools/check_hosted_live.py`
 
@@ -373,7 +373,7 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 - [x] The AI shown: model, role, representative input and output (sections 5–6)
 - [x] Public repository and license visible; public page opens without permission (offline replay, stated on the page)
 - [x] Explicit "run locally" instruction (top of this file, README, and the note on the page)
-- [ ] Hosted demo URL: endpoint not deployed (owner step, `OWNER-TODO.md`)
+- [ ] Hosted demo URL: endpoint not deployed (owner-side deploy step; the public static offline replay at `/web/index.html` is the current demo)
 - [x] Captioned screen recording: `evidence/demo_60s.mp4` (58.5 s, 1080p), embedded in `web/demo.html`
 - [ ] Video on YouTube (unlisted) and URL pasted into section 14 and the Devpost video field (owner step)
 - [x] Screenshots: judge path, struck, real model mistake, supported, not-in-source, conflict, receipt

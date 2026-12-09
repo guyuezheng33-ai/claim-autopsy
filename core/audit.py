@@ -21,7 +21,7 @@ from .adjudicate import adjudicate
 ROOT = os.path.dirname(os.path.dirname(__file__))
 EVIDENCE_DIR = os.path.join(ROOT, "evidence")
 HISTORY_DIR = os.path.join(EVIDENCE_DIR, "history")
-DOC_FILES = ("README.md", "SUBMISSION.md", "ARCHITECTURE.md", "USER_TODO.md")
+DOC_FILES = ("README.md", "SUBMISSION.md", "ARCHITECTURE.md")
 SKIP_DIRS = {".venv", "__pycache__", "history", "screenshots"}
 
 

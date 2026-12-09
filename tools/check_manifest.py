@@ -81,7 +81,7 @@ state is untouched; if a row differs, that file changed after the freeze — re-
 
 **Intentionally not final** (these are outputs of the submitter's own actions, not unfinished work):
 the public repository URL, the hosted demo URL, the public YouTube/Vimeo URL for the already-encoded
-`evidence/demo_60s.mp4`, and the Devpost form. `OWNER-TODO.md` lists those steps with dates; `USER_TODO.md` has the how-to.
+`evidence/demo_60s.mp4`, and the Devpost form.
 
 The superseded run outputs that used to live in `evidence/history/` were removed in the 2026-12-05
 cleanup (they remain in git history). Only git-tracked files are listed; per-run scratch files

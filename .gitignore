@@ -11,3 +11,7 @@ evidence/ai_uplift.scratch.json
 .forge_lock.json
 .forge_lock/
 .kiro/
+
+# Owner-only handoff checklists: local operational manual, not published to the repo
+USER_TODO.md
+OWNER-TODO.md

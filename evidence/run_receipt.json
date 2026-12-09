@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T07:22:10Z",
+  "generated_at": "2026-12-09T07:53:54Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "5533fe9d6a58141916fbee8a727c7640858736171b94250f8305be2047354658",
+  "stdout_sha256": "0bf30238032867478ec5a82d90359e674e692f3429d0a9dc074d2cb90702d9af",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -25,7 +25,7 @@
     "core/evidence.py": "8897247eb4dcb7db522fa32c32e5a22a31d81689eac856e4fac3cdaa553c0033",
     "core/decompose.py": "6888d52d70ebbc923967cd7b4021be8dba7a1a95be1e7d7b0390180ca49084b0",
     "core/pipeline.py": "78ec484310f2446e1cfe7c3fdc6bef34adc474fcec14d45a87b7b11545a57325",
-    "core/audit.py": "eff79f26e330ae66c6935c00419e9f08324f5fd30e9f60c4c119908f72657a6d",
+    "core/audit.py": "3b6ef3d5971202d85c992d7a578f2bedf227207b9e1bae2dcdaae7b80dc47726",
     "core/snapshots.py": "10ebb6756a44d41d9ebd1fcf2179f6a0244bf607b115d0b5cb328631711ee20e",
     "core/negation.py": "66d32f992a548b0a4d874f5f3ea98f159e010cf6bc64b7d660448ed015caf1b1",
     "core/plan.py": "7db27f2658214384863e09e6d391d64e76ebd79637c22e4af194dc39f10cab39",
@@ -73,7 +73,7 @@
     "deploy/cloudrun/Dockerfile": "9761a9f9353b70b216391828cc0dc58d6cfd620cf4e49f2e7217f7ca63a1b699",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
     "README.md": "d7a93053355ddaf8f7d2f197039f01c72a8b7e07e290d6006bf780a95245d254",
-    "SUBMISSION.md": "6e684643b63234a2c0e5e0c5395eb04e91860eb3f1c65505c964e5b82bdac7bf",
+    "SUBMISSION.md": "8a67a0b153e248046291fa31b120605f95092b3eba63a40aedf5d72c00a05efd",
     "COMPETITION_SCORECARD_CN.md": "897b26e67231dad5f31407815867ec3f39794b94a7f42ab4fb9181eb116daa05",
     "JUDGE_PATH.md": "c13ee9c424eefd030ddded7ddf3695d4c0428880f2779c192dd3d834d0792726",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
@@ -92,5 +92,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "257615c8cd29108d57266a95765844d5"
+  "receipt_id": "90ad2c055e663c12f0946ea7f4528e19"
 }
