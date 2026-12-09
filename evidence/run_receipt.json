@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T10:02:03Z",
+  "generated_at": "2026-12-09T10:18:05Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "d7061c7d479a67d630b3cde75eb95d18e8e1bf26d93cd6a0d878ed7f0483477c",
+  "stdout_sha256": "c1c4388b0895f6a67123c974e7ac2dce99c9dfa8b2147f78bd35efd3c067c7ef",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -49,9 +49,9 @@
     "evidence/paragraphs.jsonl": "084ada8b292013747f433b4003ff88d6154749bdd68decc1e288931fc74b4881",
     "evidence/court_live.json": "2c0e6d63c2920e618f5e0035359865225edf2d5f03f558e47beec69fb197aaf1",
     "evidence/ai_uplift.json": "b153e186bf35424989c886286534e71bd8a03882fda2ae2cc4b268a721515d18",
-    "web/index.html": "15c34b7209077ce4a050d5c4b28f2c430c6760c661b71aede0ba20d1b9b3c7bd",
+    "web/index.html": "90406bf5668b2078e7732192c76be44b0bf077508380f704e447cffc486f8252",
     "web/demo.html": "cc76eea20ac08ab607339c71eeea8aadb17da58c31bb0eef7781ea50da0d7e0e",
-    "web/app.js": "6f1f3f1a4faddc3d45f945a6e34c7e06fbebe97a72539c4776e5f5608cc2a8a5",
+    "web/app.js": "945081606fd67f4513ee17a4354b26c160f7eeff25ffd75f7cf941e68e689baf",
     "web/court.js": "d1976cb7e0ea7442ff5fb77516b936ddd6c49af05c43222d234bf01b159ea5ab",
     "web/court_replay.js": "989e2c890efc8ea8ae312dd8c3b7b1c5b956c32210a099098d04dbe85db8bdf6",
     "web/court_batch_replay.js": "7518b86559b14af340534456efa7a00e8f892954fb8b8aabe870ce25b22057c5",
@@ -63,7 +63,7 @@
     "tools/build_court_replay.py": "95415271c6c51eb399d48f42b771c5a57298d1c6ac11dee5f681b2228a88f6e9",
     "tools/build_court_batch_replay.py": "7ba3a9f760ea0a2832b9c75368acefd7e09dc5b38af3b60abec599790678962a",
     "tools/run_ai_uplift.py": "d180a4c2f56d60426f74e07655def736c212e5184546437f8ba395b2cc3bac6e",
-    "tools/check_hosted_live.py": "f4868e1c10eeec3765854692483e1e0153b1b3b499d5e76b46d01433760dd2e1",
+    "tools/check_hosted_live.py": "35c167a47e8a1eb5ca0096e8af8fc3629a91becbc3f883c78fc05115ac3fac24",
     "tools/stage_hf_space.py": "a13fd7d94c21b06e74b83599bd017c5db1d95439bd81d4f794bf4ad41d959b75",
     "evidence/hosted_live.json": "37dee0cdfdb286223ffd6b15c5e177d7e0bd479d539a4ff27cec0ebba4df163e",
     "deploy/hf-space/Dockerfile": "2de4c57ef2a3c3fd79c8f305b08b9324444bf25e8cdfacac5efee675ffafb6df",
@@ -73,7 +73,7 @@
     "deploy/cloudrun/Dockerfile": "9761a9f9353b70b216391828cc0dc58d6cfd620cf4e49f2e7217f7ca63a1b699",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
     "README.md": "ab9f292153aa7114723b22e7fd6d030bc9fbb0fee1e29950f2219ffee12a7aa7",
-    "SUBMISSION.md": "3b851798a7152af5aef32d59f22b8e7cf60f2e3cf535558ea770c14b2d8ec6a5",
+    "SUBMISSION.md": "a9a9f1ec2ce26db4adf368367e4c0d144a36feebc954fd9674753db69ce178ad",
     "JUDGE_PATH.md": "c13ee9c424eefd030ddded7ddf3695d4c0428880f2779c192dd3d834d0792726",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
     "evidence/screenshots/02-real-model-mistake.png": "f91cd662172b45f67137b2286b32a3a7f5710e01d24bed5ad6f169929456b9a3",
@@ -91,5 +91,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "2a0339e07f253593a39a8446af69c19e"
+  "receipt_id": "061d67282b27d897cc2bdcf108db466c"
 }

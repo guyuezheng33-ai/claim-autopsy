@@ -250,14 +250,14 @@ python tools/make_receipt.py final
 - **Separating argument from judgment.** The first temptation is to let the model produce a verdict. That makes the product indistinguishable from a chatbot and removes the only thing a skeptical reader can verify. The judge had to own every decision, and the AI had to be reduced to a witness whose claims can be struck.
 - **Making the judge fair without making it lenient.** The synonym floor for `cure` / `treat` was initially too broad and let `green` / `blue` through. It is now predicate-scoped: synonyms may pass only when every structural check passes and the predicates are in the same class. The 33 fixtures pin both directions.
 - **Running AI without a key.** The environment had no API key. A local model was found, but the Vulkan path produced garbage. Pure CPU fixed it. This is why the demo can show live AI without an external account.
-- **Honest recorded vs live.** The page separates a form wired to call Qwen2.5-3B against the deployed endpoint, and a five-step rail that replays a labelled real run; until that endpoint is deployed the form shows recorded/offline mode. A `file://` copy never claims live. The badge is driven by `/api/status` and the receipt model name, not by page copy.
+- **Honest recorded vs live.** The page separates a form wired to call a configured Qwen2.5-3B endpoint (the online path and a `?api=` override are present), and a five-step rail that replays a labelled real run; until that endpoint is deployed the form shows recorded/offline mode. A `file://` copy never claims live. The badge is driven by `/api/status` and the receipt model name, not by page copy.
 
 ## 10. Accomplishments
 
 - The judge is genuinely independent: a model that says `supported` cannot make the verdict `supported` unless the quotation passes every check.
 - The product has a zero-model fallback that is still useful and still honest.
 - A real local model runs the citation court on CPU, with no key and no network.
-- The page is wired to call a hosted 3B on arbitrary text once the endpoint is deployed; until then it degrades to recorded mode. The five-step rail stays a labelled recording. A `file://` copy is recorded and says so.
+- The page keeps the full hosted-client path (`/api/analyze`, `/api/trial_stream`, CORS and a `?api=` override), but the shipped default base is empty because no permanent endpoint is deployed; until one is configured it runs the deterministic kernel in the browser and degrades to labelled recorded mode. The five-step rail stays a labelled recording. A `file://` copy is recorded and says so.
 - 33/33 court fixtures, 4/4 dossier fixtures, 6/6 batch fixtures, 8/8 fixed-anchor uplift cases, 8/8 live 3B uplift cases, 8/8 anchor-causal control, 48 gates, full-artefact SHA-256 receipt.
 
 ## 11. What we learned
@@ -286,7 +286,7 @@ Python, `llama.cpp`, Qwen2.5-3B-Instruct-GGUF, HTML, CSS, JavaScript, SHA-256 co
 - Video file: [`evidence/demo_60s.mp4`](evidence/demo_60s.mp4) — 58.5s, 1920×1080, 30 fps, burned-in captions with a synthesized English TTS narration (not a human voiceover); the five steps run trap → real mistake → accepted quote → four-source conflict → receipt, closing on a real receipt JSON card and a try-it CTA.
 - **Devpost "Video" field — not filled yet (status 2026-12-05: the video is on no platform).** The owner uploads `evidence/demo_60s.mp4` to YouTube as **Unlisted** (not Private), title `Claim Autopsy citation court — AI argues, evidence decides (59 s)`, with the prepared description, chapter list and tags (the AI-disclosure wording is the one in section 17), then replaces this bullet with `Video: https://www.youtube.com/watch?v=<id>` and pastes the same URL into the Devpost field. Paste only a URL that opens in a signed-out window. Until then the only public copy is the MP4 embedded in `web/demo.html`, which Devpost does not embed as a video.
 - Recorded temporary-tunnel receipt (snapshot, not a live permanent URL): [`evidence/hosted_live.json`](evidence/hosted_live.json) — 204 CORS preflight, 18.9s trial, run `8b65d66160855ed5`, model `qwen2.5-3b-instruct-q4_k_m.gguf`.
-- Re-run the hosted check: `python tools/check_hosted_live.py`
+- Re-run the hosted check against a current endpoint: `python tools/check_hosted_live.py --base https://<your-service>.run.app --write` (or set `CLAIM_HOSTED_API`). The hard-coded temporary-tunnel host was removed from the page default and this tool on 2026-12-09: that quick-tunnel domain died after the 2026-11-22 snapshot above, so the shipped page now defaults to the offline kernel with no dead request; the online path stays available through `?api=` or a future permanent URL.
 
 The hosted page does not hide the free-form form. The judge-mode link hides it for a stable five-step rail: trap, real model mistake, accepted quote, four-source conflict, receipt. In judge mode the top-right link becomes **Test your own claim** and returns to the free-form form. The page labels the fixture, the recorded 1.5B run and the recorded 3B snapshot separately.
 
@@ -336,9 +336,10 @@ Numbers used in the Devpost form:
 | Run receipt | 68 artefacts |
 | Final manifest | 0 problems; 198 files |
 
-The free-form page is wired to the hosted 3B endpoint once it is deployed; until then it is
-recorded/offline. The five-step rail is a labelled recording. Do not describe the five-step rail
-as a live model call.
+The free-form page keeps the hosted-client code path but ships with an empty default base until a
+permanent endpoint is deployed; until then it runs the deterministic kernel in the browser and
+shows recorded/offline mode. The five-step rail is a labelled recording. Do not describe the
+five-step rail as a live model call.
 
 ## 15. Team
 

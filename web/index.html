@@ -893,10 +893,11 @@ const DATA = {
 };
 
 
-// The public page can be a live client: on GitHub Pages it calls the hosted
-// Space; on the Space itself (or localhost) it uses the same origin. `?api=`
+// The public page is a live client only when a hosted base is configured.
+// The shipped default is empty because no permanent endpoint is deployed;
+// on the Space itself (or localhost) it uses the same origin, and `?api=`
 // is an explicit override for local and staging checks.
-const HOSTED_API_BASE = "https://bali-drive-install-hiking.trycloudflare.com";
+const HOSTED_API_BASE = "";
 let API_QUERY = "";
 try { API_QUERY = new URLSearchParams(location.search).get("api") || ""; } catch (e) {}
 const IS_GITHUB_PAGES = typeof location !== "undefined" && location.hostname &&

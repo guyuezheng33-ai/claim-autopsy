@@ -22,7 +22,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_BASE = "https://bali-drive-install-hiking.trycloudflare.com"
+DEFAULT_BASE = ""  # no permanent endpoint shipped; pass --base or set CLAIM_HOSTED_API
 PAGE = "https://guyuezheng33-ai.github.io/claim-autopsy/web/index.html"
 CLAIM = "Venus is the hottest planet in the Solar System."
 SOURCE = ("Venus has the highest mean surface temperature of any planet in the "
@@ -58,6 +58,11 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args()
     base = args.base.rstrip("/")
+    if not base:
+        print("No hosted endpoint configured. Pass --base https://<service>.run.app "
+              "or set CLAIM_HOSTED_API; the retired 2026-11-22 temporary-tunnel "
+              "default was removed.", file=sys.stderr)
+        return 2
 
     failures = []
     status_code, status_headers, raw, status_seconds = request(
