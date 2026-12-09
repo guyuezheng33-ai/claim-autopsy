@@ -1,11 +1,11 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T10:18:05Z",
+  "generated_at": "2026-12-09T11:02:42Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "c1c4388b0895f6a67123c974e7ac2dce99c9dfa8b2147f78bd35efd3c067c7ef",
+  "stdout_sha256": "92a30f6fc30f06374753e78d985ccdf18f62b4314f446993a1a817d3b4bb09b7",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
@@ -91,5 +91,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "061d67282b27d897cc2bdcf108db466c"
+  "receipt_id": "ecef9226b137d85d8ce2a50c366fc3ba"
 }
