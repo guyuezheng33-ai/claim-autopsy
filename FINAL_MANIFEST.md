@@ -37,9 +37,9 @@ A33  PASS 5 probes: a two-step chain is derived and labelled, an agreeing third 
 A34  PASS 97/112 cards carry an archived paragraph: 97 verified, 13 unresolved, 1 page_changed, 1 source_changed; exc...
 A35  PASS 5 external dev datasets recomputed from the frozen slice; accuracy and refusal match the published run with...
 A36  PASS risk/cure classified and kept apart, risk/prevention kept together, harm/harm still decided; susceptibility...
-A37  PASS the acceptance run carries a receipt (90ad2c055e663c12f0946ea7f4528e19) that binds 69 artefacts by SHA-256,...
+A37  PASS the acceptance run carries a receipt (d5c95453a2affb3b3281c68979d8d249) that binds 68 artefacts by SHA-256,...
 A38  PASS no browser available (playwright_not_installed), so the rendered page was not exercised in this run; the No...
-A39  PASS the external table carries a receipt (8d381b4a0b0627cd90bac5257c27f869): two runs with exit codes and outpu...
+A39  PASS the external table carries a receipt (6223c1b7d6e6db8f45ee766758034578): two runs with exit codes and outpu...
 A3   PASS comma input -> 3 atoms; enumeration input -> 3 atoms; compound subject -> 1 atom(s), first noun kept=True
 A40  PASS 6 recorded session(s), 1 of them replayable against the current kernel and corpus, 0 by an external operato...
 A41  PASS 1 wrong dev decision(s), 1 reviewed entry/entries covering exactly the wrong set; categories contradictory_...
@@ -80,25 +80,21 @@ manifest is the only project file not listed in its own table — it cannot hash
 | .gitattributes | 422 | da1bb58ff79db46d |
 | .github/workflows/pages.yml | 1822 | 76a3b068ce179c17 |
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
-| .gitignore | 285 | a5ad1cfeedb7e748 |
+| .gitignore | 376 | 46191fd75b86f72e |
 | ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
-| AUDIT.md | 21574 | ecbd25080194ef18 |
-| COMPETITION_SCORECARD_CN.md | 13783 | 897b26e67231dad5 |
 | CONTRACT.md | 959 | f9fbf9e9114524e9 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
 | Dockerfile | 307 | 1d774a1f5f6ab839 |
-| EXTERNAL_REVIEW.md | 4864 | 16c89505b13dac83 |
-| FIX-PLAN.md | 9891 | baa97a5c9d522aef |
+| EXTERNAL_REVIEW.md | 4352 | 3258083e7bc7a49c |
 | JUDGE_PATH.md | 6186 | c13ee9c424eefd03 |
 | LICENSE | 1089 | 193fa3fab2956aa6 |
 | PRODUCT.md | 12749 | 6f0ef8c767774f20 |
-| README.md | 32754 | d7a93053355ddaf8 |
-| REFACTOR_PLAN_CN.md | 30989 | a34e55143e1fb0eb |
-| SUBMISSION.md | 44522 | 8a67a0b153e24804 |
+| README.md | 32741 | ab9f292153aa7114 |
+| SUBMISSION.md | 44494 | b97723a5ee7dde61 |
 | core/__init__.py | 89 | 0797e0173f8c3939 |
 | core/adjudicate.py | 9736 | 910e59c341d71ed5 |
-| core/audit.py | 136771 | 3b6ef3d5971202d8 |
+| core/audit.py | 136815 | d01310c8e5650cc4 |
 | core/citation.py | 11046 | ee5e5a3799a20ea4 |
 | core/consistency.py | 9906 | dbfaed8293f581ab |
 | core/court.py | 29458 | 05eb1ba08455e562 |
@@ -135,7 +131,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | data/external/samples/fever.jsonl | 111030 | 26cf2fcd5f8f7e23 |
 | data/external/samples/healthver.jsonl | 211414 | 0cb693a846ce94db |
 | data/external/samples/pubhealth.jsonl | 897612 | b92d60453c352bdf |
-| data/external/samples/sample_manifest.json | 6161 | e07e1337ad3d28f6 |
+| data/external/samples/sample_manifest.json | 5956 | b0d91b2f541f4a4c |
 | data/external/samples/samples_index.json | 2247 | c32077dba578ef2a |
 | data/external/samples/vitaminc.jsonl | 119846 | b56940a16a60a2e0 |
 | data/external/samples2/averitec.jsonl | 27287 | de939147480a78a9 |
@@ -143,12 +139,12 @@ manifest is the only project file not listed in its own table — it cannot hash
 | data/external/samples2/freeze.json | 1497 | 9e9f51c09286fc4a |
 | data/external/samples2/healthver.jsonl | 25398 | 277958631a5e18e1 |
 | data/external/samples2/pubhealth.jsonl | 26227 | 1d7192412e7145f1 |
-| data/external/samples2/samples_index.json | 1543 | b9beec5840691c2b |
+| data/external/samples2/samples_index.json | 1546 | ff3c620e9bf43ee2 |
 | data/external/samples2/vitaminc.jsonl | 28656 | f7988cc0c806abdb |
 | data/external/synthetic/claim_b1.attestation.json | 1144 | fb2192fc5d8af0cd |
 | data/external/synthetic/claim_b1.jsonl | 157721 | 665684584706cd2d |
 | data/external/synthetic/claim_b2.jsonl | 156959 | 760767bfca11e8d8 |
-| data/external/synthetic/synth_checks.json | 2120 | 3754da6bfd3c58b4 |
+| data/external/synthetic/synth_checks.json | 2060 | f74dc430a25897e2 |
 | data/golden_set.json | 20395 | babc18d96641ac99 |
 | data/guard_set.json | 13994 | e1f87a536476bd5c |
 | data/paraphrase_deep.json | 3101 | c3b310a1add2b0ac |
@@ -159,20 +155,20 @@ manifest is the only project file not listed in its own table — it cannot hash
 | deploy/hf-space/README.md | 975 | a2251f50f88eb2be |
 | deploy/hf-space/start.sh | 1332 | a92615146085da06 |
 | eval/bench_court.csv | 86 | d58961d98a4121c2 |
-| evidence/DATA_STATUS.md | 28395 | 7ecf041fe79a9d32 |
-| evidence/acceptance_final.json | 15429 | 8b6071ea845b3e2c |
+| evidence/DATA_STATUS.md | 28401 | 7264516a2e0e6b7a |
+| evidence/acceptance_final.json | 15429 | 53fd45da859a67fa |
 | evidence/ai_lift.json | 12123 | 6c3d3d77a0ac80d3 |
 | evidence/ai_uplift.json | 14508 | b153e186bf354249 |
 | evidence/cards_evidence.jsonl | 110368 | e48986cd0aabaa48 |
 | evidence/court_live.json | 177238 | 2c0e6d63c2920e61 |
 | evidence/coverage_headroom.json | 10510 | e3a03eaa486f2396 |
 | evidence/demo_60s.mp4 | 2347800 | 9fb793c75addb8d1 |
-| evidence/eval_receipt.json | 6465 | 93c884d324acf739 |
+| evidence/eval_receipt.json | 6227 | e0b2db4559e1163f |
 | evidence/external_dev_detail.json | 308648 | b6fff9d8545acd73 |
 | evidence/external_eval_holdback.json | 7909 | 3e28d0465a407849 |
 | evidence/external_eval_v2.json | 7902 | ad0d19c189557c15 |
 | evidence/external_eval_v3.json | 7904 | 6401a3a1e1b8ca2f |
-| evidence/external_eval_v4.json | 8805 | 6c20141135970da2 |
+| evidence/external_eval_v4.json | 8806 | a8bef0339da6b19f |
 | evidence/holdback_ledger.json | 998 | b183e15b298a151d |
 | evidence/hosted_live.json | 2905 | 37dee0cdfdb28622 |
 | evidence/label_conflicts.json | 53977 | 9c776ba54d443594 |
@@ -180,7 +176,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | evidence/oracle_eval.json | 48940 | a297b4780629f86c |
 | evidence/paragraphs.jsonl | 2002060 | 084ada8b29201374 |
 | evidence/retractions.jsonl | 13672 | ddacb0349a16890d |
-| evidence/run_receipt.json | 7992 | 78abc9062da5f0c9 |
+| evidence/run_receipt.json | 7836 | 243085f7a8d6c2bf |
 | evidence/screenshots/00-devpost-cover.jpg | 335960 | c64cea4b9bec684b |
 | evidence/screenshots/01-ai-contrast.png | 99016 | d1e1543f70d8a7db |
 | evidence/screenshots/01-judge-path.png | 195194 | 08df4d656bc55cbb |
@@ -253,14 +249,14 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/export_ai_replay.py | 5735 | 7284260eecbaf2d5 |
 | tools/fetch_benchmarks.py | 932 | bfeb532ccac460c4 |
 | tools/fetch_snapshots.py | 886 | 3bec90e9154c4a51 |
-| tools/get_model.py | 2934 | 3df1df2db93967c2 |
+| tools/get_model.py | 2936 | 93b710f59079d9b8 |
 | tools/js_ui_verify.js | 12327 | 6b75ab192f279c82 |
 | tools/js_verify.js | 746 | 00299515b9b52d2e |
 | tools/make_court_screenshots.py | 4680 | 75d1b44b3bea874a |
-| tools/make_eval_receipt.py | 7541 | 71e226c019bc93dc |
+| tools/make_eval_receipt.py | 7700 | dac22283bf4be702 |
 | tools/make_guard_set.py | 10580 | 2829844a43877aa0 |
 | tools/make_holdout2.py | 9517 | b2af8a7f53438e93 |
-| tools/make_receipt.py | 8780 | 17a1628f5033c7a3 |
+| tools/make_receipt.py | 8744 | 319e32448d640fb8 |
 | tools/make_screenshots.py | 6267 | d9e7f77ff26e33ab |
 | tools/measure_ai_lift.py | 4687 | 8eb35b0c73e7741b |
 | tools/normalize_eol.py | 2242 | 9d262f067385d638 |
@@ -268,7 +264,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/run_ai_uplift.py | 6088 | d180a4c2f56d6042 |
 | tools/run_external_session.py | 8164 | b6e31ec2a6b4ed7d |
 | tools/session_log.py | 7287 | 740af53575e8c6c0 |
-| tools/stage_hf_space.py | 2874 | bb9c963d5ca314fd |
+| tools/stage_hf_space.py | 2866 | a13fd7d94c21b06e |
 | tools/sync_frontend.py | 1878 | d35474348af483d5 |
 | tools/verify_sessions.py | 7275 | f20043e5a0f456a7 |
 | web/app.js | 90392 | 6f1f3f1a4faddc3d |

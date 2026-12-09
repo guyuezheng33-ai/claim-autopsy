@@ -2627,5 +2627,5 @@ if __name__ == "__main__":
         print("[%s] %-32s %s" % ("PASS" if v["pass"] else "FAIL", k, v["detail"]))
     print("-" * 60)
     print("Result %d/%d  all_pass=%s" % (payload["passed"], payload["total"], payload["all_pass"]))
-    print("Evidence: %s" % path)
+    print("Evidence: %s" % os.path.relpath(path, ROOT).replace(os.sep, "/"))
     sys.exit(0 if payload["all_pass"] else 1)

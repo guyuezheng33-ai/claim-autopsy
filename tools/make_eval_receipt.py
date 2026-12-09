@@ -64,8 +64,10 @@ def run(cmd):
     got = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                           encoding="utf-8", errors="replace",
                           env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+    # Record only the interpreter file name, never the builder's absolute install path.
+    display_cmd = [os.path.basename(cmd[0])] + list(cmd[1:])
     return {
-        "command": " ".join(cmd),
+        "command": " ".join(display_cmd),
         "exit_code": got.returncode,
         "stdout_sha256": hashlib.sha256((got.stdout or "").encode("utf-8")).hexdigest(),
         "stdout_tail": [ln for ln in (got.stdout or "").strip().splitlines() if ln.strip()][-3:],

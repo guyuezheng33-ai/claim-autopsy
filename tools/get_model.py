@@ -9,7 +9,7 @@ Usage:
     python tools/get_model.py                 # 3B, ~1.9 GB
     python tools/get_model.py --size 1.5b     # smaller, faster, weaker
     python tools/get_model.py --size 7b       # stronger, ~4.4 GB, slow on CPU
-    python tools/get_model.py --dest D:\models
+    python tools/get_model.py --dest <model-dir>
 """
 import argparse
 import os

@@ -38,8 +38,8 @@
     "pass": true
   },
   "batches": {
-    "b1": "D:\\桌面\\数据Agent工程化\\data\\claim\\synth\\claim_b1.jsonl",
-    "b2": "D:\\桌面\\数据Agent工程化\\data\\claim\\synth\\claim_b2.jsonl"
+    "b1": "data/external/synthetic/claim_b1.jsonl",
+    "b2": "data/external/synthetic/claim_b2.jsonl"
   },
   "calibration": {
     "n_facts": 75,

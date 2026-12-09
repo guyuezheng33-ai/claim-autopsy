@@ -4,7 +4,7 @@
 external evaluation). Tier 1 (subscriptions) and Tier 2 (human sessions) are out of scope
 for an agent run and are left to the user.
 **Run date:** 2026-11-20 (UTC). **Seed:** 20261120. **Producer:** data-supply agent
-(`D:\桌面\数据Agent工程化`, package `datasupply.claim`).
+(an upstream data-engineering project; package `datasupply.claim`).
 **Rule applied throughout:** no fabrication. Every gap below is a reported failure with a
 reason, not a silent substitution.
 
@@ -392,7 +392,7 @@ paraphraser, not a threshold change. These rows are **never** used for evaluatio
 
 ```bash
 # agent side (owns network fetches and raw dumps)
-export PYTHONPATH=/path/to/数据Agent工程化/src
+export PYTHONPATH=<path-to-upstream-data-package>/src
 python tools/run_claim_snapshots.py           # 41 pages, paragraphs, hashes
 python tools/run_claim_resolve.py             # cards -> paragraphs
 python -m datasupply.claim.retractions

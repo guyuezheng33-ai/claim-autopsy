@@ -86,7 +86,6 @@ ARTEFACTS = [
     # should invalidate the receipt the same way stale code does
     "README.md",
     "SUBMISSION.md",
-    "COMPETITION_SCORECARD_CN.md",
     "JUDGE_PATH.md",
     "evidence/screenshots/01-judge-path.png",
     "evidence/screenshots/02-real-model-mistake.png",

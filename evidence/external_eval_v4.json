@@ -44,7 +44,7 @@
         }
       },
       "refusal_rate": 0.9799,
-      "runtime_s": 0.96,
+      "runtime_s": 1.154,
       "seed": 20261120,
       "selective_accuracy": {
         "100": 0.094,
@@ -99,7 +99,7 @@
         }
       },
       "refusal_rate": 1.0,
-      "runtime_s": 0.926,
+      "runtime_s": 1.144,
       "seed": 20261120,
       "selective_accuracy": {
         "100": 0.3153,
@@ -154,7 +154,7 @@
         }
       },
       "refusal_rate": 0.9626,
-      "runtime_s": 1.634,
+      "runtime_s": 1.851,
       "seed": 20261120,
       "selective_accuracy": {
         "100": 0.5561,
@@ -224,7 +224,7 @@
         }
       },
       "refusal_rate": 1.0,
-      "runtime_s": 0.859,
+      "runtime_s": 1.218,
       "seed": 20261120,
       "selective_accuracy": {
         "100": 0.0559,
@@ -282,7 +282,7 @@
         }
       },
       "refusal_rate": 1.0,
-      "runtime_s": 0.755,
+      "runtime_s": 1.171,
       "seed": 20261120,
       "selective_accuracy": {
         "100": 0.1756,
@@ -295,7 +295,7 @@
       "wrong_cases": []
     }
   },
-  "evaluated_at": "2026-11-21T15:57:58Z",
+  "evaluated_at": "2026-12-09T08:17:59Z",
   "kernel": "offline deterministic core (use_llm=False)",
   "samples_dir": "data/external/samples",
   "seed": 20261120,

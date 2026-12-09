@@ -12,6 +12,10 @@ evidence/ai_uplift.scratch.json
 .forge_lock/
 .kiro/
 
-# Owner-only handoff checklists: local operational manual, not published to the repo
+# Owner-only internal docs: local operational manual / scoring / audit / internal plans, not published
 USER_TODO.md
 OWNER-TODO.md
+COMPETITION_SCORECARD_CN.md
+AUDIT.md
+REFACTOR_PLAN_CN.md
+FIX-PLAN.md

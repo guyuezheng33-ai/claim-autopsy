@@ -1,15 +1,15 @@
 {
   "schema": "claim-autopsy/receipt/1",
-  "generated_at": "2026-12-09T07:53:54Z",
+  "generated_at": "2026-12-09T08:19:36Z",
   "run_tag": "final",
   "command": "python.exe -m core.audit final",
   "exit_code": 0,
   "bootstrap": false,
-  "stdout_sha256": "0bf30238032867478ec5a82d90359e674e692f3429d0a9dc074d2cb90702d9af",
+  "stdout_sha256": "d26aea32980febce132539eb53c0df351544871a0d90f28ffaf947cdc854421d",
   "stdout_tail": [
     "------------------------------------------------------------",
     "Result 48/48  all_pass=True",
-    "Evidence: D:\\桌面\\AI OpenBuild 黑客松\\claim-autopsy\\evidence\\acceptance_final.json"
+    "Evidence: evidence/acceptance_final.json"
   ],
   "python": "3.13.16",
   "node": "v22.23.2",
@@ -25,7 +25,7 @@
     "core/evidence.py": "8897247eb4dcb7db522fa32c32e5a22a31d81689eac856e4fac3cdaa553c0033",
     "core/decompose.py": "6888d52d70ebbc923967cd7b4021be8dba7a1a95be1e7d7b0390180ca49084b0",
     "core/pipeline.py": "78ec484310f2446e1cfe7c3fdc6bef34adc474fcec14d45a87b7b11545a57325",
-    "core/audit.py": "3b6ef3d5971202d85c992d7a578f2bedf227207b9e1bae2dcdaae7b80dc47726",
+    "core/audit.py": "d01310c8e5650cc41fbc01696e11c5ff8436698f9bac17c68d18f92adc4758ad",
     "core/snapshots.py": "10ebb6756a44d41d9ebd1fcf2179f6a0244bf607b115d0b5cb328631711ee20e",
     "core/negation.py": "66d32f992a548b0a4d874f5f3ea98f159e010cf6bc64b7d660448ed015caf1b1",
     "core/plan.py": "7db27f2658214384863e09e6d391d64e76ebd79637c22e4af194dc39f10cab39",
@@ -59,12 +59,12 @@
     "tools/browser_check.py": "aedd23f82f17aba97612bda7bade4b23a02cbf98fb0956c4196ee0504998aac5",
     "tools/browser_check_live.py": "d11efc2dbb7618b08bdf34abca62d56b82ed8623911c0b144ad7268c4dbe2eff",
     "tools/make_court_screenshots.py": "75d1b44b3bea874a200dc43fe275d2cc0fcff6046722653f09f4cf526fc7f33a",
-    "tools/get_model.py": "3df1df2db93967c23b3ec5121cde59ada83a6fb38a9e27b3164645ab98c1c454",
+    "tools/get_model.py": "93b710f59079d9b8721b53359a8ca3848547d8402adfc30eec075d88d113cf50",
     "tools/build_court_replay.py": "95415271c6c51eb399d48f42b771c5a57298d1c6ac11dee5f681b2228a88f6e9",
     "tools/build_court_batch_replay.py": "7ba3a9f760ea0a2832b9c75368acefd7e09dc5b38af3b60abec599790678962a",
     "tools/run_ai_uplift.py": "d180a4c2f56d60426f74e07655def736c212e5184546437f8ba395b2cc3bac6e",
     "tools/check_hosted_live.py": "f4868e1c10eeec3765854692483e1e0153b1b3b499d5e76b46d01433760dd2e1",
-    "tools/stage_hf_space.py": "bb9c963d5ca314fd3132e14a9a64b801800942b63b2836a13fccc630e9e4ec90",
+    "tools/stage_hf_space.py": "a13fd7d94c21b06e74b83599bd017c5db1d95439bd81d4f794bf4ad41d959b75",
     "evidence/hosted_live.json": "37dee0cdfdb286223ffd6b15c5e177d7e0bd479d539a4ff27cec0ebba4df163e",
     "deploy/hf-space/Dockerfile": "2de4c57ef2a3c3fd79c8f305b08b9324444bf25e8cdfacac5efee675ffafb6df",
     "deploy/hf-space/start.sh": "a92615146085da06995428cb2d457d0121629ebb051f5afe1f55204f48de2b06",
@@ -72,9 +72,8 @@
     "deploy/hf-space/.gitattributes": "4dd72a420a9bff0e239a097040f54d6f26513968aa2db823cfda0fc21880156d",
     "deploy/cloudrun/Dockerfile": "9761a9f9353b70b216391828cc0dc58d6cfd620cf4e49f2e7217f7ca63a1b699",
     "deploy/cloudrun/start.sh": "c986893e5d0fa2d283dccfa1d795d73ad0d400dd6673f1d9329f8f28435420e7",
-    "README.md": "d7a93053355ddaf8f7d2f197039f01c72a8b7e07e290d6006bf780a95245d254",
-    "SUBMISSION.md": "8a67a0b153e248046291fa31b120605f95092b3eba63a40aedf5d72c00a05efd",
-    "COMPETITION_SCORECARD_CN.md": "897b26e67231dad5f31407815867ec3f39794b94a7f42ab4fb9181eb116daa05",
+    "README.md": "ab9f292153aa7114723b22e7fd6d030bc9fbb0fee1e29950f2219ffee12a7aa7",
+    "SUBMISSION.md": "b97723a5ee7dde612dc8059ae48c3d82fa266c6ce99593976e9c234ad467f6c2",
     "JUDGE_PATH.md": "c13ee9c424eefd030ddded7ddf3695d4c0428880f2779c192dd3d834d0792726",
     "evidence/screenshots/01-judge-path.png": "08df4d656bc55cbbbdfb731983324ec5ab8836633793f181a42f6f1783bb6ebb",
     "evidence/screenshots/02-real-model-mistake.png": "f91cd662172b45f67137b2286b32a3a7f5710e01d24bed5ad6f169929456b9a3",
@@ -92,5 +91,5 @@
     "data/dossier_cases.json": "c5da39316274e995ec9d70c4455e5fe1f4d9ae7490864612678a385d52fcd0df",
     "web/dossier_replay.js": "530c83067fe529d5b91a0d5d6c0499733777eaccd0d2ab88531104a8ce3fc2cb"
   },
-  "receipt_id": "90ad2c055e663c12f0946ea7f4528e19"
+  "receipt_id": "d5c95453a2affb3b3281c68979d8d249"
 }

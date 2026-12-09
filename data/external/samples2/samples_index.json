@@ -51,6 +51,6 @@
     }
   },
   "excluded_by_text": "samples 1, data/claims.json, golden set, guard set",
-  "raw_dir": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\raw",
+  "raw_dir": "<upstream raw benchmark directory; not shipped in this repo>",
   "seed_tag": "20261121"
 }

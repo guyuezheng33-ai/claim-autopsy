@@ -32,7 +32,7 @@
       "raw_bytes": 4349935,
       "seed": 20261120,
       "note": "",
-      "file": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\samples\\fever.jsonl",
+      "file": "data/external/samples/fever.jsonl",
       "file_sha256": "26cf2fcd5f8f7e231eeb9af4979cc055ac3c170f12ed7459372232a482f4326a"
     },
     "scifact": {
@@ -68,7 +68,7 @@
       "raw_bytes": 804885,
       "seed": 20261120,
       "note": "",
-      "file": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\samples\\healthver.jsonl",
+      "file": "data/external/samples/healthver.jsonl",
       "file_sha256": "0cb693a846ce94dbfc18065984e5dd610ddee6506f3d6215a7a6688d02781a30"
     },
     "averitec": {
@@ -103,7 +103,7 @@
       "raw_bytes": 1785475,
       "seed": 20261120,
       "note": "",
-      "file": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\samples\\averitec.jsonl",
+      "file": "data/external/samples/averitec.jsonl",
       "file_sha256": "f15c13f487ab869b1083760dc82b454b930715dfcdd9017b853c5179a766bfdb"
     },
     "pubhealth": {
@@ -138,7 +138,7 @@
       "raw_bytes": 24892660,
       "seed": 20261120,
       "note": "",
-      "file": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\samples\\pubhealth.jsonl",
+      "file": "data/external/samples/pubhealth.jsonl",
       "file_sha256": "b92d60453c352bdfc211cbc4cc0ba042d12b53ca510473ce5e1fbbca15870da3"
     },
     "vitaminc": {
@@ -170,7 +170,7 @@
       "raw_bytes": 22381149,
       "seed": 20261120,
       "note": "",
-      "file": "D:\\桌面\\数据Agent工程化\\data\\claim\\bench\\samples\\vitaminc.jsonl",
+      "file": "data/external/samples/vitaminc.jsonl",
       "file_sha256": "b56940a16a60a2e0ddf38842ea438d2d52b9fcee45ab785138c465fe68cd48d2"
     }
   },

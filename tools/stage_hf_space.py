@@ -6,7 +6,7 @@ and screenshots out of the upload.
 
 Usage:
     python tools/stage_hf_space.py
-    python tools/stage_hf_space.py --out C:\\path\\to\\stage
+    python tools/stage_hf_space.py --out <stage-dir>
 """
 import argparse
 import os
