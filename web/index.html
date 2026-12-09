@@ -68,6 +68,15 @@
   .badge.undetermined{color:var(--warn);background:var(--warn-bg)}
   .claim-txt{font-size:15.5px;font-weight:600;line-height:1.5}
   .claim-body{padding:0 17px 15px}
+  .claim-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .cn-label{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+  .cn-item{display:inline-flex;align-items:center;gap:7px;max-width:100%;font-size:12.5px;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;transition:border-color .15s,color .15s}
+  .cn-item:hover{border-color:var(--brand);color:var(--brand)}
+  .cn-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--neutral)}
+  .cn-dot.supported{background:var(--ok)}
+  .cn-dot.refuted{background:var(--no)}
+  .cn-dot.undetermined{background:var(--warn)}
+  .cn-dot.mixed,.cn-dot.not_checkable{background:var(--neutral)}
   .explain{font-size:14px;color:var(--ink);background:var(--bg);border-radius:8px;padding:11px 13px;margin-bottom:12px;line-height:1.55}
   .ev-title{font-size:13px;color:var(--ink2);font-weight:600;margin:13px 0 8px}
   .ev{display:flex;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:8px;margin-bottom:7px;background:#fff}
@@ -702,10 +711,10 @@
       </div>
       <span class="rec-badge">SAME KERNEL · PER ROW</span>
     </div>
-    <textarea id="batchInput" placeholder="Getting a flu vaccine gives you the flu.
+    <textarea id="batchInput" placeholder="One claim per line — e.g. Getting a flu vaccine gives you the flu.">Getting a flu vaccine gives you the flu.
 Antibiotics can treat a common cold.
 Coffee causes cancer in children.
-Vitamin D prevents COVID-19."></textarea>
+Vitamin D prevents COVID-19.</textarea>
     <div class="row">
       <button class="primary" id="batchBtn">Analyze list →</button>
       <span class="corpus-count" id="batchCount"></span>
@@ -1814,6 +1823,17 @@ function wireQueryChips(){
   });
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toggleTrace(btn){
+  const box = btn && btn.nextElementSibling;
+  if (!box) return;
+  const open = box.style.display === "block";
+  box.style.display = open ? "none" : "block";
+  btn.textContent = open ? "▸ Show audit trail" : "▾ Hide audit trail";
+}
+function scrollToClaim(i){
+  const el = document.getElementById("claimCard-" + i);
+  if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
 const LABEL = {supported:"Evidence supports", refuted:"Evidence refutes", undetermined:"Insufficient evidence / cannot decide"};
 // Mirrors core/plan.py. Scope describes the corpus's subjects; the plan lists the
 // evidence that is missing. Neither can change a verdict.
@@ -2163,6 +2183,13 @@ function render(r, mode){
     document.getElementById("result").style.display = "block";
     return;
   }
+  if (r.verdicts.length > 1){
+    const nav = document.createElement("div");
+    nav.className = "claim-nav";
+    nav.innerHTML = '<span class="cn-label">'+r.verdicts.length+' claims</span>' +
+      r.verdicts.map((v,i) => '<button type="button" class="cn-item" onclick="scrollToClaim('+i+')"><span class="cn-dot '+v.verdict+'"></span>'+esc(v.claim.length>42?v.claim.slice(0,42)+"…":v.claim)+'</button>').join("");
+    box.appendChild(nav);
+  }
   r.verdicts.forEach((v,i) => {
     if (i === 0){
       const rels = consRelations(r.verdicts.map(x => x.claim));
@@ -2187,12 +2214,12 @@ function render(r, mode){
     const stanceLabel = {supports:"supports",refutes:"refutes",contextual:"background",conflicting:"differs"};
     const evs = v.citations.map(c => '<div class="ev"><span class="ev-stance '+c.stance+'">'+(stanceLabel[c.stance]||c.stance)+(c.polarity_flipped?' (inverted)':'')+'</span><div class="ev-main"><div class="ev-src">'+esc(c.src)+' <span style="color:var(--ink3);font-weight:400">· '+esc(c.sid)+'</span></div><div class="ev-snip">'+esc(c.snip)+'</div>'+matchedHtml(c)+snapshotHtml(c)+'<a class="ev-link" href="'+esc(c.url)+'" target="_blank" rel="noopener">Open original source ↗</a></div></div>').join("") || '<div class="ev-snip" style="color:var(--ink3)">No relevant evidence card found.</div>';
     const steps = (r.trace||[]).filter(t => t.input===v.claim).map(t => '<div class="trace-step"><div class="k">'+t.step+'</div><div class="v">'+esc(JSON.stringify(t.output))+' · '+esc(t.detail)+'</div></div>').join("");
-    const el = document.createElement("div"); el.className = "claim";
+    const el = document.createElement("div"); el.className = "claim"; el.id = "claimCard-" + i;
     el.innerHTML = '<div class="claim-head"><span class="badge '+v.verdict+'">'+LABEL[v.verdict]+'</span><div class="claim-txt">'+esc(v.claim)+'</div></div>'+
       '<div class="claim-body">'+anatomyHtml(v,r,i)+coverageHint(v,i)+
       '<div class="explain">'+esc(v.explain).replace("(Sources checked: )","")+'</div>'+
       '<div class="ev-title">Evidence cards ('+v.citations.length+')</div>'+evs+
-      '<button class="trace-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display===\'block\'?\'none\':\'block\'">▸ Show audit trail</button>'+
+      '<button class="trace-btn" onclick="toggleTrace(this)">▸ Show audit trail</button>'+
       '<div class="trace">'+steps+'</div></div>';
     box.appendChild(el);
   });

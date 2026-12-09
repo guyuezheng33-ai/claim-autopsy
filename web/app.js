@@ -922,6 +922,17 @@ function wireQueryChips(){
   });
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function toggleTrace(btn){
+  const box = btn && btn.nextElementSibling;
+  if (!box) return;
+  const open = box.style.display === "block";
+  box.style.display = open ? "none" : "block";
+  btn.textContent = open ? "▸ Show audit trail" : "▾ Hide audit trail";
+}
+function scrollToClaim(i){
+  const el = document.getElementById("claimCard-" + i);
+  if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
 const LABEL = {supported:"Evidence supports", refuted:"Evidence refutes", undetermined:"Insufficient evidence / cannot decide"};
 // Mirrors core/plan.py. Scope describes the corpus's subjects; the plan lists the
 // evidence that is missing. Neither can change a verdict.
@@ -1271,6 +1282,13 @@ function render(r, mode){
     document.getElementById("result").style.display = "block";
     return;
   }
+  if (r.verdicts.length > 1){
+    const nav = document.createElement("div");
+    nav.className = "claim-nav";
+    nav.innerHTML = '<span class="cn-label">'+r.verdicts.length+' claims</span>' +
+      r.verdicts.map((v,i) => '<button type="button" class="cn-item" onclick="scrollToClaim('+i+')"><span class="cn-dot '+v.verdict+'"></span>'+esc(v.claim.length>42?v.claim.slice(0,42)+"…":v.claim)+'</button>').join("");
+    box.appendChild(nav);
+  }
   r.verdicts.forEach((v,i) => {
     if (i === 0){
       const rels = consRelations(r.verdicts.map(x => x.claim));
@@ -1295,12 +1313,12 @@ function render(r, mode){
     const stanceLabel = {supports:"supports",refutes:"refutes",contextual:"background",conflicting:"differs"};
     const evs = v.citations.map(c => '<div class="ev"><span class="ev-stance '+c.stance+'">'+(stanceLabel[c.stance]||c.stance)+(c.polarity_flipped?' (inverted)':'')+'</span><div class="ev-main"><div class="ev-src">'+esc(c.src)+' <span style="color:var(--ink3);font-weight:400">· '+esc(c.sid)+'</span></div><div class="ev-snip">'+esc(c.snip)+'</div>'+matchedHtml(c)+snapshotHtml(c)+'<a class="ev-link" href="'+esc(c.url)+'" target="_blank" rel="noopener">Open original source ↗</a></div></div>').join("") || '<div class="ev-snip" style="color:var(--ink3)">No relevant evidence card found.</div>';
     const steps = (r.trace||[]).filter(t => t.input===v.claim).map(t => '<div class="trace-step"><div class="k">'+t.step+'</div><div class="v">'+esc(JSON.stringify(t.output))+' · '+esc(t.detail)+'</div></div>').join("");
-    const el = document.createElement("div"); el.className = "claim";
+    const el = document.createElement("div"); el.className = "claim"; el.id = "claimCard-" + i;
     el.innerHTML = '<div class="claim-head"><span class="badge '+v.verdict+'">'+LABEL[v.verdict]+'</span><div class="claim-txt">'+esc(v.claim)+'</div></div>'+
       '<div class="claim-body">'+anatomyHtml(v,r,i)+coverageHint(v,i)+
       '<div class="explain">'+esc(v.explain).replace("(Sources checked: )","")+'</div>'+
       '<div class="ev-title">Evidence cards ('+v.citations.length+')</div>'+evs+
-      '<button class="trace-btn" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display===\'block\'?\'none\':\'block\'">▸ Show audit trail</button>'+
+      '<button class="trace-btn" onclick="toggleTrace(this)">▸ Show audit trail</button>'+
       '<div class="trace">'+steps+'</div></div>';
     box.appendChild(el);
   });
