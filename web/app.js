@@ -1212,18 +1212,33 @@ function jumpToCorpus(idx){
 // copy with no reachable endpoint explains itself without any script. It is
 // hidden only after /api/status confirms a model, and reworded when a server
 // answers without one.
-function setOfflineNote(state){
+function setOfflineNote(state, hosted){
   const el = document.getElementById("offlineNote");
   if(!el) return;
   if(state === "live"){ el.style.display = "none"; return; }
   el.style.display = "";
   const head = document.getElementById("offlineHead");
   const body = document.getElementById("offlineBody");
+  const cmd = document.getElementById("offlineCmd");
+  const sub = document.getElementById("offlineSub");
+  const isHosted = hosted === true ||
+    (typeof location !== "undefined" && (location.hostname || "").endsWith(".run.app"));
   if(state === "rules" && head && body){
-    head.textContent = "Rules-only mode: the server answered, but no model is ready.";
-    body.textContent = API_BASE
-      ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
-      : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+    if(isHosted){
+      el.classList.add("hosted");
+      head.textContent = "Live demo · deterministic citation judge (rules-only).";
+      body.textContent = "Every verdict is computed from the built-in evidence corpus by the same deterministic judge that backs the API. The optional AI advocate is not enabled in this hosted demo; the quotations, offsets and evidence gates are real. Pick an example below or paste your own claim.";
+      if(cmd) cmd.style.display = "none";
+      if(sub) sub.style.display = "none";
+    } else {
+      el.classList.remove("hosted");
+      head.textContent = "Rules-only mode: the server answered, but no model is ready.";
+      body.textContent = API_BASE
+        ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
+        : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+      if(cmd) cmd.style.display = "";
+      if(sub) sub.style.display = "";
+    }
   }
 }
 if (typeof window !== "undefined") window.setOfflineNote = setOfflineNote;
@@ -1236,7 +1251,7 @@ async function probeMode(){
       document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic (offline)";
       const al = document.getElementById("aiLabel");
       if(al) al.textContent = d.ai_available ? "live" : "not configured";
-      setOfflineNote(d.ai_available ? "live" : "rules");
+      setOfflineNote(d.ai_available ? "live" : "rules", d.hosted);
     }
   } catch(e){ /* no endpoint answered: keep the offline note as rendered */ }
 }

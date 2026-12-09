@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claim Autopsy — handoff dossier</title>
 <meta name="description" content="Take over an inherited report: each conclusion is lined up with the material behind it, unsupported lines and source disagreements land on their own pages, and the dossier exports as Markdown.">
@@ -491,6 +492,9 @@
   .offline-note code{display:block;margin:6px 0 4px;padding:6px 8px;background:#fff;border:1px solid #eadfcf;
     border-radius:6px;font-size:12px;color:#222;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
   .offline-note .on-sub{display:block;font-size:11.5px;color:#6b5540}
+  .offline-note.hosted{border-left-color:#3b4d8f;border-color:#d6ddf0;background:#f4f6fc;color:#2c3550}
+  .offline-note.hosted .on-head{color:#2c3550}
+  .offline-note.hosted .on-sub{color:#5a6480}
   .dossier-origin{font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:7px 10px;border-radius:6px;margin:0 0 10px}
   .dossier-origin.rec{background:#f2f5fd;border:1px solid #c9d3ec;color:#354476}
   .dossier-origin.warn{background:#fdf3ec;border:1px solid #e9c3a6;color:#7a3b12}
@@ -502,8 +506,8 @@
 <div class="offline-note" id="offlineNote" role="status">
   <b class="on-head" id="offlineHead">Offline replay, not a fault. No AI endpoint is reachable from this page.</b>
   <span id="offlineBody">The hosted Qwen2.5-3B endpoint is not deployed yet, so no model is called here. Every AI result on this page is a labelled recording of a real earlier run, and <i>Build dossier</i> shows the recorded example pack. To run your own text, on your machine:</span>
-  <code>git clone https://github.com/guyuezheng33-ai/claim-autopsy &amp;&amp; cd claim-autopsy &amp;&amp; python serve.py</code>
-  <span class="on-sub">Then open http://127.0.0.1:8765. Python 3.11+ standard library, no key. Out of the box that is rules-only; live 3B AI also needs <code style="display:inline;padding:0 4px;margin:0">python tools/get_model.py</code> (1.96 GiB / 2.10 GB) and llama.cpp's llama-server (see the README). No install at all: <i>Check against a source I paste</i> below runs the in-page rules-only kernel on your own text.</span>
+  <code id="offlineCmd">git clone https://github.com/guyuezheng33-ai/claim-autopsy &amp;&amp; cd claim-autopsy &amp;&amp; python serve.py</code>
+  <span class="on-sub" id="offlineSub">Then open http://127.0.0.1:8765. Python 3.11+ standard library, no key. Out of the box that is rules-only; live 3B AI also needs <code style="display:inline;padding:0 4px;margin:0">python tools/get_model.py</code> (1.96 GiB / 2.10 GB) and llama.cpp's llama-server (see the README). No install at all: <i>Check against a source I paste</i> below runs the in-page rules-only kernel on your own text.</span>
 </div>
 <section id="courtShell" style="display:none">
   <div class="court-wrap">
@@ -635,7 +639,7 @@
     <div class="mode">Core: <b id="modeLabel">deterministic</b> · AI: <b id="aiLabel">recorded</b> · <button class="court-ghost" id="openCourt" style="font:inherit;border:none;background:none;color:var(--brand);cursor:pointer">Citation audit (legacy)</button></div>
   </header>
 
-  <p class="tagline"><b>AI argues, evidence decides.</b> In the citation court a local Qwen model argues for and against a claim, and a deterministic judge strikes every quotation the source does not contain. The handoff pack below applies the same judge, rules-only. <a href="?judge=1">See it in 3 minutes →</a></p>
+  <p class="tagline"><b>AI argues, evidence decides.</b> In the citation court a local Qwen model argues for and against a claim, and a deterministic judge strikes every quotation the source does not contain. The handoff pack below applies the same judge, rules-only. <a href="?judge=1">See it in 3 minutes →</a> &nbsp;·&nbsp; <a href="#inputCard">Try a claim ↓</a></p>
 
   <div class="steps">
     <div class="step"><b>STEP 1</b><span class="st">Report split</span><span class="sd">Each conclusion in the inherited report becomes its own line</span></div>
@@ -2100,18 +2104,33 @@ function jumpToCorpus(idx){
 // copy with no reachable endpoint explains itself without any script. It is
 // hidden only after /api/status confirms a model, and reworded when a server
 // answers without one.
-function setOfflineNote(state){
+function setOfflineNote(state, hosted){
   const el = document.getElementById("offlineNote");
   if(!el) return;
   if(state === "live"){ el.style.display = "none"; return; }
   el.style.display = "";
   const head = document.getElementById("offlineHead");
   const body = document.getElementById("offlineBody");
+  const cmd = document.getElementById("offlineCmd");
+  const sub = document.getElementById("offlineSub");
+  const isHosted = hosted === true ||
+    (typeof location !== "undefined" && (location.hostname || "").endsWith(".run.app"));
   if(state === "rules" && head && body){
-    head.textContent = "Rules-only mode: the server answered, but no model is ready.";
-    body.textContent = API_BASE
-      ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
-      : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+    if(isHosted){
+      el.classList.add("hosted");
+      head.textContent = "Live demo · deterministic citation judge (rules-only).";
+      body.textContent = "Every verdict is computed from the built-in evidence corpus by the same deterministic judge that backs the API. The optional AI advocate is not enabled in this hosted demo; the quotations, offsets and evidence gates are real. Pick an example below or paste your own claim.";
+      if(cmd) cmd.style.display = "none";
+      if(sub) sub.style.display = "none";
+    } else {
+      el.classList.remove("hosted");
+      head.textContent = "Rules-only mode: the server answered, but no model is ready.";
+      body.textContent = API_BASE
+        ? "The hosted server is up and its model is not ready yet. AI panels show labelled recordings until it is; rules-only results are computed now."
+        : "Verdicts and dossiers are computed now by the deterministic kernel; AI panels show labelled recordings. For live AI: python tools/get_model.py, install llama.cpp's llama-server, then restart python serve.py.";
+      if(cmd) cmd.style.display = "";
+      if(sub) sub.style.display = "";
+    }
   }
 }
 if (typeof window !== "undefined") window.setOfflineNote = setOfflineNote;
@@ -2124,7 +2143,7 @@ async function probeMode(){
       document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic (offline)";
       const al = document.getElementById("aiLabel");
       if(al) al.textContent = d.ai_available ? "live" : "not configured";
-      setOfflineNote(d.ai_available ? "live" : "rules");
+      setOfflineNote(d.ai_available ? "live" : "rules", d.hosted);
     }
   } catch(e){ /* no endpoint answered: keep the offline note as rendered */ }
 }
