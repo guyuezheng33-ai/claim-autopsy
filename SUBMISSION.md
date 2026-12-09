@@ -158,7 +158,7 @@ This build has not run a third-party user study. The usefulness evidence here is
 
 - **Backend:** Python 3.13 standard library. `core/dossier.py` assembles the handoff pack (source shortlist, per-conclusion mappings, unsupported and disagreement pages, Markdown export). `core/court.py` is the background matcher and dossier builder for one-claim trials. `core/llm.py` owns the model provider, local server lifecycle and strict advocate protocol. `serve.py` is a stdlib HTTP server with ten endpoints; `/api/dossier` builds the pack, and `/api/trial_stream` returns ordered NDJSON phase events (rules → evidence → AI advocates, with heartbeats → matcher) so a slow CPU run is observable rather than a blank wait.
 - **Local AI:** `llama.cpp` `llama-server` with `Qwen/Qwen2.5-3B-Instruct-GGUF` Q4_K_M, 1.96 GiB (2.10 GB), CPU-only `-ngl 0`, loopback port 8099. No API key and no outbound request are needed. A 1.5B fast profile and a 7B profile are configured; 3B is the measured default.
-- **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. On GitHub Pages the page is wired to the hosted Qwen2.5-3B endpoint (recorded/offline until it is deployed); on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
+- **Front end:** static HTML, CSS and vanilla JS. `web/court.js` renders the dossier and consumes the live phase stream. `web/court_replay.js` holds recorded dossiers. The page keeps the full hosted-client path plus an explicit `?api=<base>` override, but the shipped default base is empty: on GitHub Pages (no backend) it runs the in-browser deterministic kernel and labelled recorded/offline replay; on localhost it calls same-origin `serve.py`; a `file://` copy stays in labelled recorded mode. The live panel shows four real phases, elapsed time and the final accepted/struck/bridge count.
 - **Data:** 4 dossier fixtures, 33 court fixtures (12 verdict + 13 argument + 5 anchor + 3 input), 6 batch fixtures, 12 citation fixtures, 112 evidence cards from 41 authoritative sources for the legacy corpus audit.
 - **Testing:** 48 acceptance gates (not 48 unit tests), 19 unit tests, SHA-256 run receipts binding every code/data/UI artefact, Edge click-through checks of single-source and batch matcher modes (`tools/browser_check.py`, requires Playwright with Edge; in the recorded final run Playwright was not installed, so gate A38 logged the skip, and on a clean machine where Playwright is present but no browser binary can launch it the gate logs the same honest skip as browser_launch_failed; the Node harness A20 exercises the front-end functions), 33/33 court fixtures, 4/4 dossier fixtures and 6/6 batch fixtures, 39 held-out probes disjoint from the golden set, a corpus audit of 93 items (41 refuted / 37 supported / 15 undetermined, 0 false refusals, 0 illegal citations), and an 8-case rules-lose / live-3B / anchor-causal baseline. On the 840-claim external dev slice the kernel answers 11 and gets 10 right (1 wrong); coverage stays low by design, and the reported number is precision-on-decided, not open-domain accuracy. These are fixed-set results, not open-domain accuracy claims.
 - **Continuous integration:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs the 19 invariant unit tests and the 33 court fixtures on every push and pull request against Python 3.11 and 3.13; a red run blocks the merge the same way a local failure does. The workflow is standard-library only — no third-party install is required for either CI step.
@@ -317,7 +317,7 @@ python serve.py
 No API key is required for the local path. `python tools/get_model.py` downloads the 1.96 GiB (2.10 GB)
 model once; without it `python serve.py` runs rules-only and the page says so. If the judge
 prefers not to run Python, the public page shows the labelled rail and recorded fixtures; the
-hosted 3B endpoint is wired but not yet deployed, and the note at the top of the page says so.
+hosted-client code path is present but no permanent endpoint is deployed yet, and the note at the top of the page says so.
 A `file://` copy stays in labelled recorded mode. `?judge=1` is the five-step rail.
 
 Numbers used in the Devpost form:
@@ -334,7 +334,7 @@ Numbers used in the Devpost form:
 | Dossier fixtures | 4/4 |
 | Batch fixtures | 6/6 |
 | Run receipt | 68 artefacts |
-| Final manifest | 0 problems; 198 files |
+| Final manifest | 0 problems; 199 files |
 
 The free-form page keeps the hosted-client code path but ships with an empty default base until a
 permanent endpoint is deployed; until then it runs the deterministic kernel in the browser and
