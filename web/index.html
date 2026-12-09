@@ -656,27 +656,6 @@
     <div class="step"><b>STEP 3</b><span class="st">Pack exported</span><span class="sd">Unsupported lines and disagreements land on their own pages</span></div>
   </div>
 
-  <div class="card" id="dossierCard">
-    <div class="panel-head">
-      <div>
-        <h2>Build a handoff dossier</h2>
-        <p class="hint">Paste the inherited report as one conclusion per line, and the candidate sources as "Name :: text" lines. Each conclusion is mapped to the material behind it; unsupported lines and source disagreements land on their own pages. The pack exports as Markdown.</p>
-      </div>
-      <span class="rec-badge">CONCLUSION ↔ MATERIAL</span>
-    </div>
-    <textarea id="dossierReport" placeholder="Getting a flu vaccine gives you the flu.&#10;Hand washing with soap reduces diarrhoeal disease in children."></textarea>
-    <textarea id="dossierSources" placeholder="CDC :: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.&#10;Hand hygiene :: Hand washing with soap reduces diarrhoeal disease in children."></textarea>
-    <div class="row">
-      <button class="primary" id="dossierBtn">Build dossier →</button>
-      <button id="dossierMd">Export Markdown</button>
-      <button id="dossierJson">Export JSON</button>
-      <span class="corpus-count" id="dossierCount"></span>
-    </div>
-    <div id="dossierOut"></div>
-  </div>
-
-  <div class="metrics" id="metrics"></div>
-
   <div class="card" id="inputCard">
     <h2 id="inputTitle">Paste a claim</h2>
     <div class="mode-switch" id="modeSwitch">
@@ -701,6 +680,27 @@
       <div class="runmeta" id="runmeta"></div>
       <div id="disclaimer" style="margin-top:8px"></div>
     </div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="card" id="dossierCard">
+    <div class="panel-head">
+      <div>
+        <h2>Build a handoff dossier</h2>
+        <p class="hint">Paste the inherited report as one conclusion per line, and the candidate sources as "Name :: text" lines. Each conclusion is mapped to the material behind it; unsupported lines and source disagreements land on their own pages. The pack exports as Markdown.</p>
+      </div>
+      <span class="rec-badge">CONCLUSION ↔ MATERIAL</span>
+    </div>
+    <textarea id="dossierReport" placeholder="Getting a flu vaccine gives you the flu.&#10;Hand washing with soap reduces diarrhoeal disease in children."></textarea>
+    <textarea id="dossierSources" placeholder="CDC :: It is impossible to get influenza from the injected vaccine because the vaccine does not contain live virus.&#10;Hand hygiene :: Hand washing with soap reduces diarrhoeal disease in children."></textarea>
+    <div class="row">
+      <button class="primary" id="dossierBtn">Build dossier →</button>
+      <button id="dossierMd">Export Markdown</button>
+      <button id="dossierJson">Export JSON</button>
+      <span class="corpus-count" id="dossierCount"></span>
+    </div>
+    <div id="dossierOut"></div>
   </div>
 
   <div class="card" id="batchCard">
