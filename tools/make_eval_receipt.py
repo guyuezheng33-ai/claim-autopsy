@@ -8,8 +8,8 @@ no record of the run behind it.
 
 This script runs `tools/eval_external.py` and `tools/eval_external_detail.py` itself, then writes
 `evidence/eval_receipt.json`: exit codes, the commands, UTC times, the per-dataset numbers read
-back from the file it just wrote, the SHA-256 of 15 artefacts (the five sample files, the samples
-index, both result files, the corpus and the six kernel modules that decide verdicts), and the
+back from the file it just wrote, the SHA-256 of 17 artefacts (the five sample files, the samples
+index, both result files, the hold-back result and its ledger, the corpus and the six kernel modules that decide verdicts), and the
 hold-back block — read from the frozen file, with its ledger entry, because that slice is not
 re-scored here.
 

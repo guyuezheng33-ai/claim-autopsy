@@ -81,7 +81,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | .github/workflows/pages.yml | 1822 | 76a3b068ce179c17 |
 | .github/workflows/tests.yml | 728 | bb262717c6e2e050 |
 | .gitignore | 376 | 46191fd75b86f72e |
-| ARCHITECTURE.md | 103709 | aa2b04dd4b48d1c6 |
+| ARCHITECTURE.md | 103898 | e70b956b2e1b6a80 |
 | CONTRACT.md | 959 | f9fbf9e9114524e9 |
 | DATA_DICTIONARY.md | 4036 | cfdff5cf201053cb |
 | DATA_PLAN.md | 23831 | 38bb51e3baed1104 |
@@ -253,7 +253,7 @@ manifest is the only project file not listed in its own table — it cannot hash
 | tools/js_ui_verify.js | 12327 | 6b75ab192f279c82 |
 | tools/js_verify.js | 746 | 00299515b9b52d2e |
 | tools/make_court_screenshots.py | 4680 | 75d1b44b3bea874a |
-| tools/make_eval_receipt.py | 7700 | dac22283bf4be702 |
+| tools/make_eval_receipt.py | 7737 | 747cb7486f849035 |
 | tools/make_guard_set.py | 10580 | 2829844a43877aa0 |
 | tools/make_holdout2.py | 9517 | b2af8a7f53438e93 |
 | tools/make_receipt.py | 8744 | 319e32448d640fb8 |
