@@ -1,9 +1,11 @@
 # External review protocol: three claims, three answers, record what they did
 
-**Current count: 0 external sessions.** All 6 records in `evidence/sessions/` are `operator=self`.
-Gate A40 prints the external-operator count on every audit run, so this number cannot be raised
-by editing a document. This file is the method for the first outside sessions; it is not a claim
-that any took place.
+**Current count: 2 external sessions** (gate A40: `8 recorded session(s), 2 by an external operator`,
+reviewer outcomes `{'used': 2}`, both `would_pay=no`; the other 6 records in `evidence/sessions/`
+are `operator=self`). Gate A40 prints the external-operator count on every audit run, so this number
+cannot be raised by editing a document — the two records were produced by `tools/run_external_session.py`
+and pass `tools/verify_sessions.py` (`replay_match`). This file is the method used for those sessions;
+the verbatim reviewer notes are stored in the two `*_external-reviewer.json` files.
 
 ## Who and how long
 

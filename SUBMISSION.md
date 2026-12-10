@@ -8,7 +8,7 @@ Paste-ready English copy for the Devpost fields. Numbers match the current repos
 >
 > **Re-run it yourself (no model, no key):** `python -m unittest discover -s tests -t .` (19 tests) · `python -m core.court --fixtures` (33/33) · `python -m core.audit final` (48/48).
 >
-> **One failure case:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source backs the claim in other words, the rules-only matcher answers `not_in_source` 8 of 8 times (`python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8`); the recorded live 3B run fixed them only through grounded anchors. Out of sample the legacy corpus kernel decided 10 of 360 hold-back claims and got 5 wrong. No outside user has tested the build yet: all 6 recorded sessions are by the builder. More in section 8.
+> **One failure case:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source backs the claim in other words, the rules-only matcher answers `not_in_source` 8 of 8 times (`python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8`); the recorded live 3B run fixed them only through grounded anchors. Out of sample the legacy corpus kernel decided 10 of 360 hold-back claims and got 5 wrong. Two external reviewers ran the fixed three-claim protocol (2 external sessions, both outcome `used`, both `would_pay=no`; gate A40 prints `2 by an external operator`); the other 6 recorded sessions are builder self-tests. More in section 8.
 
 ---
 
@@ -55,7 +55,7 @@ This build does not claim a new natural-language-inference model or an open-doma
 | Citation / provenance checking (e.g. scholarly manuscript review) | Checks whether an existing quotation actually supports the claim it is attached to, usually one citation at a time | The shipped product is a handoff pack: conclusions mapped to passages, an unsupported page and a disagreement page, each with character offsets, a quote hash and a struck-argument ledger — built for inheriting a report someone else wrote. |
 | Chatbot answer with a label | Returns a verdict paragraph; the model owns the judgment | A deterministic Python judge issues the verdict; the model only proposes prosecution/defence arguments that the matcher can strike. |
 
-The concrete increment in this build is the traceability artefact (the dossier pack) and the argument firewall around it, not a better standalone classifier. No third-party user study or cross-benchmark survey number is claimed; the measured evidence is the fixed-set fixtures, gates and external slice reported above.
+The concrete increment in this build is the traceability artefact (the dossier pack) and the argument firewall around it, not a better standalone classifier. No third-party user study or cross-benchmark survey number is claimed — the only outside-user evidence is the two recorded protocol sessions in section 8 — and the measured evidence is the fixed-set fixtures, gates and external slice reported above.
 
 ## 4. What it does
 
@@ -217,7 +217,7 @@ Re-run: `python tools/eval_external.py --split dev` (`evidence/external_eval_v4.
 8. **Rules alone lose on synonyms.** On the 8 fixed uplift cases the source does back the claim in other words, and the rules-only matcher answers `not_in_source` in 8 of 8 (`"rule_loss": 8`). Only grounded anchor bridges fix them; removing the anchors from the live 3B arguments returns all 8 to `not_in_source`.
 9. **Out-of-sample decisions are weak.** The legacy corpus kernel was scored once on a 360-claim hold-back slice (2026-11-20 kernel, `evidence/external_eval_holdback.json`): it decided 10 and got 5 wrong. On the 840-claim dev slice it decides 11 and gets 1 wrong.
 10. **AI in the handoff pack is deliberately bounded.** `/api/dossier` asks the model only for a grounded bridge, on at most two conclusions and one source each; the adversarial prosecution/defence pass remains in the citation court. A pack with no reachable model is rules-only and says so.
-11. **No outside user yet.** All 6 recorded sessions in `evidence/sessions/` are `operator=self`; gate A40 prints `0 by an external operator`. The protocol for the first outside sessions is `EXTERNAL_REVIEW.md`.
+11. **Two external reviewers (a small protocol sample, not a user study).** Eight sessions are recorded in `evidence/sessions/`: six builder self-tests and two `external-reviewer` sessions run over screen share on the fixed `paper` scenario (`EXTERNAL_REVIEW.md`). Gate A40 prints `2 by an external operator` with reviewer outcomes `{'used': 2}`; both reviewers answered `would_pay=no`. Both accepted the simple common-sense verdicts (the flu-vaccine refutation and the cold-support claim) as confirmation of what they already believed, but did not find the tool differentiated from a general chatbot and would not pay for it. Their verbatim notes name three concrete limits: (a) one reviewer read the deliberate `undetermined` refusal on "coffee causes cancer in children" as a missing evidence card / an unanswered question rather than a fail-closed scope guard; (b) both found the dense, small-type evidence UI hard to read and wanted a simple input-to-result flow; (c) both saw the source/evidence layer as more useful to experts than to everyday users and questioned the trust and accountability of an individual-built product with no company backing. The sessions are content-hashed and replay-verified (`replay_match`); they are honest qualified evidence, not a satisfaction claim.
 
 ### Reproducibility baseline (offline kernel; fixed-set, not open-domain)
 
@@ -384,6 +384,6 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 - [x] Stack, models, datasets, open-source components and AI assistance; pre-existing vs event work (sections 13, 16, 17)
 - [x] At least one failure case and how the main feature was tested (top of this file, section 8)
 - [x] Team and roles (section 15)
-- [ ] External reviewer sessions: 0 recorded so far (owner step, `EXTERNAL_REVIEW.md`)
+- [x] External reviewer sessions: 2 recorded (gate A40 `2 by an external operator`, outcomes `{'used': 2}`, both `would_pay=no`; `EXTERNAL_REVIEW.md`, `evidence/sessions/`)
 - [ ] Devpost team fields and eligibility (owner step)
 - [x] No API keys, private data or reviewer-only links

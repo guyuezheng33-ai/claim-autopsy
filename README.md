@@ -19,7 +19,7 @@ It works only on the text in front of you. It does not browse the open web, and 
   2. `python -m core.court --fixtures` → `"passed": 33, "total": 33`, including a fabricated quotation struck as `quote_not_found`.
   3. `python -m core.audit final` → `Result 48/48  all_pass=True`. Node.js is needed for the page-parity gates. Gate A38 clicks the built page only when Playwright and Edge/Chromium are installed; without them it passes with the text "no browser available", so read its detail line. For the final submission run `python -m core.audit final --strict`: then a missing browser makes A38 fail instead of skipping.
 - **One failure case you can reproduce:** without the AI bridge the matcher is wrong on synonyms. On 8 fixed cases where the source does back the claim in other words (for example aspirin / acetylsalicylic acid), the rules-only matcher answers `not_in_source` 8 times out of 8: `python tools/run_ai_uplift.py --out uplift_check.json` prints `"rule_loss": 8` (the default writes a gitignored scratch file under evidence/; pass `--out evidence/ai_uplift.json` deliberately to update the recorded live result). The recorded live 3B run fixed all 8 only through grounded anchor bridges, and removing the anchors returns all 8 to `not_in_source`. Out of sample, the legacy corpus kernel did no better than chance: on the one-time 360-claim hold-back slice (2026-11-20 kernel) it decided 10 claims and got 5 wrong (`evidence/external_eval_holdback.json`).
-- **Not yet tested by outsiders:** all 6 recorded usage sessions are by the builder (gate A40 prints `0 by an external operator`). [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md) is the protocol for the first outside sessions.
+- **External review:** 2 recorded external-reviewer sessions (gate A40 prints `2 by an external operator`, outcomes `{'used': 2}`, both `would_pay=no`); the other 6 sessions are builder self-tests. Protocol and verbatim notes: [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md).
 
 ![Handoff dossier: report conclusions on the left, each lined up with its source passage; unsupported lines and source disagreements listed below](evidence/screenshots/20-court-landing.png)
 
@@ -297,7 +297,7 @@ These are real, not decorative.
 6. **Not an authoritative fact-check, and not a vulnerability or advisory tracker.** The judge checks whether the source states the claim, not whether the source itself is correct; it does not map CVEs, OSV records or security advisories.
 7. **Throughput.** One docket at a time over a standard-library HTTP server; no queue, cache or concurrency pool. Recorded local CPU 3B latency is 15.8–25.4 s per case on the 8 uplift cases; an earlier temporary-tunnel snapshot recorded 18.9 s. This is a demo/research build, not a rated production service.
 8. **Out-of-sample decisions are weak.** The legacy corpus kernel decided 10 of 360 hold-back claims on its one scoring (2026-11-20 kernel) and got 5 wrong; on the 840-claim dev slice it decides 11 and gets 1 wrong (`healthver-674`, reviewed in `data/error_review.json`).
-9. **No outside user yet.** All 6 recorded sessions are by the builder; see [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md).
+9. **Small external-review sample.** 2 external sessions (both used the simple verdicts but would not pay; gate A40 `2 by an external operator`); see [`EXTERNAL_REVIEW.md`](EXTERNAL_REVIEW.md).
 
 ## Stack, data and provenance
 
