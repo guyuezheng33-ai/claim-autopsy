@@ -65,6 +65,7 @@
   .dossier-conc{border:1px solid var(--line,#e6e2d8);border-radius:8px;padding:10px 12px;margin:8px 0}
   .dossier-conc blockquote{margin:6px 0;padding:0 0 0 10px;border-left:2px solid var(--ink3,#999)}
   .dossier-map{font-size:12.5px;margin:4px 0;color:var(--ink2,#444)}
+  .dossier-map code.dq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:#f4f6fa;border:1px solid var(--line,#e6e2d8);border-radius:4px;padding:1px 5px;color:var(--ink,#222);word-break:break-word}
   .badge.undetermined{color:var(--warn);background:var(--warn-bg)}
   .claim-txt{font-size:15.5px;font-weight:600;line-height:1.5}
   .claim-body{padding:0 17px 15px}
@@ -2397,7 +2398,7 @@ function renderDossier(pack, origin){
       esc(DOSSIER_LABEL[c.alignment] || c.alignment) + "<blockquote>" + esc(c.text) + "</blockquote>";
     c.mappings.forEach(m => {
       const q = m.quote;
-      const qtxt = q ? "`" + esc(q.quote) + "` chars " + q.char_start + "–" + q.char_end
+      const qtxt = q ? '<code class="dq">' + esc(q.quote) + "</code> chars " + q.char_start + "–" + q.char_end
         : "no accepted quotation";
       html += '<div class="dossier-map">' + esc(m.name) + ' <span class="badge ' +
         esc(m.alignment) + '">' + esc(DOSSIER_LABEL[m.alignment] || m.alignment) + "</span> " + qtxt + "</div>";

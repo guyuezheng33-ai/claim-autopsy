@@ -1496,7 +1496,7 @@ function renderDossier(pack, origin){
       esc(DOSSIER_LABEL[c.alignment] || c.alignment) + "<blockquote>" + esc(c.text) + "</blockquote>";
     c.mappings.forEach(m => {
       const q = m.quote;
-      const qtxt = q ? "`" + esc(q.quote) + "` chars " + q.char_start + "–" + q.char_end
+      const qtxt = q ? '<code class="dq">' + esc(q.quote) + "</code> chars " + q.char_start + "–" + q.char_end
         : "no accepted quotation";
       html += '<div class="dossier-map">' + esc(m.name) + ' <span class="badge ' +
         esc(m.alignment) + '">' + esc(DOSSIER_LABEL[m.alignment] || m.alignment) + "</span> " + qtxt + "</div>";
