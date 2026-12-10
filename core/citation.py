@@ -125,6 +125,52 @@ def _is_negated(text):
     return bool(detect_negation(text)["flip"])
 
 
+# Independent clauses inside one source sentence. Used only to localise
+# polarity when the whole sentence carries >=2 negation markers (the coarse
+# count detector then flags it ambiguous); the quoted span and offsets are
+# never altered.
+_CLAUSE_SPLIT = re.compile(
+    r"\s*[;；]\s*|\s+,\s+|\s+but\s+|\s+however\s+|\s+although\s+|\s+though\s+|"
+    r"\s+while\s+|\s+whereas\s+|\s+and\s+",
+    re.IGNORECASE)
+
+
+def source_polarity(claim, text, idf=None):
+    """Return (flip, uncertain) for a source sentence relative to a claim.
+
+    The negation detector counts markers over the whole sentence and treats
+    >=2 as ambiguous (the conservative double-negation guard). Real sources
+    often stack several negated clauses joined by 'and'/'but'/';' (e.g. "no
+    live virus and cannot cause influenza ... does not give you the flu").
+    In that case localise the clause carrying the claim's content and read
+    its polarity; stay ambiguous only when no clause is decisive. Sentences
+    with 0 or 1 marker keep the original whole-sentence behaviour.
+    """
+    whole = detect_negation(text or "")
+    if not whole.get("uncertain"):
+        return bool(whole["flip"]), False
+    clauses = [c.strip(" .;，,") for c in _CLAUSE_SPLIT.split(text or "") if c and c.strip()]
+    if len(clauses) <= 1:
+        return False, True
+    ctoks = _content(claim)
+    best_flip = None
+    best_cov = -1.0
+    for cl in clauses:
+        meta = detect_negation(cl)
+        if meta.get("uncertain"):
+            continue
+        if idf is None:
+            cov = 0.0
+        else:
+            cov, _ = _weighted_coverage(ctoks, _tokens(cl), idf)
+        if cov > best_cov:
+            best_cov = cov
+            best_flip = bool(meta["flip"])
+    if best_flip is not None and best_cov >= PARTIAL_MATCH:
+        return best_flip, False
+    return False, True
+
+
 def _numbers(text):
     return {m.group(0).replace(",", "") for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text or "")}
 
@@ -229,14 +275,21 @@ def audit(claim_text, source_text, source_name="provided source"):
         # source sentence that negates the same proposition refutes the claim;
         # the same polarity supports it. Double negation is left to the reader.
         claim_neg = detect_negation(atom)
-        sent_neg = _is_negated(top["text"])
         if claim_neg.get("uncertain"):
             findings.append(_finding(
                 atom, "not_in_source",
                 "The claim contains ambiguous double negation; the source is quoted but "
                 "no direction is assigned.", top, top_cov, near))
             continue
-        if claim_neg["flip"] != sent_neg:
+        sent_flip, sent_uncertain = source_polarity(atom, top["text"], idf)
+        if sent_uncertain:
+            findings.append(_finding(
+                atom, "not_in_source",
+                "The closest sentence stacks several negations whose scope is ambiguous; "
+                "the rule judge does not assign support or refute. Quote the single clause "
+                "that states or contradicts the claim.", top, top_cov, near))
+            continue
+        if claim_neg["flip"] != sent_flip:
             findings.append(_finding(
                 atom, "refuted",
                 "The source states the same proposition with the opposite polarity.",

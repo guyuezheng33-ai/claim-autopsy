@@ -258,10 +258,13 @@ def judge_quote(atom, quote, idf):
     if claim_neg.get("uncertain"):
         checks["polarity"] = False
         codes.append("polarity_ambiguous")
-    quote_neg = citation._is_negated(quote)
+    quote_flip, quote_uncertain = citation.source_polarity(atom, quote, idf)
+    if quote_uncertain:
+        checks["polarity"] = False
+        codes.append("polarity_ambiguous")
     direction = None
     if checks["polarity"] and not claim_neg.get("uncertain"):
-        direction = "contradicts" if claim_neg["flip"] != quote_neg else "supports"
+        direction = "contradicts" if claim_neg["flip"] != quote_flip else "supports"
 
     structural_ok = all(checks[k] for k in (
         "relation", "subject", "population", "object", "endpoint",

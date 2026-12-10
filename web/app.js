@@ -825,7 +825,7 @@ function analyze(text){
     trace.push({step:"negation",input:claim,method:"marker-detection",output:{flip:neg.flip,uncertain:neg.uncertain,markers:neg.markers},detail:"Negation markers are stripped for retrieval; one marker inverts stance, double negation refuses."});
     const rr = retrieve(neg.normalized), hits = rr.hits;
     trace.push({step:"retrieve",input:neg.normalized,method:"synonym-norm+bm25-lite+anchor-gate+scope",output:hits.map(h=>h.c.id+":"+h.s.toFixed(2)),detail:"Synonym normalization + IDF-weighted anchors, scope guards, Top-3."});
-    trace.push({step:"semantic",input:claim,method:"degraded",output:"degraded",detail:"Offline mode: AI semantic scoring is skipped; deterministic core is running."});
+    trace.push({step:"semantic",input:claim,method:"degraded",output:"degraded",detail:"Rules-only mode: AI semantic scoring is skipped; the deterministic judge is running."});
     const v = adjudicate(claim, hits, neg);
     v.near_miss = v.verdict === "undetermined" ? enrichNear(rr.near) : [];
     if (v.near_miss.length && !v.citations.length){
@@ -1084,7 +1084,7 @@ function anatomyHtml(v, r, idx){
     ["Atomic claim", (idx+1)+" of "+r.verdicts.length],
     ["Polarity", neg ? (neg.output.uncertain?"double → refuse":(neg.output.flip?"negated → stance inverted":"positive")) : "n/a"],
     ["Lexical retrieval", retOut ? retOut : "0 hits"],
-    ["AI recall", rec ? String(rec.output) : (sem && sem.output==="degraded" ? "not active in offline core" : "not needed")],
+    ["AI recall", rec ? String(rec.output) : (sem && sem.output==="degraded" ? "not active in rules-only mode" : "not needed")],
     ["Citation gate", v.citations.length+" valid card"+(v.citations.length===1?"":"s")],
     ["Verdict", v.verdict]
   ];
