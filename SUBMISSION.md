@@ -380,11 +380,11 @@ The dated record: the design log in `ARCHITECTURE.md` starts 2026-11-19 and the 
 - [x] Hosted demo URL: `https://claim-autopsy-503152003830.asia-southeast1.run.app/` — permanent **rules-only** Cloud Run service (verified `/api/health` 48/48 + `/api/analyze` on 2026-12-10; no hosted 3B model); the static offline replay at `/web/index.html?judge=1` remains the judge rail. The 3B model endpoint is still not deployed.
 - [x] Captioned HD walkthrough: `evidence/demo_60s.mp4` (105.5 s / 1:45, 1080p; cards plus real product screenshots), embedded in `web/demo.html` and published on YouTube Unlisted
 - [x] Video on YouTube (Unlisted): `https://www.youtube.com/watch?v=5gPsrlhwK4s` (uploaded 2026-12-10; 14 chapters; URL backfilled in section 14)
-- [ ] Paste the YouTube URL into the Devpost Video field at submission (owner step)
+- [x] Devpost project submitted 2026-12-10 (SGT, ahead of the 2026-12-11 12:45 SGT hard deadline): public page `https://devpost.com/software/claim-autopsy-verify-report-claims-against-their-sources`. The YouTube URL `https://www.youtube.com/watch?v=5gPsrlhwK4s` is embedded in the Devpost Video field; a signed-out check of the public page confirms the YouTube embed, the AI cover thumbnail, the four gallery screenshots, the Cloud Run + GitHub Try-it-out buttons, the eight built-with tags, the solo author `chaozhen001`, and English-only rendered content (0 CJK characters).
 - [x] Screenshots: judge path, struck, real model mistake, supported, not-in-source, conflict, receipt
 - [x] Stack, models, datasets, open-source components and AI assistance; pre-existing vs event work (sections 13, 16, 17)
 - [x] At least one failure case and how the main feature was tested (top of this file, section 8)
 - [x] Team and roles (section 15)
 - [x] External reviewer sessions: 2 recorded (gate A40 `2 by an external operator`, outcomes `{'used': 2}`, both `would_pay=no`; `EXTERNAL_REVIEW.md`, `evidence/sessions/`)
-- [ ] Devpost team fields (one member: HUCHAOZHENG, solo) and student eligibility (NTU master's student) — owner fills and submits in the Devpost form
+- [x] Devpost team fields (one member: HUCHAOZHENG / `chaozhen001`, solo) and student eligibility (NTU master's student) — owner completed and submitted the form on 2026-12-10; the public page JSON-LD author list contains only `chaozhen001`.
 - [x] No API keys, private data or reviewer-only links
