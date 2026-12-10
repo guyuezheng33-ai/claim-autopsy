@@ -1404,8 +1404,17 @@ let API_OK = null;
 async function apiReady(){
   if (!LOCAL_SERVER) return false;
   if (API_OK !== null) return API_OK;
-  try { const r = await fetch(API("/api/status"), {cache:"no-store"}); API_OK = r.ok; }
-  catch(e){ API_OK = false; }
+  // Time-box the status probe: a hung request (cold start, stale keep-alive
+  // connection after a redeploy, flaky network) must never block the local
+  // deterministic kernel, so Analyze always returns a verdict. On timeout we
+  // fall back to the in-page engine, which is parity-tested against the API.
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, 2500);
+    const r = await fetch(API("/api/status"), {cache:"no-store", signal: ctrl.signal});
+    clearTimeout(timer);
+    API_OK = r.ok;
+  } catch(e){ API_OK = false; }
   return API_OK;
 }
 let MODE = "corpus";
