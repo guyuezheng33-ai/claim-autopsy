@@ -181,7 +181,7 @@
     },
     "A37_run_receipt": {
       "pass": true,
-      "detail": "the acceptance run carries a receipt (ac9c34a2818d9056df7f2bf38cb21cbe) that binds 68 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 48/48); every hash recomputed; 0 violations",
+      "detail": "the acceptance run carries a receipt (9d60a3efeef9b82dd1119cc4eb150265) that binds 68 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 48/48); every hash recomputed; 0 violations",
       "bad": [],
       "notes": []
     },
@@ -197,7 +197,7 @@
     },
     "A40_session_evidence": {
       "pass": true,
-      "detail": "6 recorded session(s), 1 of them replayable against the current kernel and corpus, 0 by an external operator; each replay compares atom boundaries, verdicts and cited source ids; reviewer outcomes none recorded; 0 violations",
+      "detail": "8 recorded session(s), 3 of them replayable against the current kernel and corpus, 2 by an external operator; each replay compares atom boundaries, verdicts and cited source ids; reviewer outcomes {'used': 2}; 0 violations",
       "bad": [],
       "sessions": [
         {
@@ -264,6 +264,28 @@
           "bad": [],
           "reviewer_outcome": null,
           "would_pay": null,
+          "bad_count": 0
+        },
+        {
+          "file": "evidence/sessions/2026-12-10T09-52-38Z_external-reviewer.json",
+          "session_id": "8578cad04901d22bf1cb7809ff325f5e",
+          "operator": "external-reviewer",
+          "channel": "screen-share",
+          "status": "replay_match",
+          "bad": [],
+          "reviewer_outcome": "used",
+          "would_pay": "no",
+          "bad_count": 0
+        },
+        {
+          "file": "evidence/sessions/2026-12-10T10-06-38Z_external-reviewer.json",
+          "session_id": "f3970ed882e276dba8226686958d8aee",
+          "operator": "external-reviewer",
+          "channel": "screen-share",
+          "status": "replay_match",
+          "bad": [],
+          "reviewer_outcome": "used",
+          "would_pay": "no",
           "bad_count": 0
         }
       ]

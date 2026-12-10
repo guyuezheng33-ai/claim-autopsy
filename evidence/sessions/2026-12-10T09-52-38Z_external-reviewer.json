@@ -1,0 +1,81 @@
+{
+  "schema": "claim-autopsy/session/1",
+  "operator": "external-reviewer",
+  "channel": "screen-share",
+  "note": "这些问题都太浅显了，都是日常常识，不管问哪个普通AI都答得上来，看不出有什么优势，专门做个网页没必要；但能把各种官方网站打开看原文，这个确实很方便，我看得懂，也愿意点来源，所以结论我肯定会采纳，只是确认一下常识；不过展示页面字体太小又多、看不清楚，不简洁；第三个问题和前两个不一样，没有evidence card，像这么简单的问题都答不上来；最大的问题是难以确定专业性，不知道专业到什么程度，感觉像个玩具、没太大作用，付费我肯定不愿意。",
+  "reviewer": {
+    "outcome": "used",
+    "note": "这些问题都太浅显了，都是日常常识，不管问哪个普通AI都答得上来，看不出有什么优势，专门做个网页没必要；但能把各种官方网站打开看原文，这个确实很方便，我看得懂，也愿意点来源，所以结论我肯定会采纳，只是确认一下常识；不过展示页面字体太小又多、看不清楚，不简洁；第三个问题和前两个不一样，没有evidence card，像这么简单的问题都答不上来；最大的问题是难以确定专业性，不知道专业到什么程度，感觉像个玩具、没太大作用，付费我肯定不愿意。",
+    "would_pay": "no"
+  },
+  "started_at": "2026-12-10T09:52:38Z",
+  "environment": {
+    "kernel": {
+      "core/evidence.py": "8897247eb4dcb7db522fa32c32e5a22a31d81689eac856e4fac3cdaa553c0033",
+      "core/decompose.py": "6888d52d70ebbc923967cd7b4021be8dba7a1a95be1e7d7b0390180ca49084b0",
+      "core/pipeline.py": "78ec484310f2446e1cfe7c3fdc6bef34adc474fcec14d45a87b7b11545a57325",
+      "core/adjudicate.py": "910e59c341d71ed58777892ecf74abc28ed1b6392ba19812db1e585ae2022116",
+      "core/negation.py": "66d32f992a548b0a4d874f5f3ea98f159e010cf6bc64b7d660448ed015caf1b1",
+      "core/semantic.py": "320fe9fa0f4af8b3ffbdf589f836c6aae2f88b2c9fd73191512c0df3e35d4356",
+      "core/snapshots.py": "10ebb6756a44d41d9ebd1fcf2179f6a0244bf607b115d0b5cb328631711ee20e"
+    },
+    "corpus_sha256": "0c96925411fed34a68461b488c7125dd78641216fc9a0fcef81e05e5914a3017",
+    "python": "3.13.16"
+  },
+  "turns": [
+    {
+      "input": "Getting a flu vaccine gives you the flu.",
+      "verdicts": [
+        {
+          "claim": "Getting a flu vaccine gives you the flu.",
+          "verdict": "refuted",
+          "sources": [
+            "WHO-FLU-5M"
+          ],
+          "reason": "An authoritative source in this corpus refutes the claim."
+        }
+      ],
+      "claims_detected": 0,
+      "unsupported_input": null,
+      "runtime_ms": 59
+    },
+    {
+      "input": "A common cold can resolve on its own.",
+      "verdicts": [
+        {
+          "claim": "A common cold can resolve on its own.",
+          "verdict": "supported",
+          "sources": [
+            "CDC-COLD"
+          ],
+          "reason": "An authoritative source in this corpus supports the claim."
+        }
+      ],
+      "claims_detected": 0,
+      "unsupported_input": null,
+      "runtime_ms": 6
+    },
+    {
+      "input": "Coffee causes cancer in children.",
+      "verdicts": [
+        {
+          "claim": "Coffee causes cancer in children.",
+          "verdict": "undetermined",
+          "sources": [],
+          "reason": "A card that shares the claim's words was excluded by a scope guard (a different population); the claim cannot be decided."
+        }
+      ],
+      "claims_detected": 0,
+      "unsupported_input": null,
+      "runtime_ms": 6
+    }
+  ],
+  "summary": {
+    "inputs": 3,
+    "atoms": 3,
+    "answered_atoms": 2,
+    "undetermined_atoms": 1,
+    "no_claim_inputs": 3
+  },
+  "session_id": "8578cad04901d22bf1cb7809ff325f5e"
+}
