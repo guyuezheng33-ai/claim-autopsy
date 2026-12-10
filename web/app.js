@@ -1259,14 +1259,25 @@ async function probeMode(){
     const r = await fetch(API("/api/status"), {cache:"no-store"});
     if(r.ok){
       const d = await r.json();
-      document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic (offline)";
+      document.getElementById("modeLabel").textContent = d.ai_available ? "deterministic + live AI" : "deterministic";
       const al = document.getElementById("aiLabel");
-      if(al) al.textContent = d.ai_available ? "live" : "not configured";
+      if(al) al.textContent = d.ai_available ? "live" : "rules-only";
       setOfflineNote(d.ai_available ? "live" : "rules", d.hosted);
     }
   } catch(e){ /* no endpoint answered: keep the offline note as rendered */ }
 }
 
+function friendlyMode(m){
+  // Judge-facing label only. The raw backend mode string (e.g. "Offline
+  // deterministic core (degraded)") stays in the API JSON and the audit trail;
+  // the visible run meta uses one consistent rules-only label.
+  var s = String(m || "").toLowerCase();
+  if (s && !/offline|degraded|forced|not configured|no model|local deterministic/.test(s) &&
+      /live|ai|model|llm|qwen|3b/.test(s)) {
+    return "AI-assisted + deterministic judge";
+  }
+  return "Rules-only deterministic judge";
+}
 function render(r, mode){
   document.getElementById("summary").innerHTML = [
     ["claims","Claims"],["supported","Supported"],["refuted","Refuted"],["undetermined","Undetermined"]
@@ -1277,7 +1288,7 @@ function render(r, mode){
     const u = r.unsupported_input;
     box.innerHTML = '<div class="notcheck"><div class="nc-t">'+esc(u.title)+'</div>'+
       '<div class="nc-b">'+esc(u.body)+'</div><div class="nc-a">'+esc(u.action)+'</div></div>';
-    document.getElementById("runmeta").textContent = "Mode: "+(mode||"Local deterministic core")+" · Input not checkable ("+u.kind+") · Claims: 0";
+    document.getElementById("runmeta").textContent = "Mode: "+friendlyMode(mode)+" · Input not checkable ("+u.kind+") · Claims: 0";
     document.getElementById("disclaimer").textContent = DATA.notice;
     document.getElementById("result").style.display = "block";
     return;
@@ -1322,7 +1333,7 @@ function render(r, mode){
       '<div class="trace">'+steps+'</div></div>';
     box.appendChild(el);
   });
-  document.getElementById("runmeta").textContent = "Mode: "+(mode||"Local deterministic core")+" · Claims: "+r.summary.claims;
+  document.getElementById("runmeta").textContent = "Mode: "+friendlyMode(mode)+" · Claims: "+r.summary.claims;
   document.getElementById("disclaimer").textContent = DATA.notice;
   document.getElementById("result").style.display = "block";
   wireQueryChips();
@@ -1413,11 +1424,42 @@ function setMode(m){
     : "Enter a claim or text from a screenshot. It is split into independently checkable claims and matched against the built-in evidence corpus.";
   document.getElementById("runBtn").textContent = cit ? "Audit citation →" : "Analyze →";
   document.getElementById("result").style.display = "none";
+  clearInputError();
+}
+function showInputError(msg){
+  const e = document.getElementById("inputError");
+  if(!e) return;
+  e.textContent = msg;
+  e.hidden = false;
+}
+function clearInputError(){
+  const e = document.getElementById("inputError");
+  if(e) e.hidden = true;
+}
+// Guarded: tools/js_verify.js evals this bundle in a Node vm that has no document.
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("input", function(e){
+    if(e.target && (e.target.id === "input" || e.target.id === "sourceInput")) clearInputError();
+  });
+}
+function scrollResultIntoView(){
+  const el = document.getElementById("result");
+  if(!el) return;
+  try { el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  catch(e){ try { el.scrollIntoView(); } catch(_){} }
+  // Some embedded/background webviews pause smooth scrolling; if the result did
+  // not reach the top, correct it instantly after the smooth-animation window.
+  setTimeout(function(){
+    const r = el.getBoundingClientRect();
+    if (r.top > 90 || r.bottom < 140) {
+      try { window.scrollTo({top: Math.max(0, window.scrollY + r.top - 12), behavior:"auto"}); } catch(_){}
+    }
+  }, 420);
 }
 async function runCitation(claim){
   const source = document.getElementById("sourceInput").value.trim();
-  if (!claim){ document.getElementById("input").focus(); return; }
-  if (!source){ document.getElementById("sourceInput").focus(); return; }
+  if (!claim){ showInputError("Paste a claim first — or pick an example below."); document.getElementById("input").focus(); return; }
+  if (!source){ showInputError("Paste the source the claim cites (switch to “Check against a source I paste” if needed)."); document.getElementById("sourceInput").focus(); return; }
   let result = null;
   if (await apiReady()){
     try {
@@ -1434,11 +1476,12 @@ async function runCitation(claim){
     return;
   }
   renderCitation(result);
-  document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+  scrollResultIntoView();
 }
 async function run(text){
   text = (text || document.getElementById("input").value).trim();
-  if (!text){ document.getElementById("input").focus(); return; }
+  if (!text){ showInputError("Paste a claim first — or pick an example below."); document.getElementById("input").focus(); return; }
+  clearInputError();
   if (MODE === "citation"){ return runCitation(text); }
   let result = null, mode = "";
   if (await apiReady()){
@@ -1449,7 +1492,7 @@ async function run(text){
   }
   if (!result){ result = analyze(text); mode = "Local deterministic core"; }
   render(result, mode);
-  document.getElementById("result").scrollIntoView({behavior:"smooth", block:"start"});
+  scrollResultIntoView();
 }
 const DOSSIER_LABEL = {
   supported: "Resting on a source", refuted: "Refuted by a source",

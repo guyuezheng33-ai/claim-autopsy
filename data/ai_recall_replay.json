@@ -7,7 +7,7 @@
     "provider": "DeepSeek",
     "requested_model": "deepseek-chat",
     "offline_engine": "Local deterministic core",
-    "honesty": "Recorded, not live. This is the frozen DeepSeek contrast for the legacy AI-recall demo; the citation court above calls the hosted Qwen2.5-3B live on your own text. These are real recorded results, not hand-written.",
+    "honesty": "Recorded, not live. This is the frozen DeepSeek contrast for the legacy AI-recall demo. The public citation court on this deployment runs the deterministic rules-only judge on your own claim and source (no model is called); the optional Qwen2.5-3B model is intentionally not hosted for this submission. These are real recorded results, not hand-written.",
     "stance_rule": "Every stance is read from the stored evidence card; the AI never supplies or alters a stance or a verdict.",
     "case_count": 14,
     "gain_case_count": 11,

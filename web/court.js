@@ -20,7 +20,8 @@
   var isLocalServer = !!API_BASE || ((location.protocol === "http:" || location.protocol === "https:") &&
     (location.hostname === "127.0.0.1" || location.hostname === "localhost" ||
      location.hostname === "[::1]" || location.port === "8765" ||
-     location.hostname.endsWith(".hf.space")));
+     location.hostname.endsWith(".hf.space") ||
+     location.hostname.endsWith(".run.app")));
   // Endpoint state. Nothing on the page is called live until /api/status answers
   // with ai_available=true; until then the court is in labelled recorded mode.
   //   static   file:// or a host with no API configured
@@ -29,18 +30,17 @@
   //   rules    the server answered but no model is ready (rules-only docket)
   //   offline  the configured endpoint could not be reached
   var hostedState = isLocalServer ? "checking" : "static";
-  var OFFLINE_STATUS = "Offline replay, not a fault: no AI endpoint answered (the hosted 3B endpoint " +
-    "is not deployed yet). What you see is a labelled recording. For your own text, run " +
-    "python serve.py locally (command in the note at the top of the page).";
+  var OFFLINE_STATUS = "The hosted rules-only court did not answer just now (a cold start can take a " +
+    "few seconds); what you see is a labelled recording. Retry in a moment, or run python serve.py " +
+    "locally for your own claim (command in the note at the top of the page).";
   function idleStatus() {
     if (hostedState === "static") return "Static demo · recorded dossiers, no model called";
     if (hostedState === "live") {
       return API_BASE ? "Hosted 3B ready · click Open the trial" : "Live judge · local AI advocates";
     }
-    if (hostedState === "rules") return "Server reachable, no model ready · rules-only docket";
+    if (hostedState === "rules") return "Server reachable · rules-only docket (no model)";
     if (hostedState === "offline") return OFFLINE_STATUS;
-    return API_BASE ? "Recorded mode · checking whether the hosted 3B endpoint answers…"
-      : "Recorded mode · checking the local server…";
+    return "Checking the court endpoint…";
   }
   function noteState(state) {
     if (typeof window.setOfflineNote === "function") window.setOfflineNote(state);
@@ -914,6 +914,12 @@
       err.textContent = "Paste both a claim and the source you want to check.";
       return;
     }
+    if (claim.length > 4000) {
+      var errC = document.getElementById("courtError");
+      errC.style.display = "block";
+      errC.textContent = "Claim is " + claim.length.toLocaleString() + " characters; the court accepts up to 4,000. Shorten it to the single claim you want checked.";
+      return;
+    }
     if (source.length > 20000) {
       var err2 = document.getElementById("courtError");
       err2.style.display = "block";
@@ -927,7 +933,7 @@
         var e = document.getElementById("courtError");
         e.style.display = "block";
         e.textContent = (hostedState === "offline"
-          ? "Your text was not run: no AI endpoint is reachable from this page (the hosted 3B endpoint is not deployed yet). "
+          ? "Your text was not run: the hosted court is not reachable right now (a cold start can take a few seconds). "
           : "This static page replays recorded dossiers only. ") +
           "Run `python serve.py` locally for any claim; the example chips above replay recorded runs.";
       }
@@ -1114,6 +1120,17 @@
           }
           return;
         }
+        // A hosted rules-only service (e.g. Cloud Run) ships no 3B weights, so
+        // the model can never become ready: settle into rules mode immediately
+        // instead of retrying 12 times (~60s) on a cold-start wait.
+        if (s && s.hosted) {
+          statusAttempt = 0;
+          hostedState = "rules";
+          noteState("rules");
+          setHostedBadge("HOSTED · RULES ONLY", "replay");
+          setHostedStatus("Hosted deterministic rules-only docket · paste any claim and its source, then Open the trial.");
+          return;
+        }
         if (statusAttempt < 12) {
           setHostedBadge("HOSTED · MODEL LOADING", "recorded");
           setHostedStatus("Server answered; the Qwen2.5-3B model is still loading (CPU cold start can take up to a minute). Recorded mode until it is ready…");
@@ -1135,8 +1152,8 @@
           goOffline();
           return;
         }
-        setHostedStatus("Recorded mode · contacting the hosted 3B endpoint (attempt " + statusAttempt +
-          " of 12; a cold start can take up to a minute)…");
+        setHostedStatus("Contacting the court endpoint (attempt " + statusAttempt +
+          " of 12; a cold start can take a few seconds)…");
         statusTimer = setTimeout(checkHostedStatus, networkFails ? 1500 : 5000);
       });
   }
@@ -1220,8 +1237,9 @@
     var openCourtBtn = document.getElementById("openCourt");
     if (openCourtBtn) openCourtBtn.addEventListener("click", toggleLegacy);
     if (isLocalServer) {
-      var hostedRunBtn = document.getElementById("courtLive");
-      if (hostedRunBtn) hostedRunBtn.style.display = "inline-block";
+      // The "Run live AI" button is revealed only after /api/status confirms a
+      // real model (ai_available=true); the hosted rules-only demo must not show
+      // a fake live-AI entry. checkHostedStatus() reveals it in the live branch.
       checkHostedStatus();
       document.getElementById("courtLive").addEventListener("click", function () {
         if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
@@ -1234,7 +1252,7 @@
         }
         if (batchMode) runBatch();
         else {
-          setHostedStatus(API_BASE ? "Contacting the hosted 3B service and starting your trial…"
+          setHostedStatus(API_BASE ? "Starting the hosted trial…"
             : "Starting your trial on the local server…");
           runLive(true);
         }
