@@ -111,5 +111,6 @@ the free-form form is the part that goes live once the permanent endpoint is dep
 
 ## Video
 
-`https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` embeds the 58.5-second 1080p captioned
-MP4 (`evidence/demo_60s.mp4`).
+`https://guyuezheng33-ai.github.io/claim-autopsy/web/demo.html` embeds the 105.5-second (1:45) 1080p captioned
+HD MP4 (`evidence/demo_60s.mp4`; cards plus real product screenshots), also on YouTube Unlisted at
+`https://www.youtube.com/watch?v=5gPsrlhwK4s`.

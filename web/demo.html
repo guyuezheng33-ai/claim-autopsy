@@ -34,7 +34,7 @@ video{display:block;width:100%;height:auto;background:#0f1420}
 <main class="wrap">
   <p class="kicker">Claim Autopsy · public walkthrough</p>
   <h1>Every claim, checked against its source.</h1>
-  <p class="sub">A 58.5-second walkthrough of the citation court: an AI proposes arguments, a deterministic judge checks every quotation against the supplied source, fabricated or mis-sided quotes are struck, four-source disagreements are reported without picking a winner, and every verdict ships a receipt.</p>
+  <p class="sub">A 105-second walkthrough of the citation court: an AI proposes arguments, a deterministic judge checks every quotation against the supplied source, fabricated or mis-sided quotes are struck, four-source disagreements are reported without picking a winner, and every verdict ships a receipt — with large-text cards plus real screenshots of the live Cloud Run product and labelled recorded judge-path runs.</p>
 
   <div class="video">
     <video controls playsinline preload="metadata" poster="../evidence/screenshots/01-judge-path.png">
@@ -43,9 +43,9 @@ video{display:block;width:100%;height:auto;background:#0f1420}
     </video>
   </div>
   <div class="meta">
-    <span><b>58.5 s</b> · 1920×1080 · 30 fps</span>
+    <span><b>105.5 s</b> · 1920×1080 · 30 fps</span>
     <span><b>Voiced</b> · TTS narration · burned-in captions</span>
-    <span><b>Recorded</b> · not a live model call</span>
+    <span><b>Real product</b> · live app + labelled recorded runs</span>
   </div>
 
   <div class="actions">
@@ -62,7 +62,7 @@ video{display:block;width:100%;height:auto;background:#0f1420}
     <section class="step"><div class="n">5 · Receipt</div><h3>Exportable proof</h3><p>Every verdict ships run id, source hash, span and strike reason; copy JSON or download Markdown.</p></section>
   </div>
 
-  <p class="note"><b>What is not claimed:</b> the public page is a recording of real earlier runs, not a live model call. The deterministic judge and the in-page rules-only kernel run without a model; a fresh live AI run needs <code>python serve.py</code> on CPU with no API key. Background on how each pairing is grounded lives in the technical appendix. The English narration is synthesized text-to-speech (not a human voiceover); the screen capture and every piece of evidence shown are real runs.</p>
+  <p class="note"><b>What is not claimed:</b> the video combines large-text summary cards with real screenshots of the live hosted Cloud Run app and labelled recorded judge-path runs; the AI model runs shown are recordings of real earlier runs, not a live model call. The deterministic judge and the in-page rules-only kernel run without a model; a fresh live AI run needs <code>python serve.py</code> on CPU with no API key. Background on how each pairing is grounded lives in the technical appendix. The English narration is synthesized text-to-speech (not a human voiceover); every piece of evidence, quotation, run id, source hash and verdict shown comes from a real run or the deterministic judge.</p>
 </main>
 </body>
 </html>

@@ -181,13 +181,13 @@
     },
     "A37_run_receipt": {
       "pass": true,
-      "detail": "the acceptance run carries a receipt (97bded115ba382c60dcba5a0fd2028dc) that binds 68 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 48/48); every hash recomputed; 0 violations",
+      "detail": "the acceptance run carries a receipt (5691bde16ef00242ddea235499a27793) that binds 68 artefacts by SHA-256, records the command, exit code 0, interpreter and output hash, and is green on 47/47 attested gates (A37 checks the receipt, so it is not counted in it; the receipted run was 48/48); every hash recomputed; 0 violations",
       "bad": [],
       "notes": []
     },
     "A38_browser_smoke": {
       "pass": true,
-      "detail": "no browser available (playwright_not_installed), so the rendered page was not exercised in this run; the Node harness (A20) still executed the front-end functions",
+      "detail": "the built page ran in edge; the court docket plus 10 corpus demos and 3 citation demos were clicked, each rendering the claim list, the verdict badges and every cited source the engine produced (citation demos also render the quoted source sentence and a (100%) total); the static court shows a recorded local-AI run, not a live claim; 112 corpus items; 0 JS exceptions; 0 external requests; 0 violations",
       "bad": []
     },
     "A39_eval_receipt": {

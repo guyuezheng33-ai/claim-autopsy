@@ -1,9 +1,13 @@
 # Claim Autopsy - 60-second screen-recording script
 
-> **Superseded (2026-12-09):** this is the early six-shot live-recording script. The shipped
-> `evidence/demo_60s.mp4` is the final 58.5 s, 10-shot 1080p cut with burned-in captions and a
-> synthesized English TTS narration (disclosed in `SUBMISSION.md` section 17). Keep this file as
-> the historical shot plan; the authoritative timeline is the rendered video and `web/demo.html`.
+> **Superseded (2026-12-10):** this is the early six-shot live-recording script, kept as the
+> historical shot plan. The shipped `evidence/demo_60s.mp4` is now the 105.5 s (1:45), 1080p HD
+> cut: ten large-text explanation cards plus four real-product evidence shots (the live Cloud Run
+> result, the recorded judge-path trap, a recorded 1.5B model mistake, and the four-source
+> conflict with its hashable receipt), with burned-in captions and a synthesized English TTS
+> narration (disclosed in `SUBMISSION.md` section 17). It is published on YouTube Unlisted at
+> `https://www.youtube.com/watch?v=5gPsrlhwK4s` (14 chapters); the authoritative timeline is the
+> rendered video, the YouTube chapters and `web/demo.html`.
 
 No presenter needed. Record the browser window only, 1920x1080, at about 110% zoom.
 Six shots, six voiceover lines. Total about 60 seconds.
